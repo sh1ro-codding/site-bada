@@ -1,0 +1,1321 @@
+<script setup>
+import Header from "@/components/Header.vue";
+</script>
+
+<template>
+  <div class="contentpage-one">
+    <div class="div-1">
+      <Header />
+      <section class="hero">
+        <div class="title-font">An integrated </div>
+        <div class="title2-font">for building lasting value</div>
+        <div class="title3-font">construction partner</div>
+      </section>
+      <div class="content-image">
+        <div class="contentim">
+          <img class="images" src="..\assets\images\image-1.png" />
+          <div class="text-one">Ready-to-use structural solutions for manufacturing and logistics</div>
+        </div>
+        <div class="contentim">
+          <img class="images" src="..\assets\images\image-2.png" />
+          <div class="text-one">Architectural projects designed for modern business needs</div>
+        </div>
+        <div class="contentim3">
+          <img class="images" src="..\assets\images\image-3.png" />
+          <div class="text-one">Flexible solutions for municipal and multifunctional spaces</div>
+        </div>
+        <div class="content-two">
+          <button
+              class="icon-button1"
+              type="button"
+              :aria-label="`Switch language to ${nextLanguage}`"
+              @click="toggleLanguage"
+          >
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <g clip-path="url(#clip0_1_16)">
+                <path d="M14 10.9467V13.304C14.0001 13.4728 13.9361 13.6353 13.8211 13.7588C13.706 13.8823 13.5484 13.9575 13.38 13.9693C13.0887 13.9893 12.8507 14 12.6667 14C6.77533 14 2 9.22467 2 3.33333C2 3.14933 2.01 2.91133 2.03067 2.62C2.04248 2.45163 2.11772 2.29401 2.2412 2.17894C2.36468 2.06387 2.52722 1.99992 2.696 2H5.05333C5.13603 1.99992 5.2158 2.03057 5.27715 2.08601C5.33851 2.14145 5.37706 2.21772 5.38533 2.3C5.40067 2.45333 5.41467 2.57533 5.428 2.668C5.56049 3.59262 5.832 4.49189 6.23333 5.33533C6.29667 5.46867 6.25533 5.628 6.13533 5.71333L4.69667 6.74133C5.5763 8.79097 7.2097 10.4244 9.25933 11.304L10.286 9.868C10.328 9.80933 10.3892 9.76725 10.459 9.7491C10.5288 9.73095 10.6028 9.73787 10.668 9.76867C11.5113 10.1692 12.4104 10.4401 13.3347 10.572C13.4273 10.5853 13.5493 10.6 13.7013 10.6147C13.7835 10.6231 13.8596 10.6617 13.9149 10.7231C13.9702 10.7844 14.0008 10.8641 14.0007 10.9467H14Z" fill="#1E3006"/>
+              </g>
+              <defs>
+                <clipPath id="clip0_1_16">
+                  <rect width="16" height="16" fill="white"/>
+                </clipPath>
+              </defs>
+            </svg>
+          </button>
+          <div class="content-three">
+            <div class="text-two">High-quality construction delivered with precision, safety, and responsibility — from concept to completion</div>
+            <div class="content-four">
+              <div class="text-three">Explore projects</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="gradient-line"></div>
+  </div>
+  <div class="contentpage-two">
+    <div class="images-frames">
+      <svg width="1519" height="485" viewBox="0 0 1519 485" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g opacity="0.1">
+          <path d="M1019.52 690.839V26.1608" stroke="#1E3006" stroke-width="2" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M427.667 692.293V208.802" stroke="#1E3006" stroke-width="2" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M444.135 692.292V192.33" stroke="#1E3006" stroke-width="2" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M452.853 189.908L1019.52 680.666" stroke="#1E3006" stroke-width="2" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M444.135 204.442L1005.48 690.839" stroke="#1E3006" stroke-width="2" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M1036.48 690.839V26.1608" stroke="#1E3006" stroke-width="2" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M1602.66 189.908L1036.48 680.666" stroke="#1E3006" stroke-width="2" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M1611.38 204.442L1050.04 690.839" stroke="#1E3006" stroke-width="2" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M431.542 178.766L6.78027 684.541V710.218C515.816 707.311 1540.18 707.311 2049.22 710.218V684.541L1624.46 178.766" stroke="#1E3006" stroke-width="2" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M6.78027 710.702L440.744 193.299L431.542 178.766L1027.76 6.78241V23.7385L440.744 193.299" stroke="#1E3006" stroke-width="2" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M2049.22 710.702L1615.26 193.299L1624.46 178.766L1027.76 6.78241V23.7385L1615.26 193.299" stroke="#1E3006" stroke-width="2" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M431.542 178.766L6.78027 684.541V710.218C515.816 707.311 1540.18 707.311 2049.22 710.218V684.541L1624.46 178.766L1027.76 6.78241L431.542 178.766Z" stroke="#1E3006" stroke-width="2.75" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+      </svg>
+    </div>
+    <div class="text-about">
+      About <span class="text-about-2">BADA CONSTRUCTION</span>
+    </div>
+    <div class="text-ab">
+      BADA Construction is a construction company operating on the Georgian market with a clear focus on quality, safety, and responsibility. We specialize in residential, commercial, and public construction, delivering projects that meet modern standards and stand the test of time.
+    </div>
+    <div class="text-ab1">
+      Our work is built on strong project management, qualified engineering teams, and transparent processes. From the earliest planning stages to final delivery, we ensure accuracy, reliability, and strict adherence to agreed timelines.
+    </div>
+    <div class="text-ab2">
+      We believe that construction is not just about buildings — it is about creating safe environments, long-term value, and trust. That is why every BADA Construction project is executed with uncompromising attention to detail, safety standards, and client comfort.
+    </div>
+  </div>
+  <div class="contentpage-three">
+    <img style="width: 1440px; height: 849px; position: absolute" src="../assets/images/les.jpg" />
+    <div class="reviews-clients">
+      <div class="images-frames">
+        <svg width="1279" height="677" viewBox="0 0 1279 677" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g opacity="0.1">
+            <path d="M1019.52 690.839V26.1609" stroke="#FFFAF3" stroke-width="2" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M427.667 692.293V208.802" stroke="#FFFAF3" stroke-width="2" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M444.135 692.293V192.331" stroke="#FFFAF3" stroke-width="2" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M452.853 189.908L1019.52 680.666" stroke="#FFFAF3" stroke-width="2" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M444.135 204.442L1005.48 690.839" stroke="#FFFAF3" stroke-width="2" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M1036.48 690.839V26.1609" stroke="#FFFAF3" stroke-width="2" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M1602.66 189.908L1036.48 680.666" stroke="#FFFAF3" stroke-width="2" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M1611.38 204.442L1050.04 690.839" stroke="#FFFAF3" stroke-width="2" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M431.542 178.766L6.78027 684.541V710.218C515.816 707.311 1540.18 707.311 2049.22 710.218V684.541L1624.46 178.766" stroke="#FFFAF3" stroke-width="2" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M6.78027 710.702L440.744 193.299L431.542 178.766L1027.76 6.78247V23.7386L440.744 193.299" stroke="#FFFAF3" stroke-width="2" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M2049.22 710.702L1615.26 193.299L1624.46 178.766L1027.76 6.78247V23.7386L1615.26 193.299" stroke="#FFFAF3" stroke-width="2" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M431.542 178.766L6.78027 684.541V710.218C515.816 707.311 1540.18 707.311 2049.22 710.218V684.541L1624.46 178.766L1027.76 6.78247L431.542 178.766Z" stroke="#FFFAF3" stroke-width="2.75" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+        </svg>
+      </div>
+      <div class="reviews">REVIEWS</div>
+      <div class="clients">
+        Client reviews
+      </div>
+      <div class="transpraction-white">
+        <div class="transpraction-white-1">
+          <img class="svg-profile" src="..\assets\images\Ellipse 2.svg" />
+          <div class="profile-style">
+            <div class="profile-style-text">Working with BADA felt structured and predictable from the very beginning. Instead of fragmented communication and unclear responsibilities, we had a single, coordinated process where every stage was explained in advance. Decisions were not rushed — they were reasoned, documented, and aligned with the long-term goals of the project.</div>
+            <div class="profile-style-text1">What mattered most to us was confidence. Confidence that timelines would be respected, that technical details were properly thought through, and that the team understood the bigger picture, not just isolated tasks.</div>
+          </div>
+          <div class="profile-number">
+            <span>1 </span><span>/ 5</span>
+          </div>
+          <div class="profile-names">
+            <div class="profile-names-2">David L.</div>
+            <div class="profile-names-3">Investor</div>
+          </div>
+        </div>
+        <div class="transpraction-white-2">
+          <img class="svg-profile2" src="..\assets\images\Ellipse 2.svg" />
+          <div class="profile2-style">
+            <div class="profile2-style-text">What we valued most was the sense of order and confidence throughout the project. From the first discussions to the final stages, communication remained clear and consistent. Every decision was explained in context, and expectations were set realistically from the beginning. This approach made the process feel calm and manageable. Instead of reacting to problems, we were able to follow a clear structure and focus on informed decisions.</div>
+          </div>
+          <div class="profile2-number">
+            <span>2 </span><span>/ 5</span>
+          </div>
+          <div class="profile2-names">
+            <div class="profile2-names-2">Irina M.</div>
+            <div class="profile2-names-3">Private client</div>
+          </div>
+        </div>
+      </div>
+      <div class="gradient-line-1"></div>
+    </div>
+  </div>
+  <div class="contentpage-four">
+    <div class="projects-our">Our Projects</div>
+    <div class="numbers-pages">2<span class="paint-num-pages">/15</span></div>
+    <div class="content-image-projects">
+      <div class="content-imagess">
+        <img class="image-4" src="..\assets\images\imagesd.png" />
+        <div class="text-four">Residential building in Didi Dighomi</div>
+        <button class="button-reads">
+          <div class="text-reads">
+            READ MORE
+          </div>
+        </button>
+      </div>
+      <div class="content-imagess-2">
+        <img class="image-4" src="..\assets\images\image-5.png" />
+        <div class="text-four">Bada Gldani</div>
+      </div>
+    </div>
+  </div>
+  <div class="contentpage-five">
+    <div class="text-bada">
+      BADA GROUP
+    </div>
+    <div class="text-fivespages">
+      Engaged in the process
+      responsible for the result
+    </div>
+    <div class="container-pagesfive">
+      <div class="group-one">
+        <svg xmlns="http://www.w3.org/2000/svg"
+             width="32"
+             height="32"
+             viewBox="0 0 32 32"
+             fill="none"
+             class="group-one-icon">
+          <circle cx="16" cy="16" r="16" fill="#4C6782"/>
+          <path
+              d="M8.33363 12.9882L5.58947 10.2441L4.41113 11.4224L8.33363 15.3449L16.4228 7.25573L15.2445 6.07739L8.33363 12.9882Z"
+              fill="#FFFAF3"
+              transform="translate(6 6)"
+          />
+        </svg>
+        <div class="group-one-text">
+          BADA Group has been operating in the construction and development market for over 15 years, delivering residential, commercial, cultural, and industrial projects across Georgia
+        </div>
+      </div>
+      <div class="group-two">
+        <svg xmlns="http://www.w3.org/2000/svg"
+             width="32"
+             height="32"
+             viewBox="0 0 32 32"
+             fill="none"
+             class="group-one-icon">
+          <circle cx="16" cy="16" r="16" fill="#4C6782"/>
+          <path
+              d="M8.33363 12.9882L5.58947 10.2441L4.41113 11.4224L8.33363 15.3449L16.4228 7.25573L15.2445 6.07739L8.33363 12.9882Z"
+              fill="#FFFAF3"
+              transform="translate(6 6)"
+          />
+        </svg>
+        <div class="group-two-text">
+          All projects are delivered by a highly qualified team of architects, engineers, and technical specialists with higher professional education and extensive practical experience
+        </div>
+      </div>
+      <div class="group-three">
+        <svg xmlns="http://www.w3.org/2000/svg"
+             width="32"
+             height="32"
+             viewBox="0 0 32 32"
+             fill="none"
+             class="group-one-icon">
+          <circle cx="16" cy="16" r="16" fill="#4C6782"/>
+          <path
+              d="M8.33363 12.9882L5.58947 10.2441L4.41113 11.4224L8.33363 15.3449L16.4228 7.25573L15.2445 6.07739L8.33363 12.9882Z"
+              fill="#FFFAF3"
+              transform="translate(6 6)"
+          />
+        </svg>
+        <div class="group-three-text">
+          Over the years, BADA Group has successfully implemented more than 100 projects, establishing itself as a reliable and responsible partner in the Georgian construction market
+        </div>
+      </div>
+      <div class="group-four">
+        <svg xmlns="http://www.w3.org/2000/svg"
+             width="32"
+             height="32"
+             viewBox="0 0 32 32"
+             fill="none"
+             class="group-one-icon">
+          <circle cx="16" cy="16" r="16" fill="#4C6782"/>
+          <path
+              d="M8.33363 12.9882L5.58947 10.2441L4.41113 11.4224L8.33363 15.3449L16.4228 7.25573L15.2445 6.07739L8.33363 12.9882Z"
+              fill="#FFFAF3"
+              transform="translate(6 6)"
+          />
+        </svg>
+        <div class="group-four-text">
+          Each project is executed using high-quality and energy-efficient materials, with continuous technical supervision ensuring durability, safety, and compliance with standards
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="contentpage-six">
+    <div class="images-frames">
+      <svg width="1279" height="677" viewBox="0 0 1279 677" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g opacity="0.1">
+          <path d="M1019.52 690.839V26.1609" stroke="#FFFAF3" stroke-width="2" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M427.667 692.293V208.802" stroke="#FFFAF3" stroke-width="2" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M444.135 692.293V192.331" stroke="#FFFAF3" stroke-width="2" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M452.853 189.908L1019.52 680.666" stroke="#FFFAF3" stroke-width="2" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M444.135 204.442L1005.48 690.839" stroke="#FFFAF3" stroke-width="2" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M1036.48 690.839V26.1609" stroke="#FFFAF3" stroke-width="2" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M1602.66 189.908L1036.48 680.666" stroke="#FFFAF3" stroke-width="2" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M1611.38 204.442L1050.04 690.839" stroke="#FFFAF3" stroke-width="2" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M431.542 178.766L6.78027 684.541V710.218C515.816 707.311 1540.18 707.311 2049.22 710.218V684.541L1624.46 178.766" stroke="#FFFAF3" stroke-width="2" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M6.78027 710.702L440.744 193.299L431.542 178.766L1027.76 6.78247V23.7386L440.744 193.299" stroke="#FFFAF3" stroke-width="2" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M2049.22 710.702L1615.26 193.299L1624.46 178.766L1027.76 6.78247V23.7386L1615.26 193.299" stroke="#FFFAF3" stroke-width="2" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M431.542 178.766L6.78027 684.541V710.218C515.816 707.311 1540.18 707.311 2049.22 710.218V684.541L1624.46 178.766L1027.76 6.78247L431.542 178.766Z" stroke="#FFFAF3" stroke-width="2.75" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="text-sixpages">
+      PARTNERS
+    </div>
+    <div class="text2-sixpages">
+      Trusted partners
+    </div>
+    <div class="text3-sixpages">
+      We work with companies and studios that share our standards for quality and responsibility.
+    </div>
+    <div class="text4-sixpages">
+      Stone
+    </div>
+    <div class="text5-sixpages">
+      Natural stone & finishing materials partner
+    </div>
+    <div class="text6-sixpages">
+      Supplier of natural stone and finishing materials used in architectural and interior solutions.
+    </div>
+    <div class="text7-sixpages">
+      1 <span class="text8-sixpages">/ 5</span>
+    </div>
+
+
+    <div class="border-sixpages">
+      <img class="images-sixpage" src="..\assets\images\image-6.png" />
+    </div>
+    <div class="border1-sixpages">
+      <img class="images1-sixpage" src="..\assets\images\image-7.png" />
+    </div>
+    <div class="gradient-line-2"></div>
+  </div>
+  <div class="contentpage-seven">
+    <iframe
+        class="map"
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2443.34548834183!2d44.78035141538584!3d41.7253517027574!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40447394f380a9e7%3A0xc3798d96e7413a43!2sBada%20Construction!5e0!3m2!1sen!2sge!4v1702800000000!5m2!1sen!2sge"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+
+    <!-- Левая карточка -->
+    <div class="map-card left">
+      <div class="map-card-content">
+        <strong style="color: #6A8042">Our Office</strong><br>
+        Georgia, Tbilisi, Khosharauli Street 29a<br><br>
+        <span class="map-card-content1">+995 500 500 255 • Monday / Friday 10:00 – 19:00</span>
+      </div>
+      <img src="..\assets\images\Rectangle 1498.svg" />
+    </div>
+
+    <!-- Центральная карточка -->
+    <div class="map-card center">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="16" viewBox="0 0 20 16" fill="none" class="svg-icon3">
+        <path d="M18 0H2C0.9 0 0 0.9 0 2V14C0 15.1 0.9 16 2 16H18C19.1 16 20 15.1 20 14V2C20 0.9 19.1 0 18 0ZM17.6 4.25L11.06 8.34C10.41 8.75 9.59 8.75 8.94 8.34L2.4 4.25C2.29973 4.19371 2.21192 4.11766 2.14189 4.02645C2.07186 3.93525 2.02106 3.83078 1.99258 3.71937C1.96409 3.60796 1.9585 3.49194 1.97616 3.37831C1.99381 3.26468 2.03434 3.15581 2.09528 3.0583C2.15623 2.96079 2.23632 2.87666 2.33073 2.811C2.42513 2.74533 2.53187 2.69951 2.6445 2.6763C2.75712 2.65309 2.87328 2.65297 2.98595 2.67595C3.09863 2.69893 3.20546 2.74453 3.3 2.81L10 7L16.7 2.81C16.7945 2.74453 16.9014 2.69893 17.014 2.67595C17.1267 2.65297 17.2429 2.65309 17.3555 2.6763C17.4681 2.69951 17.5749 2.74533 17.6693 2.811C17.7637 2.87666 17.8438 2.96079 17.9047 3.0583C17.9657 3.15581 18.0062 3.26468 18.0238 3.37831C18.0415 3.49194 18.0359 3.60796 18.0074 3.71937C17.9789 3.83078 17.9281 3.93525 17.8581 4.02645C17.7881 4.11766 17.7003 4.19371 17.6 4.25Z" fill="#6A8042"/>
+      </svg>
+      <div class="map-card-text">
+        info@badagroup.ge
+      </div>
+    </div>
+
+    <!-- Правая кнопка -->
+    <div class="map-card right">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none" class="svg-icon4">
+        <path d="M18 13.42V16.956C18.0001 17.2092 17.9042 17.453 17.7316 17.6382C17.559 17.8234 17.3226 17.9363 17.07 17.954C16.633 17.984 16.276 18 16 18C7.163 18 0 10.837 0 2C0 1.724 0.015 1.367 0.046 0.93C0.0637224 0.677444 0.176581 0.441011 0.361804 0.268409C0.547026 0.0958068 0.790823 -0.000114433 1.044 2.56579e-07H4.58C4.70404 -0.000125334 4.8237 0.045859 4.91573 0.12902C5.00776 0.212182 5.0656 0.326583 5.078 0.45C5.101 0.68 5.122 0.863 5.142 1.002C5.34073 2.38892 5.748 3.73783 6.35 5.003C6.445 5.203 6.383 5.442 6.203 5.57L4.045 7.112C5.36445 10.1865 7.81455 12.6365 10.889 13.956L12.429 11.802C12.4919 11.714 12.5838 11.6509 12.6885 11.6237C12.7932 11.5964 12.9042 11.6068 13.002 11.653C14.267 12.2539 15.6156 12.6601 17.002 12.858C17.141 12.878 17.324 12.9 17.552 12.922C17.6752 12.9346 17.7894 12.9926 17.8724 13.0846C17.9553 13.1766 18.0012 13.2961 18.001 13.42H18Z" fill="#FFFAF3"/>
+      </svg>
+      <div class="map-card-righttext">
+        Get<br><span style="color: rgba(255, 250, 243, 0.48); font-feature-settings: 'salt' on;">in touch</span>
+      </div>
+    </div>
+  </div>
+</template>
+
+<style scoped>
+.contentpage-one {
+  width: 1440px;
+  height: 841px;
+  border-radius: 24px 24px 24px 24px;
+  background-color: #4C6782;
+}
+
+.div-1 {
+  padding: 24px 24px 0px 24px;
+}
+
+.hero {
+  width: 1376px;
+  height: 292px;
+  //left: 55px;
+  margin-top: 50px;
+  position: relative;
+  margin-left: 32px;
+}
+
+.title-font {
+  left: 0px;
+  top: 0px;
+  position: absolute;
+  color: #FFFAF3;
+  font-family: "badafont3";
+  font-size: 100px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 70%;
+}
+
+.title2-font {
+  margin-left: 280px;
+  margin-top: 180px;
+  position: absolute;
+  color: #FFFAF3;
+  text-align: right;
+  font-family: "badafont3";
+  font-size: 100px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 70%;
+}
+
+.title3-font {
+  left: 151.69px;
+  top: 90px;
+  position: absolute;
+  color: #EBDDD2;
+  font-family: "badafont3";
+  font-size: 100px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 70%;
+}
+
+.content-image {
+  margin-top: 50px;
+  margin-left: 32px;
+  gap: 8px;
+  justify-content: flex-start;
+  align-items: center;
+  position: relative;
+  display: inline-flex;
+}
+
+.images1 {
+  width: 338px;
+  height: 225px;
+  position: absolute;
+  transform: rotate(180deg);
+  transform-origin: top left;
+  overflow: hidden;
+  border-radius: 27.04px
+}
+
+.images {
+  width: 335px;
+  height: 225px;
+  aspect-ratio: 402.93/225.31;
+  border-radius: 27.038px;
+}
+
+.text-one {
+  color: #F1F6FF;
+  font-family: "badafont2";
+  font-size: 19.764px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 21.741px; /* 110% */
+}
+
+.content-two {
+  //margin-top: 10px;
+  margin-left: 500px;
+}
+
+.icon-button1 {
+  top: 0px;
+  left: 1300px;
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border: none;
+  border-radius: 50%;
+  background: #EBDDD2;
+  //color: #7c705f;
+  cursor: pointer;
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+
+.content-three {
+  left: 1100px;
+  top: 70px;
+  position: absolute;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-end;
+  gap: 38px;
+  display: inline-flex
+}
+
+.text-two {
+  width: 254px;
+  text-align: right;
+  color: white;
+  font-size: 18px;
+  font-family: Badafont2;
+  font-weight: 400;
+  line-height: 22px;
+  word-wrap: break-word
+}
+
+.content-four {
+  //padding-left: 36px;
+  //padding-right: 36px;
+  //padding-top: 25.50px;
+  //padding-bottom: 25.50px;
+  padding: 20px;
+  background: #FFFAF3;
+  border-radius: 150px;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  display: flex;
+}
+
+.text-three {
+  color: #1E3006;
+  font-family: "Badafont1";
+  font-size: 21px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 21px; /* 100% */
+  text-transform: uppercase;
+}
+
+.gradient-line {
+  top: 711px;
+  position: absolute;
+  border-radius: 0 0 24px 24px;
+  width: 1440px;
+  height: 130px;
+  background: linear-gradient(180deg, rgba(30, 48, 6, 0) 0%, #5270AE 100%);
+}
+
+.contentpage-two {
+  width: 100%;
+  height: 598px;
+  position: relative;
+  overflow: hidden
+}
+
+.images-frames {
+  top: 112px;
+  left: 190px;
+  position: absolute;
+}
+
+.text-about {
+  width: 1200px;
+  top: 112px;
+  left: 32px;
+  position: absolute;
+  color: #1E3006;
+  font-family: "badafont1";
+  font-size: 78px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 80px; /* 102.564% */
+  letter-spacing: -1.56px;
+}
+.text-about-2 {
+  color: #4C6782;
+}
+
+.text-ab {
+  left: 32px;
+  top: 268px;
+  position: absolute;
+  width: 568.746px;
+  flex-shrink: 0;
+  color: #1E3006;
+  font-family: "Badafont2";
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 22px;
+}
+.text-ab1 {
+  left: 720px;
+  top: 268px;
+  position: absolute;
+  width: 600px;
+  flex-shrink: 0;
+  color: #1E3006;
+  font-family: "Badafont2";
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 22px;
+}
+.text-ab2 {
+  left: 720px;
+  top: 410px;
+  position: absolute;
+  width: 600px;
+  flex-shrink: 0;
+  color: #1E3006;
+  font-family: "Badafont2";
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 22px;
+}
+
+.contentpage-three {
+  width: 1440px;
+  height: 1440px;
+  left: 0px;
+  top: 1495px;
+  position: absolute;
+  overflow: hidden
+}
+
+.reviews-clients {
+  width: 1440px;
+  height: 790px;
+  left: 0px;
+  top: 650px;
+  border-radius: 32px;
+  position: relative;
+  background: #4C6782;
+  overflow: hidden;
+}
+
+.reviews {
+  color: #FFFAF3;
+  font-size: 18px;
+  font-family: Helvetica;
+  font-weight: 400;
+  line-height: 22px;
+  top: 48px;
+  left: 32px;
+  position: absolute;
+  word-wrap: break-word
+}
+
+.clients {
+  width: 569px;
+  color: #FFFAF3;
+  font-size: 100px;
+  font-family: Badafont3;
+  font-weight: 500;
+  line-height: 80px;
+  top: 110px;
+  left: 32px;
+  position: absolute;
+  word-wrap: break-word
+}
+
+.transpraction-white {
+  justify-content: flex-start;
+  align-items: flex-end;
+  gap: 32px;
+  display: inline-flex
+}
+
+.transpraction-white-1 {
+  width: 800px;
+  height: 402px;
+  position: relative;
+  background: rgba(255, 250, 243, 0.10);
+  overflow: hidden;
+  top: 256px;
+  left: 32px;
+  border-radius: 24px;
+  backdrop-filter: blur(20px);
+}
+
+.svg-profile {
+  width: 96px;
+  height: 96px;
+  left: 32px;
+  top: 32px;
+  position: absolute;
+  border-radius: 9999px
+}
+
+.profile-style {
+  left: 238px;
+  top: 32px;
+  position: absolute;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 12px;
+  display: inline-flex
+}
+
+.profile-style-text {
+  width: 530px;
+  color: #FFFAF3;
+  font-size: 18px;
+  font-family: badafont2;
+  font-weight: 400;
+  line-height: 22px;
+  word-wrap: break-word
+}
+
+.profile-style-text1 {
+  width: 530px;
+  color: #FFFAF3;
+  font-size: 18px;
+  font-family: badafont2;
+  font-weight: 400;
+  line-height: 22px;
+  word-wrap: break-word
+}
+
+.profile-number {
+  left: 32px;
+  top: 348px;
+  position: absolute;
+  color: #FFFAF3;
+  font-size: 18px;
+  font-family: badafont2;
+  font-weight: 400;
+  word-wrap: break-word
+}
+
+.profile-names {
+  left: 238px;
+  top: 324px;
+  position: absolute;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 2px;
+  display: inline-flex
+}
+
+.profile-names-2 {
+  color: #FFFAF3;
+  font-size: 18px;
+  font-family: badafont2;
+  font-weight: 400;
+  word-wrap: break-word
+}
+
+
+.profile-names-3 {
+  color: rgba(255, 250, 243, 0.60);
+  font-size: 18px;
+  font-family: badafont2;
+  font-weight: 400;
+  word-wrap: break-word
+}
+
+.transpraction-white-2 {
+  width: 800px;
+  height: 322px;
+  position: relative;
+  background: rgba(255, 250, 243, 0.10);
+  overflow: hidden;
+  top: 256px;
+  left: 32px;
+  border-radius: 24px;
+  backdrop-filter: blur(20px);
+}
+
+.svg-profile2 {
+  width: 96px;
+  height: 96px;
+  left: 32px;
+  top: 32px;
+  position: absolute;
+  border-radius: 9999px
+}
+
+.profile2-style {
+  left: 238px;
+  top: 32px;
+  position: absolute;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 12px;
+  display: inline-flex
+}
+
+.profile2-style-text {
+  width: 530px;
+  color: #FFFAF3;
+  font-size: 18px;
+  font-family: badafont2;
+  font-weight: 400;
+  line-height: 22px;
+  word-wrap: break-word
+}
+
+.profile2-number {
+  left: 32px;
+  top: 268px;
+  position: absolute;
+  color: #FFFAF3;
+  font-size: 18px;
+  font-family: badafont2;
+  font-weight: 400;
+  word-wrap: break-word
+}
+
+.profile2-names {
+  left: 238px;
+  top: 244px;
+  position: absolute;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 2px;
+  display: inline-flex
+}
+
+.profile2-names-2 {
+  color: #FFFAF3;
+  font-size: 18px;
+  font-family: badafont2;
+  font-weight: 400;
+  word-wrap: break-word
+}
+
+
+.profile2-names-3 {
+  color: rgba(255, 250, 243, 0.60);
+  font-size: 18px;
+  font-family: badafont2;
+  font-weight: 400;
+  word-wrap: break-word
+}
+
+.gradient-line-1 {
+  width: 1440px;
+  height: 130px;
+  position: absolute;
+  border-radius: 0 0 24px 24px;
+  top: 670px;
+  background: linear-gradient(180deg, rgba(30, 48, 6, 0) 0%, #5270AE 100%);
+
+}
+
+.contentpage-four {
+  width: 1440px;
+  height: 832px;
+  position: absolute;
+  top: 2930px;
+  overflow: hidden
+}
+
+.projects-our {
+  position: absolute;
+  top: 90px;
+  left: 32px;
+  color: #4C6782;
+  font-family: "badafont1";
+  font-size: 78px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 80px;
+  letter-spacing: -1.56px;
+}
+
+.numbers-pages {
+  position: absolute;
+  top: 90px;
+  left: 1256px;
+  color: #6A8042;
+  text-align: right;
+  font-family: "badafont2";
+  font-size: 78px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 80px; /* 102.564% */
+  letter-spacing: -1.56px;
+}
+
+.paint-num-pages {
+  color: rgba(106, 128, 66, 0.20);
+  font-family: "badafont2";
+  font-size: 78px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 80px;
+  letter-spacing: -1.56px;
+}
+
+.content-image-projects {
+  margin-top: 470px;
+  margin-left: 32px;
+  gap: 8px;
+  justify-content: flex-start;
+  align-items: center;
+  position: relative;
+  display: inline-flex;
+}
+
+.content-imagess {
+  position: absolute;
+  //top: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.content-imagess-2 {
+  position: absolute;
+  //top: 12px;
+  left: 900px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.image-4 {
+  width: 866.081px;
+  height: 487px;
+  border-radius: 24px;
+  flex-shrink: 0;
+  aspect-ratio: 866.08/487.00;
+}
+
+.text-four {
+  top: 528px;
+  position: absolute;
+  color: #1E3006;
+  font-family: "Badafont3";
+  font-size: 24px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 24px; /* 100% */
+}
+
+.button-reads {
+  padding: 18px 24px 16px 24px;
+  background: #6A8042;
+  border-radius: 150px;
+  border: none;
+  outline: none;
+  box-shadow: none;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  display: inline-flex;
+  position: absolute;
+  top: 510px;
+  left: 695px;
+}
+
+.text-reads {
+  color: #FFFAF3;
+  width: 117px;
+  text-align: center;
+  font-family: "badafont3";
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 14px;
+}
+
+.contentpage-five {
+  width: 1440px;
+  height: 832px;
+  position: absolute;
+  top: 3780px;
+  overflow: hidden
+}
+
+.text-bada {
+  top: 48px;
+  position: absolute;
+  color: rgba(30, 48, 6, 0.10);
+  font-family: "Badafont1";
+  font-size: 216px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 100%; /* 220px */
+}
+
+.text-fivespages {
+  top: 495px;
+  left: 32px;
+  position: absolute;
+  width: 250px;
+  color: rgba(30, 48, 6, 0.60);
+  font-family: "badafont3";
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 22px;
+}
+
+.group-one {
+  position: absolute;
+  top: 331px;
+  left: 706px;
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  max-width: 332px;
+}
+
+.group-one-icon {
+  flex-shrink: 0;
+}
+
+.group-one-text {
+  max-width: 250px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #1E3006;
+  font-family: "badafont2";
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 22px;
+}
+
+.group-two {
+  position: absolute;
+  top: 331px;
+  left: 1088px;
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  max-width: 332px;
+}
+
+.group-two-text {
+  max-width: 260px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #1E3006;
+  font-family: "badafont2";
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 22px;
+}
+
+.group-three {
+  position: absolute;
+  top: 517px;
+  left: 706px;
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  max-width: 332px;
+}
+
+.group-three-text {
+  max-width: 260px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #1E3006;
+  font-family: "badafont2";
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 22px;
+}
+
+.group-four {
+  position: absolute;
+  top: 517px;
+  left: 1088px;
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  max-width: 332px;
+}
+
+.group-four-text {
+  max-width: 260px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #1E3006;
+  font-family: "badafont2";
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 22px;
+}
+
+.contentpage-six {
+  width: 1440px;
+  height: 810px;
+  position: absolute;
+  top: 4540px;
+  border-radius: 24px;
+  background: #4C6782;
+}
+
+
+.gradient-line-2 {
+  width: 1440px;
+  height: 130px;
+  position: absolute;
+  border-radius: 0 0 24px 24px;
+  top: 680px;
+  background: linear-gradient(180deg, rgba(30, 48, 6, 0) 0%, #5270AE 100%);
+
+}
+
+.text-sixpages {
+  position: absolute;
+  top: 48px;
+  left: 32px;
+  color: #FFF;
+  font-family: "badafont2";
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 22px;
+}
+
+.text2-sixpages {
+  position: absolute;
+  max-width: 560.694px;
+  top: 110px;
+  left: 32px;
+  color: #FFF;
+  font-family: "badafont1";
+  font-size: 120px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 80%;
+}
+
+.text3-sixpages {
+  position: absolute;
+  max-width: 560.694px;
+  top: 342px;
+  left: 32px;
+  color: rgba(255, 250, 243, 0.60);
+  font-family: "badafont2";
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 22px;
+}
+
+.text4-sixpages {
+  position: absolute;
+  max-width: 560.694px;
+  top: 500px;
+  left: 32px;
+  color: #FFF;
+  font-family: "badafont2";
+  font-size: 32px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 40px;
+}
+
+.text5-sixpages {
+  position: absolute;
+  max-width: 560.694px;
+  top: 572px;
+  left: 32px;
+  color: rgba(255, 250, 243, 0.60);
+  font-family: "badafont2";
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 22px;
+}
+
+.text6-sixpages {
+  position: absolute;
+  max-width: 500px;
+  top: 604px;
+  left: 32px;
+  color: rgba(255, 250, 243, 0.60);
+  font-family: "badafont2";
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 22px;
+}
+
+.text7-sixpages {
+  color: #FFF;
+  top: 731px;
+  left: 32px;
+  position: absolute;
+  font-family: "badafont2";
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+}
+
+.text8-sixpages {
+  color: rgba(255, 250, 243, 0.60);
+}
+.border-sixpages {
+  display: flex;
+  position: relative;
+  top: 32px;
+  left: 858px;
+  width: 488px;
+  height: 488px;
+  align-items: center;
+  border-radius: 24px;
+  background: #FFF;
+}
+
+.images-sixpage {
+  position: absolute;
+  top: 60px;
+  left: 53px;
+  width: 350.911px;
+  height: 350.911px;
+  aspect-ratio: 350.91/350.91;
+}
+
+.border1-sixpages {
+  display: flex;
+  position: relative;
+  top: 60px;
+  left: 858px;
+  z-index: 1;
+  width: 488px;
+  height: 488px;
+  justify-content: center;
+  align-items: center;
+  //border-radius: 24px;
+  //background: #262324;
+}
+
+.images1-sixpage {
+  display: flex;
+  position: absolute;
+  justify-content: center;
+  align-items: center;
+  border-radius: 24px;
+  width: 488px;
+  height: 488px;
+  aspect-ratio: 488/488;
+}
+
+.contentpage-seven {
+  position: absolute;
+  top: 5350px;
+  width: 100%;
+  height: 450px;
+  overflow: hidden;
+  z-index: 2;
+}
+
+/* сама карта */
+.map {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* общие стили карточек */
+.map-card {
+  position: absolute;
+  background: #FFFAF3;
+  border-radius: 12px;
+  padding: 16px 20px;
+  font-size: 14px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+.map-card-content {
+  color: #1E3006;
+  font-family: "badafont2";
+  top: 24px;
+  left: 144px;
+  position: absolute;
+}
+.map-card.left {
+  font-family: "badafont2";
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 110%;
+  bottom: 24px;
+  left: 32px;
+  width: 670px;
+  height: 128px;
+}
+
+.map-card-content1 {
+  color: #6A8042;
+  font-family: "badafont1";
+}
+
+/* центральная */
+.map-card.center {
+  width: 329px;
+  height: 128px;
+  border-radius: 16px;
+  left: 726px;
+  bottom: 24px;
+  background: #FFFAF3;
+}
+
+.svg-icon3 {
+  position: relative;
+  top: 13px;
+  left: 12px;
+}
+
+.map-card-text {
+  position: absolute;
+  font-family: "badafont2";
+  font-size: 18px;
+  color: #1E3006;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 110%;
+  top: 84px;
+  left: 26px;
+}
+/* правая */
+.map-card.right {
+  font-family: "badafont4";
+  width: 329px;
+  height: 128px;
+  bottom: 24px;
+  right: 32px;
+  background: #4C6782;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.svg-icon4 {
+  position: relative;
+  top: 10px;
+  left: 12px;
+}
+
+.map-card-righttext {
+  position: absolute;
+  font-family: "badafont4";
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 110%;
+  top: 66px;
+  left: 26px;
+}
+</style>

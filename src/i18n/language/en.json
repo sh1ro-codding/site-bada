@@ -1,0 +1,82 @@
+{
+    "home": {
+    "hero": {
+        "line1": "An integrated",
+            "line2": "building the future",
+            "line3": "ecosystem for"
+    },
+    "features": {
+        "manufacturing": "Ready-to-use structural solutions for manufacturing and logistics",
+            "architecture": "Architectural projects designed for modern business needs",
+            "municipal": "Flexible solutions for municipal and multifunctional spaces"
+    },
+    "intro": {
+        "description": "Architecture, development, construction, renovation, and materials — united under one vision.",
+            "cta": "Explore projects"
+    }
+},
+
+    "about": {
+        "title": "About",
+        "titleHighlight": "BADA Group",
+        "description1": "BADA Group is a multiprofile ecosystem uniting architecture, development, construction, renovation, and materials under one vision.",
+        "description2": "We believe that strong projects are built through coordination, responsibility, and long-term thinking. By bringing specialized companies together, we deliver integrated solutions that reduce risk, simplify decision-making, and create lasting value.",
+        "description3": "Our approach is grounded in experience, teamwork, and transparent processes — allowing us to guide projects from idea to realization with clarity and confidence."
+},
+
+    "reviews": {
+    "label": "REVIEWS",
+        "title": "Client reviews",
+        "items": {
+        "first": {
+            "text1": "Working with BADA felt structured and predictable from the very beginning. Instead of fragmented communication and unclear responsibilities, we had a single, coordinated process where every stage was explained in advance. Decisions were not rushed — they were reasoned, documented, and aligned with the long-term goals of the project.",
+                "text2": "What mattered most to us was confidence. Confidence that timelines would be respected, that technical details were properly thought through, and that the team understood the bigger picture, not just isolated tasks.",
+                "author": "David L.",
+                "role": "Investor"
+        },
+        "second": {
+            "text": "What we valued most was the sense of order and confidence throughout the project. From the first discussions to the final stages, communication remained clear and consistent. Every decision was explained in context, and expectations were set realistically from the beginning. This approach made the process feel calm and manageable. Instead of reacting to problems, we were able to follow a clear structure and focus on informed decisions.",
+                "author": "Irina M.",
+                "role": "Private client"
+        }
+    }
+},
+
+    "projects": {
+    "title": "Our Projects",
+        "readMore": "READ MORE",
+        "items": {
+        "residential": "Residential building in Didi Dighomi",
+            "gldani": "Bada Gldani"
+    }
+},
+
+    "company": {
+    "headline": "BADA GROUP",
+        "subtitle": "Engaged in the process responsible for the result",
+        "points": {
+        "experience": "BADA Group has been operating in the construction and development market for over 15 years, delivering residential, commercial, cultural, and industrial projects across Georgia",
+            "team": "All projects are delivered by a highly qualified team of architects, engineers, and technical specialists with higher professional education and extensive practical experience",
+            "projects": "Over the years, BADA Group has successfully implemented more than 100 projects, establishing itself as a reliable and responsible partner in the Georgian construction market",
+            "quality": "Each project is executed using high-quality and energy-efficient materials, with continuous technical supervision ensuring durability, safety, and compliance with standards"
+    }
+},
+
+    "partners": {
+    "label": "PARTNERS",
+        "title": "Trusted partners",
+        "description": "We work with companies and studios that share our standards for quality and responsibility.",
+        "item": {
+        "name": "Stone",
+            "subtitle": "Natural stone & finishing materials partner",
+            "text": "Supplier of natural stone and finishing materials used in architectural and interior solutions."
+    }
+},
+
+    "contact": {
+    "office": "Our Office",
+        "address": "Georgia, Tbilisi, Khosharauli Street 29a",
+        "hours": "+995 500 500 255 • Monday / Friday 10:00 – 19:00",
+        "email": "info@badagroup.ge"
+}
+}
