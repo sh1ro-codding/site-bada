@@ -1,5 +1,14 @@
 <script setup>
 import Header from "@/components/Header.vue";
+
+import { useI18n } from 'vue-i18n'
+const { t, locale } = useI18n()
+
+const toggleLanguage = () => {
+  locale.value = locale.value === 'en' ? 'ge' : 'en'
+  localStorage.setItem('lang', locale.value)
+}
+
 </script>
 
 <template>
@@ -7,22 +16,22 @@ import Header from "@/components/Header.vue";
     <div class="div-1">
     <Header />
     <section class="hero">
-      <div class="title-font">An integrated</div>
-      <div class="title2-font">building the future</div>
-      <div class="title3-font">ecosystem for</div>
+      <div class="title-font">{{ $t("home.hero.line1") }}</div>
+      <div class="title2-font">{{ $t("home.hero.line2") }}</div>
+      <div class="title3-font">{{ $t("home.hero.line3") }}</div>
     </section>
     <div class="content-image">
       <div class="contentim">
         <img class="images" src="..\assets\images\image-1.png" />
-        <div class="text-one">Ready-to-use structural solutions for manufacturing and logistics</div>
+        <div class="text-one">{{ $t("home.features.manufacturing") }}</div>
       </div>
       <div class="contentim">
         <img class="images" src="..\assets\images\image-2.png" />
-        <div class="text-image1">Architectural projects designed for modern business needs</div>
+        <div class="text-image1">{{ $t("home.features.architecture") }}</div>
       </div>
       <div class="contentim3">
         <img class="images" src="..\assets\images\image-3.png" />
-        <div class="text-image2">Flexible solutions for municipal and multifunctional spaces</div>
+        <div class="text-image2">{{ $t("home.features.municipal") }}</div>
       </div>
       <div class="content-two">
         <button class="icon-button1">
@@ -38,9 +47,9 @@ import Header from "@/components/Header.vue";
           </svg>
         </button>
         <div class="content-three">
-          <div class="text-two">Architecture, development, construction, renovation, and materials — united under one vision.</div>
+          <div class="text-two">{{ $t("home.intro.description") }}</div>
           <div class="content-four">
-            <div class="text-three">Explore projects</div>
+            <div class="text-three">{{ $t("home.intro.cta") }}</div>
           </div>
         </div>
       </div>
@@ -68,16 +77,16 @@ import Header from "@/components/Header.vue";
       </svg>
     </div>
     <div class="text-about">
-      About <span class="text-about-2">BADA Group</span>
+      {{ $t("about.title") }} <span class="text-about-2">BADA Group</span>
     </div>
     <div class="text-ab">
-      BADA Group is a multiprofile ecosystem uniting architecture, development, construction, renovation, and materials under one vision.
+      {{ $t("about.description1") }}
     </div>
     <div class="text-ab1">
-      We believe that strong projects are built through coordination, responsibility, and long-term thinking. By bringing specialized companies together, we deliver integrated solutions that reduce risk, simplify decision-making, and create lasting value.
+      {{ $t("about.description2") }}
     </div>
     <div class="text-ab2">
-      Our approach is grounded in experience, teamwork, and transparent processes — allowing us to guide projects from idea to realization with clarity and confidence.
+      {{ $t("about.description3") }}
     </div>
   </div>
   <div class="contentpage-three">
@@ -102,36 +111,36 @@ import Header from "@/components/Header.vue";
         </svg>
 
       </div>
-      <div class="reviews">REVIEWS</div>
+      <div class="reviews">{{ $t("reviews.label") }}</div>
       <div class="clients">
-        Client reviews
+        {{ $t("reviews.title") }}
       </div>
       <div class="transpraction-white">
         <div class="transpraction-white-1">
           <img class="svg-profile" src="..\assets\images\Ellipse 2.svg" />
           <div class="profile-style">
-            <div class="profile-style-text">Working with BADA felt structured and predictable from the very beginning. Instead of fragmented communication and unclear responsibilities, we had a single, coordinated process where every stage was explained in advance. Decisions were not rushed — they were reasoned, documented, and aligned with the long-term goals of the project.</div>
-            <div class="profile-style-text1">What mattered most to us was confidence. Confidence that timelines would be respected, that technical details were properly thought through, and that the team understood the bigger picture, not just isolated tasks.</div>
+            <div class="profile-style-text">{{ $t("reviews.items.first.text1") }}</div>
+            <div class="profile-style-text1">{{ $t("reviews.items.first.text2") }}</div>
           </div>
           <div class="profile-number">
             <span>1 </span><span>/ 5</span>
           </div>
           <div class="profile-names">
-            <div class="profile-names-2">David L.</div>
-            <div class="profile-names-3">Investor</div>
+            <div class="profile-names-2">{{ $t("reviews.items.first.author") }}</div>
+            <div class="profile-names-3">{{ $t("reviews.items.first.role") }}</div>
           </div>
         </div>
         <div class="transpraction-white-2">
           <img class="svg-profile2" src="..\assets\images\Ellipse 2.svg" />
           <div class="profile2-style">
-            <div class="profile2-style-text">What we valued most was the sense of order and confidence throughout the project. From the first discussions to the final stages, communication remained clear and consistent. Every decision was explained in context, and expectations were set realistically from the beginning. This approach made the process feel calm and manageable. Instead of reacting to problems, we were able to follow a clear structure and focus on informed decisions. </div>
+            <div class="profile2-style-text">{{ $t("reviews.items.second.text") }}</div>
           </div>
           <div class="profile2-number">
             <span>2 </span><span>/ 5</span>
           </div>
           <div class="profile2-names">
-            <div class="profile2-names-2">Irina M.</div>
-            <div class="profile2-names-3">Private client</div>
+            <div class="profile2-names-2">{{ $t("reviews.items.second.author") }}</div>
+            <div class="profile2-names-3">{{ $t("reviews.items.second.role") }}</div>
           </div>
         </div>
       </div>
@@ -139,21 +148,21 @@ import Header from "@/components/Header.vue";
     </div>
   </div>
   <div class="contentpage-four">
-    <div class="projects-our">Our Projects</div>
+    <div class="projects-our">{{ $t("projects.title") }}</div>
     <div class="numbers-pages">2<span class="paint-num-pages">/15</span></div>
     <div class="content-image-projects">
       <div class="content-imagess">
         <img class="image-4" src="..\assets\images\imagesd.png" />
-        <div class="text-four">Residential building in Didi Dighomi</div>
+        <div class="text-four">{{ $t("projects.items.residential") }}</div>
         <button class="button-reads">
           <div class="text-reads">
-            READ MORE
+            {{ $t("projects.readMore") }}
           </div>
         </button>
       </div>
       <div class="content-imagess-2">
         <img class="image-4" src="..\assets\images\image-5.png" />
-        <div class="text-four">Bada Gldani</div>
+        <div class="text-four">{{ $t("projects.items.gldani") }}</div>
       </div>
     </div>
   </div>
@@ -162,8 +171,7 @@ import Header from "@/components/Header.vue";
       BADA GROUP
     </div>
     <div class="text-fivespages">
-      Engaged in the process
-      responsible for the result
+      {{ $t("company.subtitle") }}
     </div>
     <div class="container-pagesfive">
       <div class="group-one">
@@ -181,7 +189,7 @@ import Header from "@/components/Header.vue";
           />
         </svg>
         <div class="group-one-text">
-          BADA Group has been operating in the construction and development market for over 15 years, delivering residential, commercial, cultural, and industrial projects across Georgia
+          {{ $t("company.points.experience") }}
         </div>
       </div>
       <div class="group-two">
@@ -199,7 +207,7 @@ import Header from "@/components/Header.vue";
           />
         </svg>
         <div class="group-two-text">
-          All projects are delivered by a highly qualified team of architects, engineers, and technical specialists with higher professional education and extensive practical experience
+          {{ $t("company.points.team") }}
         </div>
       </div>
       <div class="group-three">
@@ -217,7 +225,7 @@ import Header from "@/components/Header.vue";
           />
         </svg>
         <div class="group-three-text">
-          Over the years, BADA Group has successfully implemented more than 100 projects, establishing itself as a reliable and responsible partner in the Georgian construction market
+          {{ $t("company.points.projects") }}
         </div>
       </div>
       <div class="group-four">
@@ -235,7 +243,7 @@ import Header from "@/components/Header.vue";
           />
         </svg>
         <div class="group-four-text">
-          Each project is executed using high-quality and energy-efficient materials, with continuous technical supervision ensuring durability, safety, and compliance with standards
+          {{ $t("company.points.quality") }}
         </div>
       </div>
     </div>
@@ -261,22 +269,22 @@ import Header from "@/components/Header.vue";
     </div>
 
     <div class="text-sixpages">
-      PARTNERS
+      {{ $t("partners.label") }}
     </div>
     <div class="text2-sixpages">
-      Trusted partners
+      {{ $t("partners.title") }}
     </div>
     <div class="text3-sixpages">
-      We work with companies and studios that share our standards for quality and responsibility.
+      {{ $t("partners.description") }}
     </div>
     <div class="text4-sixpages">
-      Stone
+      {{ $t("partners.item.name") }}
     </div>
     <div class="text5-sixpages">
-      Natural stone & finishing materials partner
+      {{ $t("partners.item.subtitle") }}
     </div>
     <div class="text6-sixpages">
-      Supplier of natural stone and finishing materials used in architectural and interior solutions.
+      {{ $t("partners.item.text") }}
     </div>
     <div class="text7-sixpages">
       1 <span class="text8-sixpages">/ 5</span>
@@ -629,13 +637,18 @@ import Header from "@/components/Header.vue";
 }
 
 .clients {
-  width: 569px;
+  width: 573px;
   color: #FFFAF3;
-  font-size: 100px;
-  font-family: Badafont3;
+  font-size: 95px;
+  //font-family: Badafont3;
+  font-family:
+      "Badafont3",
+      "Noto Sans Georgian",
+      system-ui,
+      sans-serif;
   font-weight: 500;
-  line-height: 80px;
-  top: 110px;
+  line-height: 90px;
+  top: 100px;
   left: 32px;
   position: absolute;
   word-wrap: break-word
@@ -1015,7 +1028,7 @@ import Header from "@/components/Header.vue";
 }
 
 .group-two-text {
-  max-width: 260px;
+  max-width: 270px;
   font-size: 14px;
   line-height: 1.5;
   color: #1E3006;
@@ -1023,7 +1036,7 @@ import Header from "@/components/Header.vue";
   font-size: 18px;
   font-style: normal;
   font-weight: 400;
-  line-height: 22px;
+  line-height: 20px;
 }
 
 .group-three {
@@ -1037,7 +1050,7 @@ import Header from "@/components/Header.vue";
 }
 
 .group-three-text {
-  max-width: 260px;
+  max-width: 280px;
   font-size: 14px;
   line-height: 1.5;
   color: #1E3006;
@@ -1333,5 +1346,450 @@ import Header from "@/components/Header.vue";
   line-height: 110%;
   top: 66px;
   left: 26px;
+}
+@media (max-width: 744px) {
+  .contentpage-one,
+  .contentpage-two,
+  .contentpage-three,
+  .contentpage-four,
+  .contentpage-five,
+  .contentpage-six,
+  .contentpage-seven {
+    width: 744px;
+    left: 0;
+  }
+
+  .contentpage-one {
+    height: 980px;
+    position: relative;
+  }
+
+  .div-1 {
+    padding: 20px;
+  }
+
+  .hero {
+    width: 100%;
+    height: auto;
+    margin: 32px 0 0 0;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .title-font,
+  .title2-font,
+  .title3-font {
+    position: static;
+    font-size: 64px;
+    line-height: 80%;
+  }
+
+  .title2-font {
+    text-align: left;
+    margin-top: 0;
+  }
+
+  .content-image {
+    margin: 32px 0 0 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .contentim3 {
+    grid-column: 1 / -1;
+  }
+
+  .content-two {
+    margin: 0;
+    grid-column: 1 / -1;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .images {
+    width: 100%;
+    height: auto;
+  }
+
+  .text-one,
+  .text-image1,
+  .text-image2 {
+    position: static;
+    margin-top: 12px;
+    width: 100%;
+  }
+
+  .icon-button1 {
+    position: static;
+    width: 44px;
+    height: 44px;
+  }
+
+  .content-three {
+    position: static;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .text-two {
+    width: 100%;
+    text-align: left;
+  }
+
+  .content-four {
+    padding: 16px 20px;
+  }
+
+  .text-three {
+    font-size: 18px;
+    line-height: 18px;
+  }
+
+  .gradient-line {
+    width: 100%;
+    height: 90px;
+    top: auto;
+    bottom: 0;
+    left: 0;
+  }
+
+  .contentpage-two {
+    height: auto;
+    position: relative;
+    padding: 80px 20px 100px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .images-frames {
+    top: 40px;
+    left: -140px;
+    transform: scale(0.55);
+    transform-origin: top left;
+  }
+
+  .text-about {
+    position: static;
+    width: 100%;
+    font-size: 48px;
+    line-height: 52px;
+    margin-bottom: 8px;
+  }
+
+  .text-ab,
+  .text-ab1,
+  .text-ab2 {
+    position: static;
+    width: 100%;
+    font-size: 18px;
+    line-height: 22px;
+  }
+
+  .contentpage-three {
+    height: auto;
+    position: relative;
+    padding-bottom: 80px;
+  }
+
+  .contentpage-three > img {
+    width: 744px;
+    height: auto;
+    position: absolute;
+    left: 0;
+    top: 0;
+  }
+
+  .reviews-clients {
+    width: 744px;
+    height: 760px;
+    margin-top: 420px;
+    border-radius: 24px;
+  }
+
+  .reviews {
+    top: 32px;
+    left: 20px;
+  }
+
+  .clients {
+    width: 420px;
+    font-size: 56px;
+    line-height: 58px;
+    top: 72px;
+    left: 20px;
+  }
+
+  .transpraction-white {
+    position: relative;
+    top: 220px;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 0 20px;
+  }
+
+  .transpraction-white-1,
+  .transpraction-white-2 {
+    width: 100%;
+    left: 0;
+    top: 0;
+  }
+
+  .profile-style,
+  .profile2-style,
+  .profile-names,
+  .profile2-names {
+    left: 160px;
+  }
+
+  .profile-style-text,
+  .profile-style-text1,
+  .profile2-style-text {
+    width: 100%;
+    max-width: 500px;
+  }
+
+  .gradient-line-1 {
+    width: 100%;
+    height: 90px;
+    top: auto;
+    bottom: 0;
+    left: 0;
+  }
+
+  .contentpage-four {
+    height: auto;
+    position: relative;
+    padding: 80px 20px 96px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .projects-our {
+    position: static;
+    font-size: 48px;
+    line-height: 52px;
+  }
+
+  .numbers-pages {
+    position: static;
+    font-size: 48px;
+    line-height: 52px;
+    align-self: flex-end;
+  }
+
+  .paint-num-pages {
+    font-size: 48px;
+    line-height: 52px;
+  }
+
+  .content-image-projects {
+    margin: 32px 0 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+    position: static;
+  }
+
+  .content-imagess,
+  .content-imagess-2 {
+    position: static;
+    left: 0;
+  }
+
+  .image-4 {
+    width: 100%;
+    height: auto;
+  }
+
+  .text-four {
+    position: static;
+    margin-top: 16px;
+    font-size: 20px;
+    line-height: 22px;
+  }
+
+  .button-reads {
+    position: static;
+    margin-top: 12px;
+  }
+
+  .contentpage-five {
+    height: auto;
+    position: relative;
+    padding: 80px 20px 96px;
+  }
+
+  .text-bada {
+    position: static;
+    font-size: 120px;
+    line-height: 100%;
+  }
+
+  .text-fivespages {
+    position: static;
+    margin-top: 24px;
+    width: 100%;
+  }
+
+  .container-pagesfive {
+    margin-top: 32px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .group-one,
+  .group-two,
+  .group-three,
+  .group-four {
+    position: static;
+    left: 0;
+    top: 0;
+    max-width: 100%;
+  }
+
+  .contentpage-six {
+    height: auto;
+    position: relative;
+    padding: 80px 20px 120px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .text-sixpages,
+  .text2-sixpages,
+  .text3-sixpages,
+  .text4-sixpages,
+  .text5-sixpages,
+  .text6-sixpages,
+  .text7-sixpages {
+    position: static;
+    max-width: 100%;
+  }
+
+  .text2-sixpages {
+    font-size: 72px;
+    line-height: 78%;
+  }
+
+  .text3-sixpages,
+  .text5-sixpages,
+  .text6-sixpages {
+    font-size: 16px;
+    line-height: 20px;
+  }
+
+  .text4-sixpages {
+    font-size: 26px;
+    line-height: 32px;
+  }
+
+  .border-sixpages,
+  .border1-sixpages {
+    position: relative;
+    left: 0;
+    top: 0;
+    width: 320px;
+    height: 320px;
+    margin: 32px auto 0;
+  }
+
+  .border1-sixpages {
+    margin-top: -260px;
+  }
+
+  .images-sixpage {
+    width: 230px;
+    height: 230px;
+    top: 45px;
+    left: 45px;
+  }
+
+  .images1-sixpage {
+    width: 320px;
+    height: 320px;
+  }
+
+  .gradient-line-2 {
+    width: 100%;
+    height: 90px;
+    top: auto;
+    bottom: 0;
+    left: 0;
+  }
+
+  .contentpage-seven {
+    position: relative;
+    top: 0;
+    height: 520px;
+  }
+
+  .map-card {
+    position: absolute;
+    left: 20px;
+    right: 20px;
+  }
+
+  .map-card.left {
+    bottom: 168px;
+    width: auto;
+    height: auto;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .map-card.left img {
+    width: 88px;
+    height: auto;
+  }
+
+  .map-card-content {
+    position: static;
+  }
+
+  .map-card.center {
+    bottom: 92px;
+    width: auto;
+    height: auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .map-card.right {
+    bottom: 20px;
+    width: auto;
+    height: auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .map-card-text,
+  .map-card-righttext {
+    position: static;
+    margin-left: 12px;
+  }
+
+  .svg-icon3,
+  .svg-icon4 {
+    top: 0;
+    left: 0;
+  }
 }
 </style>
