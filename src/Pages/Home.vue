@@ -9,6 +9,207 @@ const toggleLanguage = () => {
   localStorage.setItem('lang', locale.value)
 }
 
+import { ref, computed, onMounted, onUnmounted, nextTick } from "vue"
+
+/**
+ * 5 отзывов (лучше держать тексты в i18n, тут ключи оставлены)
+ * Структура под твой макет: 1-й может иметь text2, остальные можно без
+ */
+const reviews = [
+  {
+    avatar: new URL("../assets/images/Ellipse 2.svg", import.meta.url).href,
+    text1: "reviews.items.first.text1",
+    text2: "reviews.items.first.text2",
+    author: "reviews.items.first.author",
+    role: "reviews.items.first.role",
+  },
+  {
+    avatar: new URL("../assets/images/Ellipse 2.svg", import.meta.url).href,
+    text1: "reviews.items.second.text",
+    text2: null,
+    author: "reviews.items.second.author",
+    role: "reviews.items.second.role",
+  },
+  {
+    avatar: new URL("../assets/images/Ellipse 2.svg", import.meta.url).href,
+    text1: "reviews.items.third.text",
+    text2: null,
+    author: "reviews.items.third.author",
+    role: "reviews.items.third.role",
+  },
+  {
+    avatar: new URL("../assets/images/Ellipse 2.svg", import.meta.url).href,
+    text1: "reviews.items.fourth.text",
+    text2: null,
+    author: "reviews.items.fourth.author",
+    role: "reviews.items.fourth.role",
+  },
+  {
+    avatar: new URL("../assets/images/Ellipse 2.svg", import.meta.url).href,
+    text1: "reviews.items.fifth.text",
+    text2: null,
+    author: "reviews.items.fifth.author",
+    role: "reviews.items.fifth.role",
+  },
+]
+
+const total = reviews.length
+const index = ref(0)
+
+/**
+ * В DOM держим 3 карточки:
+ * [left(active), right(next), upcoming(nextNext)]
+ * upcoming нужен только чтобы справа “появлялось” без рывка.
+ */
+const cards = ref([
+  reviews[0],
+  reviews[1],
+  reviews[2],
+])
+
+const stage = ref("idle") // 'idle' | 'anim'
+const trackRef = ref(null)
+
+// под твой макет: ширина карточки 800, gap 32
+const SHIFT = 832
+const DURATION = 900
+const INTERVAL = 6000 // поменяй на 5000/8000 как хочешь
+
+const activeNum = computed(() => index.value + 1)
+const nextNum = computed(() => ((index.value + 1) % total) + 1)
+
+const run = async () => {
+  if (stage.value === "anim") return
+  stage.value = "anim"
+
+  // запускаем движение трека влево
+  const track = trackRef.value
+  if (track) track.style.transform = `translateX(-${SHIFT}px)`
+
+  // после окончания — переставляем данные БЕЗ видимого скачка
+  setTimeout(async () => {
+    // сдвигаем индекс
+    index.value = (index.value + 1) % total
+
+    // после сдвига:
+    // новый active = старый next
+    // новый next   = старый upcoming
+    // новый upcoming = следующий по кругу
+    const nextIndex = (index.value + 1) % total
+    const upcomingIndex = (index.value + 2) % total
+
+    cards.value = [
+      reviews[index.value],
+      reviews[nextIndex],
+      reviews[upcomingIndex],
+    ]
+
+    await nextTick()
+
+    // мгновенно возвращаем transform обратно без transition (мы его не используем на inline)
+    if (track) track.style.transform = "translateX(0)"
+    stage.value = "idle"
+  }, DURATION)
+}
+
+let J
+onMounted(() => {
+  J = setInterval(run, INTERVAL)
+})
+onUnmounted(() => clearInterval(J))
+
+// ===== PROJECTS CAROUSEL =====
+/* ---------- DATA ---------- */
+const projectsData = [
+  {
+    image: new URL("../assets/images/image-5.png", import.meta.url).href,
+    title: "projects.items.gldani",
+  },
+  {
+    image: new URL("../assets/images/imagesd.png", import.meta.url).href,
+    title: "projects.items.residential",
+  },
+  {
+    image: new URL("../assets/images/image-5.png", import.meta.url).href,
+    title: "projects.items.third",
+  },
+  // можешь расширить до 15
+]
+
+/* ---------- STATE ---------- */
+const projectsTotalSafe = projectsData.length
+const projectsIndexSafe = ref(0)
+
+/* В DOM всегда 3 карточки:
+   [ACTIVE, NEXT, UPCOMING]
+*/
+const projectsCardsSafe = ref([
+  projectsData[0],
+  projectsData[1],
+  projectsData[2],
+])
+
+/* ---------- REF ---------- */
+const projectsTrackSafeRef = ref(null)
+
+/* ---------- TIMING ---------- */
+const PROJECT_SHIFT = 898
+const PROJECT_DURATION = 900
+const PROJECT_INTERVAL = 6000
+
+let projectsTimerSafe = null
+
+/* ---------- COUNTER ---------- */
+const projectsCounterSafe = computed(
+    () => projectsIndexSafe.value + 1
+)
+
+/* =====================================================
+   SLIDE LOGIC (без стопов и фризов)
+===================================================== */
+const slideProjectsSafe = async () => {
+  const projectsRail = projectsTrackSafeRef.value
+  if (!projectsRail) return
+
+  /* запускаем анимацию */
+  projectsRail.style.transition =
+      "transform 0.9s cubic-bezier(0.4,0,0.2,1)"
+  projectsRail.style.transform = `translateX(-${PROJECT_SHIFT}px)`
+
+  /* после завершения */
+  setTimeout(async () => {
+    /* выключаем transition */
+    projectsRail.style.transition = "none"
+
+    /* обновляем индекс */
+    projectsIndexSafe.value =
+        (projectsIndexSafe.value + 1) % projectsTotalSafe
+
+    /* обновляем карточки */
+    projectsCardsSafe.value = [
+      projectsData[projectsIndexSafe.value],
+      projectsData[(projectsIndexSafe.value + 1) % projectsTotalSafe],
+      projectsData[(projectsIndexSafe.value + 2) % projectsTotalSafe],
+    ]
+
+    await nextTick()
+
+    /* мгновенно возвращаем трек */
+    projectsRail.style.transform = "translateX(0)"
+  }, PROJECT_DURATION)
+}
+
+/* ---------- LIFECYCLE ---------- */
+onMounted(() => {
+  projectsTimerSafe = setInterval(
+      slideProjectsSafe,
+      PROJECT_INTERVAL
+  )
+})
+
+onUnmounted(() => {
+  clearInterval(projectsTimerSafe)
+})
 </script>
 
 <template>
@@ -115,57 +316,126 @@ const toggleLanguage = () => {
       <div class="clients">
         {{ $t("reviews.title") }}
       </div>
-      <div class="transpraction-white">
-        <div class="transpraction-white-1">
-          <img class="svg-profile" src="..\assets\images\Ellipse 2.svg" />
-          <div class="profile-style">
-            <div class="profile-style-text">{{ $t("reviews.items.first.text1") }}</div>
-            <div class="profile-style-text1">{{ $t("reviews.items.first.text2") }}</div>
+
+      <div class="reviews-carousel">
+        <div
+            ref="trackRef"
+            class="reviews-track"
+            :class="{ anim: stage === 'anim' }"
+        >
+          <!-- ACTIVE (левая, большая) -->
+          <div class="review-card review-active">
+            <img class="review-avatar left-avatar" :src="cards[0].avatar" alt="" />
+
+            <div class="review-text left-text">
+              <div class="review-p">{{ $t(cards[0].text1) }}</div>
+              <div v-if="cards[0].text2" class="review-p mt">
+                {{ $t(cards[0].text2) }}
+              </div>
+            </div>
+
+            <div class="review-counter left-counter">
+              {{ activeNum }} <span>/ {{ total }}</span>
+            </div>
+
+            <div class="review-author left-author">
+              <div class="author-name">{{ $t(cards[0].author) }}</div>
+              <div class="author-role">{{ $t(cards[0].role) }}</div>
+            </div>
           </div>
-          <div class="profile-number">
-            <span>1 </span><span>/ 5</span>
+
+          <!-- NEXT (правая, меньшая) -->
+          <div class="review-card review-next">
+            <img class="review-avatar right-avatar" :src="cards[1].avatar" alt="" />
+
+            <div class="review-text right-text">
+              <div class="review-p">
+                {{ $t(cards[1].text1) }}
+              </div>
+            </div>
+
+            <div class="review-counter right-counter">
+              {{ nextNum }} <span>/ {{ total }}</span>
+            </div>
+
+            <div class="review-author right-author">
+              <div class="author-name">{{ $t(cards[1].author) }}</div>
+              <div class="author-role">{{ $t(cards[1].role) }}</div>
+            </div>
           </div>
-          <div class="profile-names">
-            <div class="profile-names-2">{{ $t("reviews.items.first.author") }}</div>
-            <div class="profile-names-3">{{ $t("reviews.items.first.role") }}</div>
-          </div>
-        </div>
-        <div class="transpraction-white-2">
-          <img class="svg-profile2" src="..\assets\images\Ellipse 2.svg" />
-          <div class="profile2-style">
-            <div class="profile2-style-text">{{ $t("reviews.items.second.text") }}</div>
-          </div>
-          <div class="profile2-number">
-            <span>2 </span><span>/ 5</span>
-          </div>
-          <div class="profile2-names">
-            <div class="profile2-names-2">{{ $t("reviews.items.second.author") }}</div>
-            <div class="profile2-names-3">{{ $t("reviews.items.second.role") }}</div>
+
+          <!-- UPCOMING (третья — за экраном справа, чтобы появление было плавным) -->
+          <div class="review-card review-upcoming" aria-hidden="true">
+            <img class="review-avatar right-avatar" :src="cards[2].avatar" alt="" />
+            <div class="review-text right-text">
+              <div class="review-p">
+                {{ $t(cards[2].text1) }}
+              </div>
+            </div>
+            <div class="review-counter right-counter">
+              {{ ((index + 2) % total) + 1 }} <span>/ {{ total }}</span>
+            </div>
+            <div class="review-author right-author">
+              <div class="author-name">{{ $t(cards[2].author) }}</div>
+              <div class="author-role">{{ $t(cards[2].role) }}</div>
+            </div>
           </div>
         </div>
       </div>
+
       <div class="gradient-line-1"></div>
     </div>
   </div>
   <div class="contentpage-four">
-    <div class="projects-our">{{ $t("projects.title") }}</div>
-    <div class="numbers-pages">2<span class="paint-num-pages">/15</span></div>
-    <div class="content-image-projects">
-      <div class="content-imagess">
-        <img class="image-4" src="..\assets\images\imagesd.png" />
-        <div class="text-four">{{ $t("projects.items.residential") }}</div>
-        <button class="button-reads">
-          <div class="text-reads">
-            {{ $t("projects.readMore") }}
+
+    <!-- TITLE -->
+    <div class="projects-our">
+      Our Projects
+    </div>
+
+    <!-- COUNTER -->
+    <div class="numbers-pages">
+      {{ projectsCounterSafe }}
+      <span class="paint-num-pages">/ {{ projectsTotalSafe }}</span>
+    </div>
+
+    <!-- CAROUSEL -->
+    <div class="projects-carousel">
+      <div
+          ref="projectsTrackSafeRef"
+          class="projects-track"
+      >
+
+        <!-- ACTIVE -->
+        <div class="project-card project-active">
+          <img :src="projectsCardsSafe[0].image" />
+
+          <div class="project-footer">
+            <div class="project-title">
+              {{ $t(projectsCardsSafe[0].title) }}
+            </div>
+
+            <button class="button-reads">
+              {{ $t("projects.readMore") }}
+            </button>
           </div>
-        </button>
-      </div>
-      <div class="content-imagess-2">
-        <img class="image-4" src="..\assets\images\image-5.png" />
-        <div class="text-four">{{ $t("projects.items.gldani") }}</div>
+        </div>
+
+        <!-- NEXT -->
+        <div class="project-card project-next">
+          <img :src="projectsCardsSafe[1].image" />
+        </div>
+
+        <!-- UPCOMING (за экраном) -->
+        <div class="project-card project-upcoming">
+          <img :src="projectsCardsSafe[2].image" />
+        </div>
+
       </div>
     </div>
   </div>
+
+
   <div class="contentpage-five">
     <div class="text-bada">
       BADA GROUP
@@ -640,12 +910,7 @@ const toggleLanguage = () => {
   width: 573px;
   color: #FFFAF3;
   font-size: 95px;
-  //font-family: Badafont3;
-  font-family:
-      "Badafont3",
-      "Noto Sans Georgian",
-      system-ui,
-      sans-serif;
+  font-family: "Badafont3", "Noto Sans Georgian", system-ui, sans-serif;
   font-weight: 500;
   line-height: 90px;
   top: 100px;
@@ -654,184 +919,125 @@ const toggleLanguage = () => {
   word-wrap: break-word
 }
 
-.transpraction-white {
-  justify-content: flex-start;
-  align-items: flex-end;
-  gap: 32px;
-  display: inline-flex
+/* контейнер карусели */
+.reviews-carousel{
+  position: absolute; /* если у тебя было в абсолюте в contentpage-three */
+  top: 256px;         /* подгони под свой блок, если нужно */
+  left: 32px;
+  width: 1376px;
+  overflow: hidden;
 }
 
-.transpraction-white-1 {
+/* трек с 3 карточками */
+.reviews-track{
+  display: flex;
+  gap: 32px;
+  transform: translateX(0);
+  will-change: transform;
+}
+
+/* движение */
+.reviews-track.anim{
+  transition: transform 0.9s cubic-bezier(0.4,0,0.2,1);
+}
+
+/* общая карточка */
+.review-card{
+  position: relative;
   width: 800px;
   height: 402px;
-  position: relative;
-  background: rgba(255, 250, 243, 0.10);
-  overflow: hidden;
-  top: 256px;
-  left: 32px;
   border-radius: 24px;
+  background: rgba(255, 250, 243, 0.10);
   backdrop-filter: blur(20px);
+  flex-shrink: 0;
+  overflow: hidden;
+  transform-origin: center;
 }
 
-.svg-profile {
+/* active / next размеры как на скрине */
+.review-active{
+  transform: scale(1);
+  opacity: 1;
+}
+.review-next{
+  transform: scale(0.92);
+  opacity: 0.85;
+}
+.review-upcoming{
+  transform: scale(0.92);
+  opacity: 0.85;
+}
+
+/* во время анимации: next увеличивается, active уменьшается */
+.reviews-track.anim .review-active{
+  transform: scale(0.92);
+  opacity: 0.7;
+  transition: transform 0.9s cubic-bezier(0.4,0,0.2,1), opacity 0.9s ease;
+}
+.reviews-track.anim .review-next{
+  transform: scale(1);
+  opacity: 1;
+  transition: transform 0.9s cubic-bezier(0.4,0,0.2,1), opacity 0.9s ease;
+}
+
+/* аватары */
+.review-avatar{
   width: 96px;
   height: 96px;
-  left: 32px;
-  top: 32px;
+  border-radius: 9999px;
   position: absolute;
-  border-radius: 9999px
-}
-
-.profile-style {
-  left: 238px;
   top: 32px;
-  position: absolute;
-  flex-direction: column;
-  justify-content: flex-start;
-  align-items: flex-start;
-  gap: 12px;
-  display: inline-flex
 }
+.left-avatar{ left: 32px; }
+.right-avatar{ left: 32px; } /* как на скрине в правой карточке тоже слева */
 
-.profile-style-text {
-  width: 530px;
+/* текстовые блоки */
+.review-text{
+  position: absolute;
+  top: 32px;
   color: #FFFAF3;
-  font-size: 18px;
   font-family: badafont2;
-  font-weight: 400;
+  font-size: 18px;
   line-height: 22px;
-  word-wrap: break-word
 }
-
-.profile-style-text1 {
+.left-text{
+  left: 238px;
   width: 530px;
-  color: #FFFAF3;
-  font-size: 18px;
-  font-family: badafont2;
-  font-weight: 400;
-  line-height: 22px;
-  word-wrap: break-word
 }
-
-.profile-number {
-  left: 32px;
-  top: 348px;
-  position: absolute;
-  color: #FFFAF3;
-  font-size: 18px;
-  font-family: badafont2;
-  font-weight: 400;
-  word-wrap: break-word
-}
-
-.profile-names {
+.right-text{
   left: 238px;
-  top: 324px;
-  position: absolute;
-  flex-direction: column;
-  justify-content: flex-start;
-  align-items: flex-start;
-  gap: 2px;
-  display: inline-flex
-}
-
-.profile-names-2 {
-  color: #FFFAF3;
-  font-size: 18px;
-  font-family: badafont2;
-  font-weight: 400;
-  word-wrap: break-word
-}
-
-
-.profile-names-3 {
-  color: rgba(255, 250, 243, 0.60);
-  font-size: 18px;
-  font-family: badafont2;
-  font-weight: 400;
-  word-wrap: break-word
-}
-
-.transpraction-white-2 {
-  width: 800px;
-  height: 322px;
-  position: relative;
-  background: rgba(255, 250, 243, 0.10);
-  overflow: hidden;
-  top: 256px;
-  left: 32px;
-  border-radius: 24px;
-  backdrop-filter: blur(20px);
-}
-
-.svg-profile2 {
-  width: 96px;
-  height: 96px;
-  left: 32px;
-  top: 32px;
-  position: absolute;
-  border-radius: 9999px
-}
-
-.profile2-style {
-  left: 238px;
-  top: 32px;
-  position: absolute;
-  flex-direction: column;
-  justify-content: flex-start;
-  align-items: flex-start;
-  gap: 12px;
-  display: inline-flex
-}
-
-.profile2-style-text {
   width: 530px;
-  color: #FFFAF3;
-  font-size: 18px;
-  font-family: badafont2;
-  font-weight: 400;
-  line-height: 22px;
-  word-wrap: break-word
 }
 
-.profile2-number {
+/* параграфы */
+.review-p{ margin: 0; }
+.review-p.mt{ margin-top: 22px; }
+
+/* счетчик */
+.review-counter{
+  position: absolute;
   left: 32px;
-  top: 268px;
-  position: absolute;
+  bottom: 28px;
   color: #FFFAF3;
-  font-size: 18px;
   font-family: badafont2;
-  font-weight: 400;
-  word-wrap: break-word
+  font-size: 18px;
+}
+.review-counter span{
+  color: rgba(255,250,243,0.60);
 }
 
-.profile2-names {
+/* автор */
+.review-author{
+  position: absolute;
   left: 238px;
-  top: 244px;
-  position: absolute;
-  flex-direction: column;
-  justify-content: flex-start;
-  align-items: flex-start;
-  gap: 2px;
-  display: inline-flex
-}
-
-.profile2-names-2 {
-  color: #FFFAF3;
-  font-size: 18px;
+  bottom: 28px;
   font-family: badafont2;
-  font-weight: 400;
-  word-wrap: break-word
-}
-
-
-.profile2-names-3 {
-  color: rgba(255, 250, 243, 0.60);
   font-size: 18px;
-  font-family: badafont2;
-  font-weight: 400;
-  word-wrap: break-word
+  line-height: 22px;
 }
+.author-name{ color: #FFFAF3; }
+.author-role{ color: rgba(255,250,243,0.60); }
+
 
 .gradient-line-1 {
   width: 1440px;
@@ -887,76 +1093,82 @@ const toggleLanguage = () => {
   line-height: 80px;
   letter-spacing: -1.56px;
 }
-
-.content-image-projects {
-  margin-top: 470px;
-  margin-left: 32px;
-  gap: 8px;
-  justify-content: flex-start;
-  align-items: center;
-  position: relative;
-  display: inline-flex;
-}
-
-.content-imagess {
+.projects-carousel {
   position: absolute;
-  //top: 12px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 24px;
+  top: 240px;
+  left: 32px;
+  width: 1376px;
+  overflow: hidden;
 }
 
-.content-imagess-2 {
-  position: absolute;
-  //top: 12px;
-  left: 900px;
+.projects-track {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 24px;
+  gap: 32px;
+  transform: translateX(0);
+  will-change: transform;
 }
 
-.image-4 {
-  width: 866.081px;
-  height: 487px;
+/* ---------- CARD BASE ---------- */
+
+.project-card {
   flex-shrink: 0;
-  aspect-ratio: 866.08/487.00;
+  border-radius: 24px;
+  overflow: hidden;
 }
 
-.text-four {
-  top: 528px;
-  position: absolute;
+/* IMAGE */
+.project-card img {
+  width: 100%;
+  height: 487px;
+  object-fit: cover;
+  border-radius: 24px;
+}
+
+/* ---------- STATES ---------- */
+
+.project-active {
+  width: 866px;
+  transform: scale(1);
+}
+
+.project-next {
+  width: 420px;
+  transform: scale(0.94);
+  opacity: 0.9;
+}
+
+.project-upcoming {
+  width: 420px;
+  transform: scale(0.94);
+  opacity: 0.6;
+}
+
+/* ---------- FOOTER ---------- */
+
+.project-footer {
+  margin-top: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.project-title {
   color: #1E3006;
-  font-family: "Badafont3";
+  font-family: "badafont3";
   font-size: 24px;
-  font-style: normal;
   font-weight: 400;
-  line-height: 24px; /* 100% */
+  line-height: 24px;
 }
 
 .button-reads {
-  padding: 18px 24px 16px 24px;
+  padding: 18px 26px 16px;
   background: #1E3006;
   border-radius: 150px;
-  justify-content: center;
-  align-items: center;
-  gap: 8px;
-  display: flex;
-  position: absolute;
-  top: 510px;
-  left: 695px;
-}
-
-.text-reads {
+  border: none;
   color: #FFFAF3;
-  width: 117px;
-  text-align: center;
   font-family: "badafont3";
   font-size: 14px;
-  font-style: normal;
-  font-weight: 500;
-  line-height: 14px;
+  cursor: pointer;
 }
 
 .contentpage-five {

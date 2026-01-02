@@ -70,7 +70,12 @@
         "name": "Stone",
             "subtitle": "Natural stone & finishing materials partner",
             "text": "Supplier of natural stone and finishing materials used in architectural and interior solutions."
-    }
+    },
+        "item2": {
+          "name": "Stone",
+              "subtitle": "Natural stone & finishing materials partner",
+              "text": "Supplier of natural stone and finishing materials used in architectural and interior solutions."
+      }
 },
 
     "contact": {
@@ -80,3 +85,4 @@
         "email": "info@badagroup.ge"
 }
 }
+

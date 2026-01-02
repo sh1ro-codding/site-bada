@@ -1,9 +1,12 @@
 <script setup>
-import { ref, computed } from "vue"
+import { ref, computed, watch, nextTick } from "vue"
 import { useI18n } from "vue-i18n"
+import gsap from "gsap"
 
 const { locale } = useI18n()
 const isMenuOpen = ref(false)
+const menuRef = ref(null)
+const linksRef = ref([])
 
 const toggleMenu = () => {
   isMenuOpen.value = !isMenuOpen.value
@@ -21,6 +24,50 @@ const toggleLanguage = () => {
   locale.value = locale.value === "en" ? "ge" : "en"
   localStorage.setItem("lang", locale.value)
 }
+let tl
+
+watch(isMenuOpen, async (open) => {
+  await nextTick()
+
+  if (open) {
+    tl = gsap.timeline({ defaults: { ease: "power3.out" } })
+
+    // раскрытие панели
+    tl.fromTo(
+        menuRef.value,
+        {
+          clipPath: "inset(0 0 100% 0)",
+          scale: 0.98,
+          opacity: 0
+        },
+        {
+          clipPath: "inset(0 0 0% 0)",
+          scale: 1,
+          opacity: 1,
+          duration: 0.6
+        }
+    )
+
+    // пункты меню (stagger как в reactbits)
+    tl.fromTo(
+        linksRef.value,
+        {
+          y: 32,
+          opacity: 0
+        },
+        {
+          y: 0,
+          opacity: 1,
+          stagger: 0.06,
+          duration: 0.5
+        },
+        "-=0.3"
+    )
+  } else {
+    tl?.reverse()
+  }
+})
+
 </script>
 
 <template>
@@ -72,7 +119,7 @@ const toggleLanguage = () => {
     </div>
   </header>
 
-  <div v-if="isMenuOpen" class="overlay">
+  <div v-if="isMenuOpen" class="overlay" ref="menuRef">
     <div class="overlay__top">
       <div class="contact1 contact--dark">+995 500 500 255</div>
       <div class="overlay__actions">
@@ -85,13 +132,24 @@ const toggleLanguage = () => {
     <div class="overlay__content">
       <div class="overlay__section">
         <nav class="overlay__nav">
-          <RouterLink to="/OurProjects" class="overlay__link">Our Projects</RouterLink>
-          <RouterLink to="/" class="overlay__link">Bada Group</RouterLink>
-          <RouterLink to="/Construction" class="overlay__link">Bada Construction</RouterLink>
-          <RouterLink to="/Development" class="overlay__link">Bada Development</RouterLink>
-          <RouterLink to="/Glassco" class="overlay__link">Glassco</RouterLink>
-          <RouterLink to="/Contact" class="overlay__link">Contact</RouterLink>
+          <RouterLink
+              v-for="(item, i) in [
+                { to: '/OurProjects', label: 'Our Projects' },
+                { to: '/', label: 'Bada Group' },
+                { to: '/Construction', label: 'Bada Construction' },
+                { to: '/Development', label: 'Bada Development' },
+                { to: '/Glassco', label: 'Glassco' },
+                { to: '/Contact', label: 'Contact' }
+              ]"
+              :key="i"
+              :to="item.to"
+              class="overlay__link"
+              ref="linksRef"
+          >
+            {{ item.label }}
+          </RouterLink>
         </nav>
+
       </div>
 
       <div class="overlay__footer">
@@ -240,6 +298,8 @@ const toggleLanguage = () => {
   width: 464px;
   max-width: 100%;
   display: flex;
+  transform-origin: top right;
+  will-change: clip-path, transform, opacity;
   flex-direction: column;
   padding: 28px 26px 36px;
   background: #FFFAF3;
@@ -298,6 +358,7 @@ const toggleLanguage = () => {
 
 .overlay__link {
   color: #6b7b44;
+  will-change: transform, opacity;
   font-family: Badafont3;
   text-decoration: none;
   font-size: 32px;
