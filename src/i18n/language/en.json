@@ -1,0 +1,628 @@
+{
+    "home": {
+        "hero": {
+            "line1": "Bada GROUP",
+            "line3": "Where Innovation Meets Experience"
+        },
+        "features": {
+            "manufacturing": "Ready-to-use structural solutions for manufacturing and logistics",
+            "architecture": "Architectural projects designed for modern business needs",
+            "municipal": "Flexible solutions for municipal and multifunctional spaces"
+        },
+        "intro": {
+            "description": "Architecture, development, construction, renovation, and materials — united under one vision.",
+            "cta": "Explore projects"
+        }
+    },
+    "about": {
+        "title": {
+            "part1": "About",
+            "part2": "BADA GROUP"
+        },
+        "titleHighlight": "BADA Group",
+        "description1": "BADA Group is a multiprofile ecosystem uniting architecture, development, construction, renovation, and materials under one vision.",
+        "description2": "We believe that strong projects are built through coordination, responsibility, and long-term thinking. By bringing specialized companies together, we deliver integrated solutions that reduce risk, simplify decision-making, and create lasting value.",
+        "description3": "Our approach is grounded in experience, teamwork, and transparent processes — allowing us to guide projects from idea to realization with clarity and confidence."
+    },
+    "reviews": {
+        "label": "REVIEWS",
+        "title": "Client reviews",
+        "items": {
+            "first": {
+                "text1": "Working with BADA Group felt structured and dependable from the initial discussions. The team demonstrated clear coordination, realistic planning, and a strong understanding of the project’s technical and organizational requirements.",
+                "text2": "What we appreciated most was their consistency throughout the process. Communication remained clear, deadlines were respected, and decisions were made thoughtfully, resulting in a project that feels solid and professionally delivered.",
+                "author": "Vakhtang J.",
+                "role": "Business Client"
+            },
+            "second": {
+                "text": "BADA Group impressed us with their calm and professional approach to project management. Every stage was clearly explained, allowing us to follow the process without uncertainty or unnecessary stress.",
+                "text2": "The team showed respect for both partners and timelines, while maintaining high construction standards. This created confidence and a sense of reliability that is essential in large construction and development projects.",
+                "author": "Nino K.",
+                "role": "Private client"
+            },
+            "third": {
+                "text": "Choosing BADA Group meant working with a team that values responsibility and long-term quality. Their decisions were well thought out, balancing technical precision with practical solutions.",
+                "text2": "Throughout the collaboration, we felt confident that the project was in capable hands. The final outcome reflects durability, safety, and a clear commitment to building lasting value.",
+                "author": "Zurab T.",
+                "role": "Project Partner"
+            }
+        }
+    },
+    "projects": {
+        "title": "Our Projects",
+        "readMore": "READ MORE",
+        "items": {
+            "residential": "Residential building in Didi Dighomi",
+            "gldani": "Bada Gldani"
+        }
+    },
+    "company": {
+        "headline": "BADA GROUP",
+        "subtitle": "Engaged in the process responsible for the result",
+        "points": {
+            "experience": "BADA Group has been operating in the construction and development market for over 15 years, delivering residential, commercial, cultural, and industrial projects across Georgia",
+            "team": "All projects are delivered by a highly qualified team of architects, engineers, and technical specialists with higher professional education and extensive practical experience",
+            "projects": "Over the years, BADA Group has successfully implemented more than 100 projects, establishing itself as a reliable and responsible partner in the Georgian construction market",
+            "quality": "Each project is executed using high-quality and energy-efficient materials, with continuous technical supervision ensuring durability, safety, and compliance with standards"
+        }
+    },
+    "partners": {
+        "label": "PARTNERS",
+        "title": "Trusted partners",
+        "description": "We work with companies and studios that share our standards for quality and responsibility.",
+        "item": {
+            "name": "Stone",
+            "subtitle": "Natural stone and finishing materials company, supplying durable and high-quality materials for construction and architectural projects."
+        },
+        "item2": {
+            "name": "Atrium",
+            "subtitle": "Architectural and design company, collaborating on contemporary construction projects."
+        },
+        "item3": {
+            "name": "MBG",
+            "subtitle": "Engineering and construction partner specializing in technical solutions and structural systems."
+        },
+        "item4": {
+            "name": "REHAU",
+            "subtitle": "International supplier of energy-efficient window, facade, and engineering systems."
+        },
+        "item5": {
+            "name": "ZROBIM Architects",
+            "subtitle": "Architectural company contributing in modern design solutions for residential and industrial buildings."
+        }
+    },
+    "contact": {
+        "office": "Our Office",
+        "address": "Georgia, Tbilisi, Khosharauli Street 29a",
+        "hours": "+995 500 500 255 • Monday / Friday 10:00 – 19:00",
+        "email": "info@badagroup.ge",
+        "title": "Contact Us",
+        "readyToStart": "Ready to Start Your Project?",
+        "visionReality": "Let's make your vision a reality. Contact us today and let's discuss how we can help you innovate and grow.",
+        "firstName": "First name",
+        "lastName": "Last name",
+        "emailPlaceholder": "Email",
+        "phoneNumber": "Phone Number",
+        "messageOptional": "Message (Optional)",
+        "submit": "Submit",
+        "get": "Get",
+        "inTouch": "in touch"
+    },
+    "burger": {
+        "item": "Our Projects",
+        "item1": "Bada Group",
+        "item2": "Bada Construction",
+        "item3": "Bada Development",
+        "item4": "Glassco",
+        "item5": "Contact"
+    },
+    "const": {
+        "oneblock": {
+            "hero": {
+                "line1": "Bada COnstruction",
+                "line3": "Where Ideas Become Reality"
+            },
+            "features": {
+                "manufacturing": "Reliable construction solutions for modern residential buildings.",
+                "architecture": "Construction of business centers, offices, and commercial facilities.",
+                "municipal": "Construction of cultural, municipal, and industrial facilities."
+            },
+            "intro": {
+                "description": "Construction works — delivered with precision, safety, and responsibility.",
+                "cta": "Explore projects"
+            }
+        },
+        "twoblock": {
+            "about": {
+                "title": {
+                    "part1": "About",
+                    "part2": "BADA Construction"
+                },
+                "description1": "BADA Construction is a construction company, distinguished by teamwork, uncompromising safety standards, and which strictly adheres timelines.",
+                "description2": "Bada Construction is guided by quality, safety and transparency. At the same time, we embrace innovation and elegance.",
+                "description3": "We prioritize our customers’ comfort throughout their journey with us, delivering excellence at a fair price. We believe that to be successful every project needs responsibility, teamwork and modern solutions. We are dedicated to creating lasting products for the next generation."
+            }
+        },
+        "threeblock": {
+            "reviews": {
+                "label": "REVIEWS",
+                "title": "Client reviews",
+                "items": {
+                    "first": {
+                        "text1": "Working with BADA Construction felt structured and reliable from the very beginning. The team communicated clearly, respected timelines, and approached every stage of the project with professionalism and attention to detail. Decisions were never rushed and were always explained transparently.",
+                        "text2": "What I appreciated most was the confidence they created throughout the process. Knowing that safety standards, quality control, and long-term value were always a priority made the collaboration smooth and predictable. It felt like working with a partner who truly understands responsibility in construction.",
+                        "author": "Nick L.",
+                        "role": "Foreign Investor"
+                    },
+                    "second": {
+                        "text": "BADA Construction demonstrated a high level of discipline and organization throughout the entire project. Their team followed a clear structure, coordinated efficiently with all parties involved, and ensured that every technical detail was properly managed.",
+                        "text2": "Beyond execution, their approach to transparency and accountability stood out. Regular updates, clear reporting, and respect for both legal and safety standards created a strong sense of trust. It was evident that the company values long-term relationships, not just project delivery.",
+                        "author": "Irina M.",
+                        "role": "Institutional Client"
+                    },
+                    "third": {
+                        "text": "Choosing BADA Construction was a confident decision for our project. The team combined modern construction solutions with a thoughtful, detail-oriented approach, ensuring that both functionality and aesthetics were properly balanced.",
+                        "text2": "Throughout the collaboration, communication remained consistent and respectful. Every challenge was addressed calmly and professionally, resulting in a final outcome that met both technical requirements and design expectations. The experience felt reliable, efficient, and well-managed.",
+                        "author": "Giorgi N.",
+                        "role": "Development Partner"
+                    }
+                }
+            }
+        },
+        "fourthblock": {
+            "projects": {
+                "title": "Our Projects",
+                "readMore": "READ MORE",
+                "items": {
+                    "residential": "Residential building in Didi Dighomi",
+                    "gldani": "Bada Gldani"
+                }
+            }
+        },
+        "fifthblock": {
+            "company": {
+                "headline": "BADA CONSTRUCTION",
+                "subtitle": "A foundation for creating the societies of tomorrow",
+                "points": {
+                    "experience": "BADA Group has been operating in the construction and development market for over 15 years, delivering residential, commercial, cultural, and industrial projects across Georgia",
+                    "team": "All projects are delivered by a highly qualified team of architects, engineers, and technical specialists with higher professional education and extensive practical experience",
+                    "projects": "Over the years, BADA Group has successfully implemented more than 100 projects, establishing itself as a reliable and responsible partner in the Georgian construction market",
+                    "quality": "Each project is executed using high-quality and energy-efficient materials, with continuous technical supervision ensuring durability, safety, and compliance with standards"
+                }
+            }
+        },
+        "sixblock": {
+            "partners": {
+                "label": "PARTNERS",
+                "title": "Trusted partners",
+                "description": "We work with companies and studios that share our standards for quality and responsibility.",
+                "item": {
+                    "name": "Stone",
+                    "subtitle": "Natural stone and finishing materials company, supplying durable and high-quality materials for construction and architectural projects."
+                },
+                "item2": {
+                    "name": "Atrium",
+                    "subtitle": "Architectural and design company, collaborating on contemporary construction projects."
+                },
+                "item3": {
+                    "name": "MBG",
+                    "subtitle": "Engineering and construction partner specializing in technical solutions and structural systems."
+                },
+                "item4": {
+                    "name": "REHAU",
+                    "subtitle": "International supplier of energy-efficient window, facade, and engineering systems."
+                },
+                "item5": {
+                    "name": "ZROBIM Architects",
+                    "subtitle": "Architectural company contributing in modern design solutions for residential and industrial buildings."
+                }
+            }
+        }
+    },
+    "devel": {
+        "oneblock": {
+            "hero": {
+                "line1": "Bada Development",
+                "line3": "Timeless Living"
+            },
+            "features": {
+                "manufacturing": "Reliable construction solutions for modern residential buildings.",
+                "architecture": "Construction of business centers, offices, and commercial facilities.",
+                "municipal": "Construction of cultural, municipal, and industrial facilities."
+            },
+            "intro": {
+                "description": "We create a new lifestyle through innovative and eco-friendly developments.",
+                "cta": "Explore projects"
+            }
+        },
+        "twoblock": {
+            "about": {
+                "title": {
+                    "part1": "About",
+                    "part2": "BADA DEVELOPMENT"
+                },
+                "description1": "Bada Development is a development company, recognized for its modern and professional approach. We aim to create living spaces convenient for every generation — where safety, functionality, and elegance merge to everyday life.",
+                "description2": "Bada Development is driven by experience, responsibility, expertise and innovation. It is crucial for us to provide proper planning and elegant design for customers. Transparency and teamwork guide us throughout the development process.",
+                "description3": "At Bada Development, we believe real estate is more than property—it’s about creating lasting value and vibrant communities. Every project is designed to blend innovation, elegance, and responsibility. This ensures that our developments stand the test of time."
+            }
+        },
+        "threeblock": {
+            "reviews": {
+                "label": "REVIEWS",
+                "title": "Client reviews",
+                "items": {
+                    "first": {
+                        "text1": "Working with Bada Development gave me confidence from the very first stage. The project was clearly structured, timelines were respected, and every decision was communicated in a transparent and professional way. I always felt informed and involved without being overwhelmed by details.",
+                        "text2": "What I value most is their long-term approach. The focus is not only on visual appeal, but on functionality, comfort, and lasting quality. This balance makes their developments reliable both as a place to live and as an investment.",
+                        "author": "David K.",
+                        "role": "Private Investor"
+                    },
+                    "second": {
+                        "text": "What attracted me to Bada Development was their modern approach to planning and design. Every space feels thoughtfully considered, practical, and aligned with a contemporary lifestyle. It’s clear that user experience is a priority at every stage.",
+                        "text2": "Beyond design, the team demonstrated responsibility and consistency throughout the process. Communication was clear, expectations were realistic, and the final result fully matched what was promised at the beginning.",
+                        "author": "Lika M.",
+                        "role": "Private client"
+                    },
+                    "third": {
+                        "text": "Bada Development stands out for their attention to detail and disciplined execution. From planning to delivery, everything was handled with care and professionalism. This level of organization made the entire experience calm and predictable.",
+                        "text2": "I also appreciate their focus on creating value beyond the building itself. The projects feel designed for real life — comfortable, durable, and integrated into their surroundings. It’s a thoughtful approach that clearly sets them apart.",
+                        "author": "Levan B.",
+                        "role": "Local Investor"
+                    }
+                }
+            }
+        },
+        "fourthblock": {
+            "projects": {
+                "title": "Our Projects",
+                "readMore": "READ MORE",
+                "items": {
+                    "residential": "Residential building in Didi Dighomi",
+                    "gldani": "Bada Gldani"
+                }
+            }
+        },
+        "fifthblock": {
+            "company": {
+                "headline": "BADA CONSTRUCTION",
+                "subtitle": "Comfort that you deserve.",
+                "points": {
+                    "experience": "Bada Development promises to deliver visionary developments that balance innovation, sustainability, and community needs.",
+                    "team": "The company has successfully completed more than 100 construction projects, including residential, commercial, and industrial buildings",
+                    "projects": "All projects are delivered by qualified engineers, architects, and technical specialists with higher professional education and extensive practical experience",
+                    "quality": "Each project is executed using high-quality materials, strict technical supervision, and full compliance with safety and construction standards"
+                }
+            }
+        },
+        "sixblock": {
+            "partners": {
+                "label": "PARTNERS",
+                "title": "Trusted partners",
+                "description": "We work with companies and studios that share our standards for quality and responsibility.",
+                "item": {
+                    "name": "Stone",
+                    "subtitle": "Natural stone and finishing materials company, supplying durable and high-quality materials for construction and architectural projects."
+                },
+                "item2": {
+                    "name": "Atrium",
+                    "subtitle": "Architectural and design company, collaborating on contemporary construction projects."
+                },
+                "item3": {
+                    "name": "MBG",
+                    "subtitle": "Engineering and construction partner specializing in technical solutions and structural systems."
+                },
+                "item4": {
+                    "name": "REHAU",
+                    "subtitle": "International supplier of energy-efficient window, facade, and engineering systems."
+                },
+                "item5": {
+                    "name": "ZROBIM Architects",
+                    "subtitle": "Architectural company contributing in modern design solutions for residential and industrial buildings."
+                }
+            }
+        }
+    },
+    "glassco": {
+        "oneblock": {
+            "hero": {
+                "line1": "GLASSCO",
+                "line3": "A choice that cannot be broken"
+            },
+            "features": {
+                "manufacturing": "PVC doors and windows; Aluminum doors and windows",
+                "architecture": "Facade systems; Glass railing; Glass step",
+                "municipal": "Glass shower; Glass and mirror processing"
+            },
+            "intro": {
+                "description": "Glassco provides high-quality, eco-friendly, and diverse glass products.",
+                "cta": "Explore projects"
+            }
+        },
+        "twoblock": {
+            "about": {
+                "title": {
+                    "part1": "About",
+                    "part2": "BADA GLASSCO"
+                },
+                "description1": "Glassco delivers diverse glass products. We are guided by a commitment to high quality, safety, eco-friendliness.",
+                "description2": "Our vision is to become the most trusted and innovative provider of glass solutions. We are committed to continuous development and expanding our product assortment to meet the diverse needs of all customers in this field.",
+                "description3": "At Glassco, we believe that every home and living space deserves products that are safe, durable, sustainable and aesthetically pleasing. We contribute to the mood and wellbeing of a building’s inhabitants."
+            }
+        },
+        "threeblock": {
+            "reviews": {
+                "label": "REVIEWS",
+                "title": "Client reviews",
+                "items": {
+                    "first": {
+                        "text1": "Working with GLASSCO was a structured and predictable experience from the very beginning. Instead of fragmented communication, we had a clear process, defined responsibilities, and well-explained technical decisions at every stage.",
+                        "text2": "This level of clarity created confidence in timelines, in quality, and in the team’s understanding of the project’s long-term goals. GLASSCO felt like a strategic partner rather than just a contractor.",
+                        "author": "David L.",
+                        "role": "Investor"
+                    },
+                    "second": {
+                        "text": "GLASSCO demonstrated a strong ability to translate architectural intent into precise glass solutions. Each element was carefully adapted to the design concept without compromising safety or performance.",
+                        "text2": "Their attention to proportions, light, and material quality contributed directly to the architectural expression of the project. The result feels cohesive, refined, and technically reliable.",
+                        "author": "Anna M.",
+                        "role": "Architect"
+                    },
+                    "third": {
+                        "text": "From a project management perspective, GLASSCO stood out for its reliability and clear structure. Communication was consistent, decisions were documented, and coordination between teams was smooth.",
+                        "text2": "This approach reduced risks and simplified planning. Knowing that deadlines and specifications would be respected allowed the project to move forward with confidence.",
+                        "author": "Michael R.",
+                        "role": "Project Manager"
+                    }
+                }
+            }
+        },
+        "fourthblock": {
+            "projects": {
+                "title": "Our Projects",
+                "readMore": "READ MORE",
+                "items": {
+                    "residential": "Residential building in Didi Dighomi",
+                    "gldani": "Bada Gldani"
+                }
+            }
+        },
+        "fifthblock": {
+            "company": {
+                "headline": "BADA CONSTRUCTION",
+                "subtitle": "Glass craftsmanship that creates comfort",
+                "points": {
+                    "experience": "Glassco's priority throughout the competitive market is an enterprise equipped with modern, constantly renewed equipment, where products are processed according to high standards.",
+                    "team": "Glassco has a team of more than 70 professionals. Their knowledge, experience, high sense of responsibility, and dedication lead to high-quality product development.",
+                    "projects": "Glassco is the official representative of the leading brands of the world market, raw materials of which the company uses for production. These are the following: Rehau, Weiss Profile, Salamander, Roto, Maco, Kurtoğlu.",
+                    "quality": "At our showroom, we offer quality, safe, energy-efficient, environmentally friendly, and functional products at an affordable price."
+                }
+            }
+        }
+    },
+    "project_details": {
+        "villa_caucasus": {
+            "title": "Villa Caucasus",
+            "desc1": "\"Villa Kavkasioni\" is one of the ongoing large projects of the construction company Bada Construction.",
+            "desc2": "The project \"Villa Kavkasioni\" includes 16 1-storey residential houses of premium class and modern standards, which will be distinguished by sophisticated design.",
+            "desc3": "\"Villa Caucasus\" project will offer customers two individual houses with different designs and volumes - villas with a yard and a parking space. Ecologically clean products will be used for the project: natural wood material and high quality aluminum doors and windows, energy efficient glass, which fully meet the requirements of the high segment.",
+            "desc4": "The main value of the project is ecologically clean environment. The location where the villas will be planted is naturally green. And in the yard we will be able to arrange recreation areas. Amazing views of the Caucasus ridge or Saguramo plain can be seen from each apartment.",
+            "desc5": "Saguramo is the best place for those who want to live in an ecologically clean, quiet and beautiful environment, a short distance from the capital.",
+            "view_map": "View on Google maps",
+            "structure": "Project structure",
+            "gen_plan": "General plan",
+            "villa_premium": "Villa Premium",
+            "v1_details": [
+                "Total floor area: 110.6 m²",
+                "Functional zoning with a clear separation between private and shared spaces",
+                "Spacious living and dining area designed for natural light and daily use",
+                "Bedrooms arranged to ensure privacy and acoustic comfort",
+                "Compact and efficient circulation areas to maximize usable space",
+                "Bathrooms and utility zones positioned for practical engineering solutions",
+                "Logical layout supporting flexible interior furnishing and future adaptation"
+            ],
+            "v2_details": [
+                "Total floor area: 85.1 m²",
+                "Functional zoning with a clear separation between private and shared spaces",
+                "Spacious living and dining area designed for natural light and daily use",
+                "Bedrooms arranged to ensure privacy and acoustic comfort",
+                "Compact and efficient circulation areas to maximize usable space",
+                "Bathrooms and utility zones positioned for practical engineering solutions",
+                "Logical layout supporting flexible interior furnishing and future adaptation"
+            ],
+            "interior": "Interior Design",
+            "house_reno": "House renovation",
+            "modern": "Modern design",
+            "contemp": "Contemporary design",
+            "minimal": "Minimalism design",
+            "terms": "Terms of payment"
+        },
+        "saguramo": {
+            "title": "The house is near Saguramo",
+            "desc1": "The house will have: 4 bedrooms, 5 bathrooms, a terrace, wardrobe and storage rooms, summer areas on the second floor, and a large common room on both floors.",
+            "desc2": "Delivery condition: white frame.",
+            "terms": "Terms of payment",
+            "t1": "Fully renovated apartment: USD 1,050 equivalent in GEL",
+            "t2": "Green frame: USD 850",
+            "t3": "Black frame: USD 800",
+            "t1_br": "<br>"
+        },
+        "gldani": {
+            "title": "Bada Gldani",
+            "desc1": "Start date of construction of \"Bada Gldani\" complex: September 2021. Construction Completion Date: December 2023. The complex includes a wide selection of residential apartments, with a minimum area of 44.8 square meters.",
+            "desc2": "Bada Gldani is an 11-storey residential complex built with a monolithic reinforced concrete frame and energy-efficient materials. The first floor is dedicated to commercial spaces, while residential apartments are delivered in green frame condition. The eighth floor features two non-standard apartments.",
+            "desc3": "Each apartment includes a veranda with pleasant views. The building features a two-tone decorative façade with wood-textured panels, energy-efficient doors and windows, ceramic-granite balconies, and a modern, safe elevator.",
+            "desc4": "The complex offers resident parking, a children’s area, and is located in a quiet, family-friendly environment, ideal for both families and couples.",
+            "t1": "The \"Villa Kavkasioni\" project offers investors the opportunity to purchase property under favorable and clearly defined conditions, ensuring financial growth over time.",
+            "t2h": "1. Initial Payment",
+            "t2": "The initial payment for the property is 30%, while the remaining amount can be paid in installments according to the agreed schedule.",
+            "t3h": "2. Property Value Growth Over Time",
+            "t3": "Property purchased within the \"Villa Kavkasioni\" project represents a stable and long-term investment, as the value of the property increases in parallel with the development of the area and infrastructure.",
+            "t4h": "3. One-Year Investment Outcome",
+            "t4": "The \"Villa Kavkasioni\" project provides the following expected financial outcomes within one year:",
+            "t5_1": "94 sq.m residential space + 240 sq.m land plot — an estimated increase in value of USD 54,000 within one year.",
+            "t5_2": "122.2 sq.m residential space + 250 sq.m land plot — an estimated increase in value of USD 64,000 within one year."
+        },
+        "navdaraantkari": {
+            "title": "Individual Residential Project in Navdaraantkari",
+            "desc1": "Bada has started construction of another residential building in Didi Dighomi. The project includes a three-storey building, with commercial spaces on the first floor and residential apartments on the second and third floors.",
+            "desc2": "Apartments in this project are offered with full renovation, green frame, or black frame finishes.",
+            "ps1": "The property is delivered to the buyer in the following conditions:",
+            "ps1_1": "Fully Renovated",
+            "ps1_2": "Green Frame",
+            "ps1_3": "status.",
+            "ps2_h": "As part of the project, you will receive the following as a gift:",
+            "ps2_1": "800 sq.m. land, fully landscaped with green cover;",
+            "ps2_2": "Completely finished exterior;",
+            "ps2_3": "Paved parking area;",
+            "ps2_4": "Fully installed fence;",
+            "ps2_5": "Entrance gate.",
+            "ps3": "The project is meticulously planned so that you have a complete, ready, and comfortable environment from the very moment you move in. It is ideal for a permanent residence, a summer country house, or an investment property.",
+            "t1": "Price (Equivalent in GEL):",
+            "t2_1": "Green Frame - $89,000",
+            "t2_2": "Black Frame - $70,000",
+            "t3": "The company provides transparent and flexible communication to make the process of purchasing housing simple and comfortable."
+        },
+        "didi_dighomi": {
+            "title": "Residential building in Didi Dighomi",
+            "desc1": "Bada has started construction of another residential building in Didi Dighomi. The project includes a three-storey building, with commercial spaces on the first floor and residential apartments on the second and third floors.",
+            "desc2": "Apartments in this project are offered with full renovation, green frame, or black frame finishes.",
+            "t1": "Fully renovated apartment: USD 1,050 equivalent in GEL",
+            "t2": "Green frame: USD 850",
+            "t3": "Black frame: USD 800"
+        },
+        "varketili": {
+            "title": "Varketili Metro Rehabilitation Project",
+            "desc1_h": "Bada Group",
+            "desc1": "is involved in one of the most significant and large-scale rehabilitation projects of the Varketili Metro Station, aimed at restoring structural integrity while improving the station’s functional and visual quality.",
+            "desc2": "These works have been fully completed and laid a solid foundation for the next stages of the project.",
+            "t1": "During the first phase of the project, our team successfully completed major structural works, which included:",
+            "t1_1": "Restoration and improvement of the operational characteristics of the main hall, as well as the inclined tunnel and the dome of the upper vestibule.",
+            "t2": "Currently, finishing and rehabilitation works are underway, covering:",
+            "t2_1": "Rehabilitation works of both the lower vestibule of the lower space and the inclined tunnel of the upper vestibule, which includes:Rehabilitation of special aluminum structures, installation of strip lights, and renovation with a completely new design.",
+            "t3_1": "Throughout the project, special attention is given to",
+            "t3_h": "safety, durability, and contemporary standards,",
+            "t3_2": "ensuring that the station meets the needs of passengers and functions as a comfortable, modern, and visually renewed public space.",
+            "t4_1": "The Varketili Metro rehabilitation project stands as a clear example of",
+            "t4_h": "Bada Group’s professionalism and responsibility.",
+            "t4_2": "The Project is contributing to the development of urban infrastructure and the renovation of one of Tbilisi’s most important public transport facilities."
+        },
+        "atrium": {
+            "title": "Business Center Atrium",
+            "desc1": "The nine-story, B-class multifunctional business center Atrium is designed for those who are looking for a modern, comfortable and inspiring working environment in one of the strategic locations of Tbilisi. The business center is located near the Vakhushti Bagrationi Bridge, on the right bank of the Mtkvari River, which ensures constant connection with the city's dynamics.",
+            "desc2": "The offices offer panoramic views of Tbilisi, which makes the work process even more comfortable and inspiring.",
+            "desc3_1": "Atrium combines modern architecture, functional planning and refined interior designs. The business center offers office spaces ranging from ",
+            "desc3_h": "110 sq.m. to 2,500 sq.m.",
+            "desc3_2": ", which creates an ideal opportunity for both small and large businesses. The spaces are distinguished by their flexible planning and are maximally adaptable to various types of business needs.",
+            "offers_h": "Atrium Business Center offers:",
+            "offers_1_1": "Modern, refined and comfortable office spaces;",
+            "offers_1_2": "Open and closed cafeterias for employees and guests;",
+            "offers_1_3": "A shared green terrace for relaxation and informal meetings;",
+            "offers_1_4": "Indoor and outdoor parking spaces;",
+            "offers_1_5": "The highest security standards;",
+            "offers_2_1": "Concierge service for everyday comfort;",
+            "offers_2_2": "Conference space;",
+            "offers_2_3": "Fitness room to support an active lifestyle;",
+            "offers_2_4": "Modern and elegant interior."
+        },
+        "bms": {
+            "title": "Business Center BMS",
+            "desc1": "The BMS business center is located in Tbilisi, in the center of Gldani - near to the Akhmeteli metro station, which ensures maximum accessibility for both employees, clients and partners. The central location and developed infrastructure create an ideal environment for daily business activities.",
+            "desc2": "The Business Center BMS was designed taking into account the requirements of modern business - everything here is designed for the efficiency, comfort, and accessibility of the work process.",
+            "desc3": "The four-story business center is distinguished by its functional planning and practical architectural solutions. The building offers office spaces ranging from 22 sq.m. to 450 sq.m., This allows both small teams and medium-sized companies to easily select a space tailored to their needs.\n\n"
+        },
+        "hotel_nishniadze": {
+            "title": "Hotel Nishniadze",
+            "desc1": "Nishnianidze Hotel is a unique project located in the historic part of Tbilisi. The construction works of the hotel were carried out by Bada Construction, while the facade installation works were carried out by Glassco.",
+            "desc2": "The front side of the hotel borders a historic fence and a round bastion, which are recognized as cultural heritage monuments. During the implementation of the project, special attention was paid to the preservation and structural reinforcement of these historical elements.",
+            "desc3": "Within the scope of the project, the following works were completed:",
+            "desc3-1": "• Structural reinforcement, reconstruction, and restoration of the monument facade, the fence, and the round bastion;",
+            "desc3-2": "• Construction of the hotel building.",
+            "desc4": "Nishnianidze Hotel is a six-story, high-standard, modern-style hotel, it has 27 well-appointed guest rooms, offering visitors a comfortable, functional, and aesthetically distinctive environment. The project demonstrates a harmonious integration of historic architecture and contemporary design, which adds significant value to the project.",
+            "desc5": "This project once again confirms Bada Construction’s experience and expertise in the successful implementation of complex construction, restoration, and high-standard hotel projects."
+        },
+        "bolnisi_museum": {
+            "title": "Bolnisi Museum",
+            "desc1": "The Bolnisi Museum is one of the successful and significantly distinguished projects of Bada Group, which was commissioned by RMG. The project is distinguished by its architectural solutions, high quality of execution, and public significance.",
+            "desc2": "The construction of the museum took 8 months and was successfully completed in 2018. During the work process, special attention was paid to quality, safety standards, and timely completion of the project. Bada Group was involved in every stage of the project — from planning to final implementation.",
+            "desc3": "The exhibition spaces present archaeological material of scientific importance and works of art from the collections of the Georgian National Museum. The museum building consists of a permanent exhibition and a temporary exhibition spaces.",
+            "desc4": "The Bolnisi Museum is an example of a modern public space that combines functionality, aesthetics, and cultural significance. The project highlights the company's ability to successfully implement buildings of public and institutional importance, with strictly adhered to deadlines and high responsibility.\n\n"
+        },
+        "agrohub_university": {
+            "title": "AgroHub University Str",
+            "desc1": "As part of the residential building and Agrohub project located on University Street, comprehensive construction and rehabilitation works were carried out by Bada Group, covering the full development and renovation works of both residential and public-use space.\n\n",
+            "desc2": "The construction works included:",
+            "desc2-1": "• Construction of residential and public-purpose area;",
+            "desc2-2": "• Execution of renovation works;",
+            "desc2-3": "• Installation and commissioning of modern engineering systems.",
+            "desc3": "Within the scope of the project, a full cycle of multidisciplinary works were completed, including:\n\n",
+            "desc31": "• Construction and engineering works;",
+            "desc32": "• Rehabilitation works;",
+            "desc33": "• Finishing and landscaping works.",
+            "desc4": "These works were carried out in both residential and public-use spaces, ensuring a functional, safe, and modern environment that meets contemporary standards. The project represents a comprehensive approach to urban development and the creation of modern infrastructure."
+        },
+        "agrohub_tsiskvili": {
+            "title": "AgroHub Tsiskvili",
+            "desc1": "Bada Group has successfully implemented the Agrohub and Tsiskvili project, located on the Zviad Gamsakhurdia embankment. The project combines modern design and high-quality materials, designed for a variety of commercial uses.",
+            "desc2": "The following works were carried out within the framework of the project:",
+            "desc21": "• Glazing of the 1st floor Agrohub area.",
+            "desc3": "For Tsiskvili located on 4th floor:",
+            "desc31": "• Perimeter glazing with a sliding system.",
+            "desc32": "• Perimeter glazing with a metal structure.",
+            "desc33": "•  glazing with a facade system.",
+            "desc34": "• Electric roofing, pergola.",
+            "desc35": "• Arrangement of additional closed space with sandwich panels on the veranda.",
+            "desc4": "The project proves that Bada Group is able to combine innovative design and practical solutions, ensuring high quality, safety, and creating an environment that meets modern standards."
+        },
+        "axis_ippodrome": {
+            "title": "Axis Ippodrome",
+            "desc1": "“Axis Hippodrome” Kartozia St. No. 6) is a three-block residential complex, where the large-scale glass facades, solid balconies, and refined exterior design was executed by Glassco.",
+            "desc2": "The project was completed in compliance with modern architectural and technical standards, ensuring both aesthetic excellence and structural reliability.",
+            "desc3": "Scope of Work:",
+            "desc4": "• Assembly and installation of glass railings – 800 sq.m",
+            "desc5": "• Assembly and installation of aluminum doors and windows – 990 sq.m",
+            "desc6": "• Installation of aluminum sliding glass systems – 550 sq.m",
+            "desc7": "• Facade cladding with white “Aqua Panel” – 950 sq.m"
+        },
+        "dirsi": {
+            "title": "Residential complex \"Dirsi\"",
+            "desc1": "As part of the project, a stick-built façade system with cover caps was installed, featuring tempered, mirrored glass panels. This solution provides:",
+            "desc2": "• A modern and elegant exterior appearance",
+            "desc21": "• High thermal and acoustic insulation",
+            "desc22": "• Enhanced safety and durability",
+            "desc23": "• Optimal distribution of natural light within interior spaces",
+            "desc3": "Technical Details",
+            "desc31": "• Total facade area: 4,000 sq.m",
+            "desc32": "• Material used: Tempered mirrored glass",
+            "desc33": "• System: Stick-built facade system with cover caps",
+            "desc4": "Project Timeline",
+            "desc5": "The works were carried out in four phases.",
+            "desc51": "• Duration of Phase One: 90 days",
+            "desc6": "The project was executed in strict accordance with the planned schedule, ensuring high-quality standards and professional delivery throughout all stages."
+        },
+        "dona_group": {
+            "title": "Dona Group",
+            "desc1": "One of Glassco's major completed projects is the Dona Group residential building, located in Ortachala, Tbilisi.",
+            "desc2": "• Metal-plastic doors and windows: 940 sq.m",
+            "desc21": "• Aluminum structures with tempered glass: 365 sq.m",
+            "desc3": "The project was completed in line with high quality, safety, and performance standards, reflecting Glassco’s expertise in delivering reliable and modern façade and glass solutions."
+        },
+        "redco_gudauri": {
+            "title": "Redco Gudauri",
+            "desc1": "Redco Gudauri is one of the notable projects delivered by Glassco, where the company provided comprehensive glass and aluminum solutions tailored to the architectural character of a high-altitude, modern residential development.",
+            "desc2": "As part of the project, Glassco carried out the assembly and installation of glass railings (500 sq.m), as well as the assembly and installation of aluminum doors and windows (1,700 sq.m). All works were executed in accordance with contemporary architectural, safety, and energy-efficiency standards, ensuring durability and reliability in Gudauri's challenging climate conditions.",
+            "desc3": "The installed systems enhance both the visual appeal and functionality of the building, maintaining thermal efficiency, safety, and long-term performance. Through precise execution, high-quality materials, and strict adherence to timelines, Glassco successfully contributed to the creation of comfortable, elegant, and resilient living spaces in one of Georgia's most distinctive mountain locations."
+        },
+        "hotel_orbeliani": {
+            "title": "Hotel Orbeliani",
+            "desc1": "The hotel located at Orbeliani Street No. 3 is one of the successful projects delivered by Glassco, where the company was responsible for the full assembly and installation of aluminum doors, windows, and stained-glass structures systems.",
+            "desc2": "Within the scope of the project, 381 sq.m of aluminum constructions were installed in accordance with modern architectural, technical, and energy-efficiency standards. The implemented solutions are distinguished by their durability, safety, and refined aesthetics, contributing to both the visual identity of the building and a comfortable environment for hotel guests.",
+            "desc3": "Glassco's experienced team completed the works within the agreed timeline, maintaining strict quality control and attention to details throughout the process. This project once again highlights Glassco's expertise in delivering high-quality solutions for hospitality developments."
+        },
+        "shared": {
+            "gallery": "Gallery",
+            "our_office": "Our Office",
+            "get": "Get",
+            "in_touch": "in touch",
+            "get_in_touch": "GET IN TOUCH"
+        }
+    }
+}
