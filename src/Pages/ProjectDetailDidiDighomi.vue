@@ -1,6 +1,8 @@
 <script setup>
 import { ref } from "vue"
 import Header3 from "@/components/Header3.vue"
+import {useI18n} from "vue-i18n";
+const { locale } = useI18n();
 
 import img1 from "../assets/images/projectdid1.jpg"
 import img2 from "../assets/images/projectdid2.png"
@@ -16,6 +18,7 @@ const prev = () => {
   current.value =
       (current.value - 1 + images.length) % images.length
 }
+
 </script>
 
 <template>
@@ -24,10 +27,10 @@ const prev = () => {
       <div class="div-1">
         <Header3 />
       </div>
-      <div class="div-2">
+      <div class="div-2" :lang="locale">
         {{ $t('project_details.didi_dighomi.title') }}
       </div>
-      <div class="div-texts">
+      <div class="div-texts" :lang="locale">
         <div class="div-3">
           {{ $t('project_details.didi_dighomi.desc1') }}
         </div>
@@ -35,9 +38,9 @@ const prev = () => {
           {{ $t('project_details.didi_dighomi.desc2') }}
         </div>
       </div>
-      <img class="img-project" src="..\assets\images\residentlgldani.webp" />
+      <img class="img-project" :lang="locale" src="..\assets\images\residentlgldani.webp" />
     </div>
-    <div class="contentpage-three">
+    <div class="contentpage-three" :lang="locale">
       <div class="block-div-4">
         <span class="div-textt5">{{ $t('project_details.villa_caucasus.structure') }}</span>
       </div>
@@ -54,13 +57,13 @@ const prev = () => {
         <div class="div-block-2text">
           {{ $t('project_details.villa_caucasus.terms') }}
         </div>
-        <div class="div-block-2texttwo">
+        <div class="div-block-2texttwo" :lang="locale">
           {{ $t('project_details.saguramo.t1') }}
         </div>
-        <div class="div-block-2texttwo">
+        <div class="div-block-2texttwo" :lang="locale">
           {{ $t('project_details.saguramo.t2') }}
         </div>
-        <div class="div-block-2texttwo">
+        <div class="div-block-2texttwo" :lang="locale">
           {{ $t('project_details.saguramo.t3') }}
         </div>
       </div>
@@ -81,28 +84,31 @@ const prev = () => {
           loading="lazy"
           referrerpolicy="no-referrer-when-downgrade">
       </iframe>
+
       <div class="map-card left">
         <div class="map-card-content">
-          <strong style="color: #6A8042">{{ $t('project_details.shared.our_office') }}</strong><br>
-          {{ $t('home.hero.office.georgia') }}<br><br>
-          <span class="map-card-content1">{{ $t('home.hero.office.phone') }} • {{ $t('home.hero.office.time') }}</span>
+          <strong>Our Office</strong><br>
+          <span style="color: #6A8042">Georgia, Tbilisi, Khosharauli Street N29a</span><br><br>
+          <span class="map-card-content1">+995 500 500 255 • Monday/Friday 10:00 - 19:00</span>
         </div>
-        <img src="..\assets\images\Rectangle 1498.svg" />
+        <img class="svg-seven" src="..\assets\images\Rectangle 1498.svg" />
       </div>
+
       <div class="map-card center">
         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="16" viewBox="0 0 20 16" fill="none" class="svg-icon3">
-          <path d="M18 0H2C0.9 0 0 0.9 0 2V14C0 15.1 0.9 16 2 16H18C19.1 16 20 15.1 20 14V2C20 0.9 19.1 0 18 0ZM17.6 4.25L11.06 8.34C10.41 8.75 9.59 8.75 8.94 8.34L2.4 4.25C2.15623 4.19371 1.93 3.97 1.97616 3.37831C1.99381 3.26468 2.03434 3.15581 2.09528 3.0583C2.15623 2.96079 2.23632 2.87666 2.33073 2.811C2.42513 2.74533 2.53187 2.69951 2.6445 2.6763C2.98595 2.67595C3.09863 2.69893 3.3 2.81L10 7L16.7 2.81C16.9014 2.69893 17.014 2.67595C17.3555 2.6763C17.4681 2.69951 17.5749 2.74533 17.6693 2.811C17.7637 2.87666 17.8438 2.96079 17.9047 3.0583C17.9657 3.15581 18.0062 3.26468 18.0238 3.37831C18.0415 3.49194 18.0359 3.60796 18.0074 3.71937C17.9789 3.83078 17.9281 3.93525 17.8581 4.02645C17.7881 4.11766 17.7003 4.19371 17.6 4.25Z" fill="#6A8042"/>
+          <path d="M18 0H2C0.9 0 0 0.9 0 2V14C0 15.1 0.9 16 2 16H18C19.1 16 20 15.1 20 14V2C20 0.9 19.1 0 18 0ZM17.6 4.25L11.06 8.34C10.41 8.75 9.59 8.75 8.94 8.34L2.4 4.25C2.29973 4.19371 2.21192 4.11766 2.14189 4.02645C2.07186 3.93525 2.02106 3.83078 1.99258 3.71937C1.96409 3.60796 1.9585 3.49194 1.97616 3.37831C1.99381 3.26468 2.03434 3.15581 2.09528 3.0583C2.15623 2.96079 2.23632 2.87666 2.33073 2.811C2.42513 2.74533 2.53187 2.69951 2.6445 2.6763C2.75712 2.65309 2.87328 2.65297 2.98595 2.67595C3.09863 2.69893 3.20546 2.74453 3.3 2.81L10 7L16.7 2.81C16.7945 2.74453 16.9014 2.69893 17.014 2.67595C17.1267 2.65297 17.2429 2.65309 17.3555 2.6763C17.4681 2.69951 17.5749 2.74533 17.6693 2.811C17.7637 2.87666 17.8438 2.96079 17.9047 3.0583C17.9657 3.15581 18.0062 3.26468 18.0238 3.37831C18.0415 3.49194 18.0359 3.60796 18.0074 3.71937C17.9789 3.83078 17.9281 3.93525 17.8581 4.02645C17.7881 4.11766 17.7003 4.19371 17.6 4.25Z" fill="#1E3006"/>
         </svg>
         <div class="map-card-text">
           info@badagroup.ge
         </div>
       </div>
+
       <div class="map-card right">
         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none" class="svg-icon4">
           <path d="M18 13.42V16.956C18.0001 17.2092 17.9042 17.453 17.7316 17.6382C17.559 17.8234 17.3226 17.9363 17.07 17.954C16.633 17.984 16.276 18 16 18C7.163 18 0 10.837 0 2C0 1.724 0.015 1.367 0.046 0.93C0.0637224 0.677444 0.176581 0.441011 0.361804 0.268409C0.547026 0.0958068 0.790823 -0.000114433 1.044 2.56579e-07H4.58C4.70404 -0.000125334 4.8237 0.045859 4.91573 0.12902C5.00776 0.212182 5.0656 0.326583 5.078 0.45C5.101 0.68 5.122 0.863 5.142 1.002C5.34073 2.38892 5.748 3.73783 6.35 5.003C6.445 5.203 6.383 5.442 6.203 5.57L4.045 7.112C5.36445 10.1865 7.81455 12.6365 10.889 13.956L12.429 11.802C12.4919 11.714 12.5838 11.6509 12.6885 11.6237C12.7932 11.5964 12.9042 11.6068 13.002 11.653C14.267 12.2539 15.6156 12.6601 17.002 12.858C17.141 12.878 17.324 12.9 17.552 12.922C17.6752 12.9346 17.7894 12.9926 17.8724 13.0846C17.9553 13.1766 18.0012 13.2961 18.001 13.42H18Z" fill="#FFFAF3"/>
         </svg>
         <div class="map-card-righttext">
-          {{ $t('project_details.shared.get') }}<br><span style="color: rgba(255, 250, 243, 0.48); font-feature-settings: 'salt' on;">{{ $t('project_details.shared.in_touch') }}</span>
+          Get<br><span style="color: rgba(255, 250, 243, 0.48); font-feature-settings: 'salt' on;">in touch</span>
         </div>
       </div>
     </div>
@@ -111,7 +117,7 @@ const prev = () => {
 
 <style scoped>
 .project-detail {
-  height: 3834px;
+  height: 3714px;
 }
 .contentpage-one {
   width: 1440px;
@@ -142,13 +148,22 @@ const prev = () => {
   letter-spacing: -1.56px;
   align-self: stretch;
 }
+
+.div-2:lang(ge) {
+  top: 197px;
+}
+
+.div-texts:lang(ge) {
+  top: 390px;
+}
+
 .div-3 {
   position: absolute;
   width: 568px;
   flex-shrink: 0;
   color: #1E3006;
   text-align: justify;
-  font-family: "badafont2";
+  font-family: "badafont3";
   font-size: 18px;
   font-style: normal;
   font-weight: 400;
@@ -161,7 +176,7 @@ const prev = () => {
   flex-shrink: 0;
   color: #1E3006;
   text-align: justify;
-  font-family: "badafont2";
+  font-family: "badafont3";
   font-size: 18px;
   font-style: normal;
   font-weight: 400;
@@ -182,9 +197,17 @@ const prev = () => {
   position: relative;
 }
 
+.img-project:lang(ge) {
+  top: 400px;
+}
+
 .contentpage-three {
   position: relative;
   top: -300px;
+}
+
+.contentpage-three:lang(ge) {
+  top: -250px;
 }
 
 .block-div-3 {
@@ -199,7 +222,6 @@ const prev = () => {
 }
 .block-div-4 {
   position: absolute;
-  //top: 100px;
   left: 32px;
   color: #1E3006;
   display: flex;
@@ -214,7 +236,7 @@ const prev = () => {
   font-size: 14px;
   font-style: normal;
   font-weight: 400;
-  line-height: 16px; /* 114.286% */
+  line-height: 16px;
 }
 
 .div-textt4 {
@@ -222,11 +244,11 @@ const prev = () => {
   position: relative;
   align-self: stretch;
   color: #1E3006;
-  font-family: "badafont2";
+  font-family: "badafont3";
   font-size: 32px;
   font-style: normal;
   font-weight: 500;
-  line-height: 80px; /* 102.564% */
+  line-height: 80px;
   letter-spacing: -1.56px;
 }
 .div-textt5 {
@@ -238,7 +260,7 @@ const prev = () => {
   font-size: 78px;
   font-style: normal;
   font-weight: 500;
-  line-height: 80px; /* 102.564% */
+  line-height: 80px;
   letter-spacing: -1.56px;
 }
 
@@ -262,7 +284,7 @@ const prev = () => {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 40px;
+  gap: 3px;
   align-self: stretch;
 }
 .div-block-2text {
@@ -285,7 +307,7 @@ const prev = () => {
   color: #1E3006;
   text-align: right;
   font-family: "badafont3";
-  font-size: 32px;
+  font-size: 24px;
   font-style: normal;
   font-weight: 500;
   line-height: 32px;
@@ -321,7 +343,7 @@ const prev = () => {
 
 .contentpage-six {
   position: relative;
-  top: -400px;
+  top: -500px;
   left: 32px;
 }
 .blocksix-text {
@@ -365,7 +387,7 @@ const prev = () => {
 
 .contentpage-seven {
   position: relative;
-  top: -330px;
+  top: -450px;
   width: 1440px;
   height: 450px;
   overflow: hidden;
@@ -386,13 +408,13 @@ const prev = () => {
 }
 .map-card-content {
   color: #1E3006;
-  font-family: "badafont2";
+  font-family: "badafont3";
   top: 24px;
   left: 144px;
   position: absolute;
 }
 .map-card.left {
-  font-family: "badafont2";
+  font-family: "badafont3";
   font-size: 18px;
   font-weight: 400;
   line-height: 110%;
@@ -420,7 +442,7 @@ const prev = () => {
 }
 .map-card-text {
   position: absolute;
-  font-family: "badafont2";
+  font-family: "badafont3";
   font-size: 18px;
   color: #1E3006;
   font-weight: 400;
@@ -446,7 +468,7 @@ const prev = () => {
 }
 .map-card-righttext {
   position: absolute;
-  font-family: "badafont4";
+  font-family: "badafont3";
   font-size: 18px;
   font-weight: 400;
   line-height: 110%;
@@ -462,10 +484,9 @@ const prev = () => {
     overflow: visible;
   }
 
-  /* ---- Hero ---- */
-  .contentpage-one {
+.contentpage-one {
     width: 100%;
-    height: auto;
+    height: 570px;
     display: flex;
     flex-direction: column;
     position: relative;
@@ -481,8 +502,20 @@ const prev = () => {
     letter-spacing: -0.56px; padding: 24px 16px 16px 16px; box-sizing: border-box;
   }
 
+  .div-2:lang(ge) {
+    top: 10px;
+  }
+
+  .div-texts:lang(ge) {
+    top: 10px;
+  }
+
+  .img-project:lang(ge) {
+    top: 40px;
+  }
+
   .img-project {
-    position: relative; top: auto; left: auto;
+    position: relative; top: 24px; left: auto;
     width: calc(100% - 32px); margin: 0 16px;
     height: auto; aspect-ratio: 16/9; object-fit: cover;
     border-radius: 16px; display: block;
@@ -499,8 +532,7 @@ const prev = () => {
     width: 100%; font-size: 12px; font-weight: 400; line-height: 140%; text-align: left;
   }
 
-  /* ---- Project Structure + General Plan ---- */
-  .contentpage-three {
+.contentpage-three {
     position: relative; top: 0 !important; left: 0 !important; margin-top: 0 !important;
     width: 100%; height: auto; display: flex; flex-direction: column; padding: 24px 0;
   }
@@ -539,13 +571,12 @@ const prev = () => {
     margin: 16px 16px 0 16px; width: calc(100% - 32px); height: 0;
   }
 
-  /* ---- Terms of Payment ---- */
-  .contentpage-two {
+.contentpage-two {
     position: relative; top: 0 !important; left: 0 !important; margin-top: 0 !important;
     width: 100%; height: auto; display: flex; flex-direction: column; padding: 24px 0;
   }
 
-  .div-block-two { display: flex; flex-direction: column; gap: 12px; padding: 0 16px; }
+  .div-block-two { display: flex; flex-direction: column; gap: 3px; padding: 0 16px; }
 
   .div-block-2text {
     position: relative; top: auto; left: auto;
@@ -553,17 +584,16 @@ const prev = () => {
   }
 
   .div-block-2texttwo {
-    position: relative; top: auto; left: auto;
-    width: 100%; font-size: 14px; font-weight: 500; line-height: 140%; text-align: left;
+    position: relative; top: 12px; left: auto;
+    width: 100%; font-size: 12px; font-weight: 500; line-height: 140%; text-align: left;
   }
 
   .line1 {
-    position: relative; top: auto !important; left: auto !important;
+    position: relative; top: 12px !important; left: auto !important;
     margin: 24px 16px 0 16px; width: calc(100% - 32px); height: 0;
   }
 
-  /* ---- Gallery ---- */
-  .contentpage-six {
+.contentpage-six {
     position: relative; top: 0 !important; left: 0 !important; margin-top: 0 !important;
     width: 100%; height: auto; display: flex; flex-direction: column; padding: 24px 0;
   }
@@ -584,10 +614,16 @@ const prev = () => {
 
   .arrow { width: 36px; height: 36px; font-size: 20px; top: 50%; transform: translateY(-50%); }
 
-  /* ---- Map ---- */
-  .contentpage-seven {
-    position: relative; top: 0 !important; left: 0 !important; margin-top: 0 !important;
-    width: 100%; height: 640px; overflow: hidden; display: flex; flex-direction: column;
+.contentpage-seven {
+    position: relative;
+    top: 0 !important;
+    left: 0 !important;
+    margin-top: 0 !important;
+    width: 100%;
+    height: 640px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
   }
 
   .map-card{
@@ -602,7 +638,7 @@ const prev = () => {
     width: 170px;
     height: 90px;
     border-radius: 16px;
-    top: 470px;
+    top: 490px;
     left: 1px;
   }
 
@@ -628,10 +664,10 @@ const prev = () => {
 
   .map-card.left {
     width: 345px;
-    height: 120px;
+    height: 100px;
     position: absolute;
     left: 1px;
-    top: 330px;
+    top: 370px;
     font-size: 10px;
     font-style: normal;
     font-weight: 400;
@@ -657,7 +693,7 @@ const prev = () => {
 
   .map-card.right {
     position: absolute;
-    top: 470px;
+    top: 490px;
     left: 200px;
     width: 150px;
     height: 90px;

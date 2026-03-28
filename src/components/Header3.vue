@@ -1,9 +1,11 @@
 <script setup>
 import { ref, computed, watch, nextTick } from "vue"
-import { useI18n } from "vue-i18n"
+import { useI18n } from 'vue-i18n'
+import { useLang } from '@/composables/useLang'
 import gsap from "gsap"
 
-const { locale } = useI18n()
+const { locale, t } = useI18n()
+const { toggleLanguage, langPath } = useLang()
 const isMenuOpen = ref(false)
 const menuRef = ref(null)
 const linksRef = ref([])
@@ -12,18 +14,21 @@ const toggleMenu = () => {
   isMenuOpen.value = !isMenuOpen.value
 }
 
-// языки, которые реально есть в i18n
 const languages = ["en", "ge"]
 
-// для UI (EN / KA)
 const nextLanguage = computed(() =>
     locale.value === "en" ? "ge" : "en"
 )
 
-const toggleLanguage = () => {
-  locale.value = locale.value === "en" ? "ge" : "en"
-  localStorage.setItem("lang", locale.value)
-}
+const menuItems = computed(() => [
+  { to: langPath('/OurProjects'), label: t('burger.item') },
+  { to: langPath('/'),            label: t('burger.item1') },
+  { to: langPath('/Construction'),label: t('burger.item2') },
+  { to: langPath('/Development'), label: t('burger.item3') },
+  { to: langPath('/Glassco'),     label: t('burger.item4') },
+  { to: langPath('/Contact'),     label: t('burger.item5') },
+])
+
 let tl
 
 watch(isMenuOpen, async (open) => {
@@ -32,7 +37,6 @@ watch(isMenuOpen, async (open) => {
   if (open) {
     tl = gsap.timeline({ defaults: { ease: "power3.out" } })
 
-    // раскрытие панели
     tl.fromTo(
         menuRef.value,
         {
@@ -48,7 +52,6 @@ watch(isMenuOpen, async (open) => {
         }
     )
 
-    // пункты меню (stagger как в reactbits)
     tl.fromTo(
         linksRef.value,
         {
@@ -72,7 +75,7 @@ watch(isMenuOpen, async (open) => {
 
 <template>
   <header class="header">
-    <div class="logo">
+    <RouterLink :to="`/${$route.params.lang || 'en'}`" class="logo">
       <svg xmlns="http://www.w3.org/2000/svg" width="241" height="48" viewBox="0 0 241 48" fill="none">
         <path d="M112.554 25.8065V26.3009C112.554 31.7969 109.554 34.6673 103.804 34.6673H70.1943V5.87207H98.5431C104.298 5.87207 107.298 8.74247 107.298 14.2385V14.7329C107.298 16.4129 106.847 17.6033 105.777 18.5057C110.212 18.9137 112.554 20.9633 112.554 25.8065ZM76.2327 17.4401H98.5431C100.473 17.4401 101.255 16.4945 101.255 14.7329V14.2385C101.255 12.4337 100.53 11.7041 98.6007 11.7041H76.2903L76.2327 17.4401ZM106.516 25.8065C106.516 24.0017 105.738 23.0609 103.804 23.0609H76.2327V29.0081H103.804C105.734 29.0081 106.516 28.1057 106.516 26.3009V25.8065Z" fill="#1E3006"/>
         <path d="M154.189 20.0175V34.6671H126.666C115.909 34.6671 115.953 20.6271 126.666 20.6271H148.381V20.3823C148.381 18.5919 146.994 17.2911 145.276 17.2911L118.588 17.3391V11.9199H145.645C150.306 11.9199 154.189 15.2559 154.189 20.0175ZM148.381 25.9983H126.46C124.045 25.9983 124.089 29.2575 126.46 29.2575H148.381V25.9983Z" fill="#1E3006"/>
@@ -87,20 +90,17 @@ watch(isMenuOpen, async (open) => {
         <path d="M0 0V21.2304L21.336 0H0Z" fill="#1E3006"/>
         <path d="M0 21.4667V43.7051H21.4512V21.3467L0 21.4667Z" fill="#1E3006"/>
       </svg>
-    </div>
+    </RouterLink>
 
     <div class="header__right">
       <div class="header__center">
         <button class="icon-button-2" type="button" onclick="window.location.href='tel:+995 500 500 255'">
           <div class="text-buttons">
-            Get in Touch for purchase
-          </div>
-          <div class="text-buttons1">
-            Get in Touch
+            {{ $t('burger.getInTouchBtn') }}
           </div>
         </button>
       </div>
-      <div class="contact">+995 500 500 255</div>
+      <div class="contact">{{ $t('burger.phone') }}</div>
 
       <div class="actions">
         <button
@@ -132,7 +132,7 @@ watch(isMenuOpen, async (open) => {
 
   <div v-if="isMenuOpen" class="overlay" ref="menuRef">
     <div class="overlay__top">
-      <div class="contact1 contact--dark">+995 500 500 255</div>
+      <div class="contact1 contact--dark">{{ $t('burger.phone') }}</div>
       <div class="overlay__actions">
         <button
             class="icon-button-lang1"
@@ -159,14 +159,7 @@ watch(isMenuOpen, async (open) => {
       <div class="overlay__section">
         <nav class="overlay__nav">
           <RouterLink
-              v-for="(item, i) in [
-                { to: '/OurProjects', label: 'Our Projects' },
-                { to: '/', label: 'Bada Group' },
-                { to: '/Construction', label: 'Bada Construction' },
-                { to: '/Development', label: 'Bada Development' },
-                { to: '/Glassco', label: 'Glassco' },
-                { to: '/Contact', label: 'Contact' }
-              ]"
+              v-for="(item, i) in menuItems"
               :key="i"
               :to="item.to"
               class="overlay__link"
@@ -180,7 +173,7 @@ watch(isMenuOpen, async (open) => {
 
       <div class="overlay__bottom">
         <div class="overlay__footer">
-          <div class="overlay__follow">Follow us</div>
+          <div class="overlay__follow">{{ $t('burger.followUs') }}</div>
           <div class="overlay__socials">
             <button class="social" type="button" aria-label="Facebook" onclick="window.open('https://www.facebook.com/badagroup.ge/', '_blank')">
               <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 25 25" fill="none">
@@ -200,7 +193,7 @@ watch(isMenuOpen, async (open) => {
             </button>
           </div>
         </div>
-        <button class="cta" type="button" onclick="window.location.href='tel:+995 500 500 255'">GET IN TOUCH</button>
+        <button class="cta" type="button" onclick="window.location.href='tel:+995 500 500 255'">{{ $t('burger.getInTouch') }}</button>
       </div>
     </div>
   </div>
@@ -258,10 +251,6 @@ watch(isMenuOpen, async (open) => {
   line-height: 14px;
   text-transform: uppercase;
   white-space: nowrap;
-}
-
-.text-buttons1 {
-  display: none;
 }
 
 .contact {
@@ -517,7 +506,7 @@ watch(isMenuOpen, async (open) => {
   align-items: center;
   gap: 8px;
   border-radius: 100px;
-  border: none; /* ← добавлено */
+  border: none;
   background: #1E3006;
   color: #FFFAF3;
   text-align: center;
@@ -536,23 +525,21 @@ watch(isMenuOpen, async (open) => {
   align-items: center;
 }
 
-@media (max-width: 1279px) { /* Mobile + Tablet */
+@media (max-width: 1279px) {
   .header {
     display: flex;
     width: 100%;
-    max-width: 343px; /* Allow shrinking on narrow screens, cap at 343px */
-    margin: 0 auto; /* Center horizontally */
-    padding: 12px 24px; /* Internal spacing */
-    justify-content: space-between; /* Logo left, icons right */
-    align-items: center; /* Vertically centered */
+    max-width: 343px;
+    margin: 0 auto;
+    padding: 12px 24px;
+    justify-content: space-between;
+    align-items: center;
     gap: 12px;
-    border-radius: 8px; /* Pill shape */
-    backdrop-filter: blur(10px); /* Glass effect */
+    border-radius: 8px;
+    backdrop-filter: blur(10px);
     box-sizing: border-box;
   }
 
-  /* номер на планшете убираем (или оставляем? в макете мобильном нет, в планшете может быть?) */
-  /* Оставляем скрытым для простоты, так как меню бургер */
   .contact {
     display: none;
   }
@@ -581,40 +568,38 @@ watch(isMenuOpen, async (open) => {
   .icon-button-2 {
     width: 100%;
     max-width: 180px;
-    padding: 10px 14px;
+    padding: 10px 10px;
     border-radius: 999px;
   }
-
   .text-buttons {
-    display: none;
-
-  }
-  .text-buttons1 {
     display: block;
     color: #FFFAF3;
-    font-family: "Helvetica Neue";
+    font-family: "badafont2";
     font-size: 8px;
     font-style: normal;
     font-weight: 500;
-    line-height: 7.292px; /* 91.146% */
+    line-height: 7.292px;
     text-transform: uppercase;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
 
+  .overlay__nav {
+    left: 30px;
+  }
+
   .icon-button,
   .icon-button-lang {
-    width: 32px; /* Larger touch target */
+    width: 32px;
     height: 32px;
   }
 
-  .icon-button__icon { /* If there is such class inside slot, otherwise svg style */
+  .icon-button__icon {
     width: 24px;
     height: 24px;
   }
 
-  /* SVG inside buttons override */
   .icon-button svg,
   .icon-button-lang svg {
     width: 32px;
@@ -631,20 +616,20 @@ watch(isMenuOpen, async (open) => {
   }
 }
 
-@media (min-width: 744px) and (max-width: 1279px) { /* Tablet specific */
+@media (min-width: 744px) and (max-width: 1279px) {
   .header {
     display: flex;
-    width: 627px; /* Fixed width as requested */
-    margin: 0 auto; /* Center horizontally */
-    padding: 12px 24px; /* Internal spacing */
-    justify-content: space-between; /* Logo left, icons right */
-    align-items: center; /* Vertically centered */
+    width: 627px;
+    margin: 0 auto;
+    padding: 12px 24px;
+    justify-content: space-between;
+    align-items: center;
     gap: 12px;
-    border-radius: 8px; /* Pill shape */
-    backdrop-filter: blur(10px); /* Glass effect */
+    border-radius: 8px;
+    backdrop-filter: blur(10px);
   }
   .logo svg {
-    width: 160px; /* Чуть крупнее лого для планшета */
+    width: 160px;
   }
 }
 </style>

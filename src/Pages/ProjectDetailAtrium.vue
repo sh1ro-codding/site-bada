@@ -3,6 +3,8 @@ import { useRoute } from "vue-router"
 import { ref, computed } from "vue"
 import { projects } from "@/data/projects"
 import Header3 from "@/components/Header3.vue"
+import {useI18n} from "vue-i18n";
+const { locale } = useI18n();
 
 import imgAtrium from "../assets/images/Atrium-proj.webp"
 import imgAtrium1 from "../assets/images/Atrium-proj2.webp"
@@ -51,7 +53,7 @@ const project = computed(() =>
       <div class="line"></div>
     </div>
     <div class="contentpage-two">
-      <div class="div-8">
+      <div class="div-8" :lang="locale">
         {{ $t('project_details.atrium.offers_h') }}
       </div>
       <div class="div-7">
@@ -136,6 +138,7 @@ const project = computed(() =>
   left: 32px;
   position: absolute;
 }
+
 .div-2 {
   top: 197px;
   left: 32px;
@@ -149,13 +152,14 @@ const project = computed(() =>
   letter-spacing: -1.56px;
   align-self: stretch;
 }
+
 .div-3 {
   position: absolute;
   width: 568px;
   flex-shrink: 0;
   color: #1E3006;
   text-align: justify;
-  font-family: "badafont2";
+  font-family: "badafont3";
   font-size: 18px;
   font-style: normal;
   font-weight: 400;
@@ -168,7 +172,7 @@ const project = computed(() =>
   flex-shrink: 0;
   color: #1E3006;
   text-align: justify;
-  font-family: "badafont2";
+  font-family: "badafont3";
   font-size: 18px;
   font-style: normal;
   font-weight: 400;
@@ -181,7 +185,7 @@ const project = computed(() =>
   flex-shrink: 0;
   color: #1E3006;
   text-align: justify;
-  font-family: "badafont2";
+  font-family: "badafont3";
   font-size: 18px;
   font-style: normal;
   font-weight: 400;
@@ -201,6 +205,7 @@ const project = computed(() =>
   font-weight: 400;
   line-height: 22px;
 }
+
 .div-8 {
   top: 1250px;
   left: 32px;
@@ -215,6 +220,11 @@ const project = computed(() =>
   letter-spacing: -1.56px;
   align-self: stretch;
 }
+
+.div-8:lang(ge) {
+  width: 900px;
+}
+
 .div-9 {
   position: absolute;
   left: 702px;
@@ -273,7 +283,7 @@ const project = computed(() =>
   outline-offset: -0.50px;
 }
 .line1 {
-  top: 1650px;
+  top: 1675px;
   left: 32px;
   position: relative;
   width: 1376px;
@@ -281,10 +291,12 @@ const project = computed(() =>
   outline: 1px rgba(40, 92, 174, 0.20) solid;
   outline-offset: -0.50px;
 }
+
 .five-texth1 {
   font-family: "badafont1";
   font-weight: 600;
 }
+
 .contentpage-six {
   left: 32px;
   position: relative;
@@ -336,6 +348,7 @@ const project = computed(() =>
 }
 .arrow.left { left: 16px; }
 .arrow.right { right: 16px; }
+
 .contentpage-seven {
   position: relative;
   margin-top: 48px;
@@ -360,13 +373,13 @@ const project = computed(() =>
 }
 .map-card-content {
   color: #1E3006;
-  font-family: "badafont2";
+  font-family: "badafont3";
   top: 24px;
   left: 144px;
   position: absolute;
 }
 .map-card.left {
-  font-family: "badafont2";
+  font-family: "badafont3";
   font-size: 18px;
   font-style: normal;
   font-weight: 400;
@@ -378,7 +391,7 @@ const project = computed(() =>
 }
 .map-card-content1 {
   color: #6A8042;
-  font-family: "badafont1";
+  font-family: "badafont3";
 }
 .map-card.center {
   width: 329px;
@@ -395,7 +408,7 @@ const project = computed(() =>
 }
 .map-card-text {
   position: absolute;
-  font-family: "badafont2";
+  font-family: "badafont3";
   font-size: 18px;
   color: #1E3006;
   font-style: normal;
@@ -405,7 +418,7 @@ const project = computed(() =>
   left: 26px;
 }
 .map-card.right {
-  font-family: "badafont4";
+  font-family: "badafont3";
   width: 329px;
   height: 128px;
   bottom: 24px;
@@ -422,7 +435,7 @@ const project = computed(() =>
 }
 .map-card-righttext {
   position: absolute;
-  font-family: "badafont4";
+  font-family: "badafont3";
   font-size: 18px;
   font-style: normal;
   font-weight: 400;
@@ -431,12 +444,8 @@ const project = computed(() =>
   left: 26px;
 }
 
-/* =========================================
-   MOBILE STYLES (max-width: 767px)
-   ========================================= */
 @media (max-width: 767px) {
 
-  /* Главный контейнер */
   .project-detail {
     height: auto !important;
     min-height: unset !important;
@@ -445,7 +454,6 @@ const project = computed(() =>
     flex-direction: column;
   }
 
-  /* ---- SECTION 1: Hero ---- */
   .contentpage-one {
     position: relative !important;
     width: 100%;
@@ -495,6 +503,7 @@ const project = computed(() =>
     top: auto !important;
     left: auto !important;
     width: 100%;
+    font-family: "badafont3";
     font-size: 12px;
     font-weight: 400;
     line-height: 140%;
@@ -523,7 +532,6 @@ const project = computed(() =>
     height: 0;
   }
 
-  /* ---- SECTION 2: Offers ---- */
   .contentpage-two {
     position: relative !important;
     top: 0 !important;
@@ -551,12 +559,17 @@ const project = computed(() =>
     box-sizing: border-box;
   }
 
+  .div-8:lang(ge) {
+    width: 350px;
+  }
+
   .div-7,
   .div-9 {
     position: relative !important;
     top: auto !important;
     left: auto !important;
     width: 100%;
+    font-family: "badafont3";
     font-size: 12px;
     font-weight: 400;
     line-height: 160%;
@@ -574,7 +587,6 @@ const project = computed(() =>
     height: 0;
   }
 
-  /* ---- SECTION 6: Gallery ---- */
   .contentpage-six {
     position: relative !important;
     top: 0 !important;
@@ -630,20 +642,18 @@ const project = computed(() =>
   }
 
   .contentpage-seven {
-    position: relative !important;
+    position: relative;
     top: 0 !important;
     left: 0 !important;
-    transform: none !important;
     margin-top: 0 !important;
     width: 100%;
-    height: 470px !important;
+    height: 640px;
     overflow: hidden;
-    display: block;
-    padding: 0;
-    margin-bottom: 0;
+    display: flex;
+    flex-direction: column;
   }
 
-  .map-card{
+  .map-card {
     position: absolute;
     margin: 12px 16px;
     width: auto;
@@ -655,7 +665,7 @@ const project = computed(() =>
     width: 170px;
     height: 90px;
     border-radius: 16px;
-    top: 340px;
+    top: 490px;
     left: 1px;
   }
 
@@ -664,27 +674,30 @@ const project = computed(() =>
     left: 124px;
     position: absolute;
   }
+
   .svg-icon3 {
     position: absolute;
     top: 20px;
     left: 26px;
     width: 18px;
-    height:14px;
+    height: 14px;
   }
+
   .svg-icon4 {
     position: absolute;
     top: 20px;
     left: 26px;
     width: 18px;
-    height:14px;
+    height: 14px;
   }
 
   .map-card.left {
     width: 345px;
-    height: 120px;
+    height: 100px;
     position: absolute;
     left: 1px;
-    top: 200px;
+    top: 370px;
+    font-family: "badafont3";
     font-size: 10px;
     font-style: normal;
     font-weight: 400;
@@ -700,6 +713,7 @@ const project = computed(() =>
 
   .map-card-text {
     position: absolute;
+    font-family: "badafont3";
     font-size: 14px;
     font-style: normal;
     font-weight: 400;
@@ -710,7 +724,7 @@ const project = computed(() =>
 
   .map-card.right {
     position: absolute;
-    top: 340px;
+    top: 490px;
     left: 200px;
     width: 150px;
     height: 90px;
@@ -718,6 +732,7 @@ const project = computed(() =>
 
   .map-card-righttext {
     position: absolute;
+    font-family: "badafont3";
     font-size: 14px;
     font-style: normal;
     font-weight: 400;

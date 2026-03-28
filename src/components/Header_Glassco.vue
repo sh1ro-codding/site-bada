@@ -1,9 +1,11 @@
 <script setup>
 import { ref, computed, watch, nextTick } from "vue"
-import { useI18n } from "vue-i18n"
+import { useI18n } from 'vue-i18n'
+import { useLang } from '@/composables/useLang'
 import gsap from "gsap"
 
-const { locale } = useI18n()
+const { locale, t } = useI18n()
+const { toggleLanguage, langPath } = useLang()
 const isMenuOpen = ref(false)
 const menuRef = ref(null)
 const linksRef = ref([])
@@ -12,18 +14,21 @@ const toggleMenu = () => {
   isMenuOpen.value = !isMenuOpen.value
 }
 
-// языки, которые реально есть в i18n
 const languages = ["en", "ge"]
 
-// для UI (EN / KA)
 const nextLanguage = computed(() =>
     locale.value === "en" ? "ge" : "en"
 )
 
-const toggleLanguage = () => {
-  locale.value = locale.value === "en" ? "ge" : "en"
-  localStorage.setItem("lang", locale.value)
-}
+const menuItems = computed(() => [
+  { to: langPath('/OurProjects'), label: t('burger.item') },
+  { to: langPath('/'),            label: t('burger.item1') },
+  { to: langPath('/Construction'),label: t('burger.item2') },
+  { to: langPath('/Development'), label: t('burger.item3') },
+  { to: langPath('/Glassco'),     label: t('burger.item4') },
+  { to: langPath('/Contact'),     label: t('burger.item5') },
+])
+
 let tl
 
 watch(isMenuOpen, async (open) => {
@@ -32,7 +37,6 @@ watch(isMenuOpen, async (open) => {
   if (open) {
     tl = gsap.timeline({ defaults: { ease: "power3.out" } })
 
-    // раскрытие панели
     tl.fromTo(
         menuRef.value,
         {
@@ -48,7 +52,6 @@ watch(isMenuOpen, async (open) => {
         }
     )
 
-    // пункты меню (stagger как в reactbits)
     tl.fromTo(
         linksRef.value,
         {
@@ -72,20 +75,21 @@ watch(isMenuOpen, async (open) => {
 
 <template>
   <header class="header">
-    <div class="logo">
-      <svg xmlns="http://www.w3.org/2000/svg" width="200" height="60" viewBox="0 0 200 60" fill="none">
+    <RouterLink :to="`/${$route.params.lang || 'en'}`" class="logo">
+      <svg width="200" height="60" viewBox="0 0 200 60" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M0 45.3959V50.0946H4.70256H22.1306H26.8332V46.7933H26.8141V42.0908H26.8332V32.0993V27.4005H26.6961H22.1306H17.2034V14.1039H34.6352V54.7972H12.5008V55.989V59.4998H34.6352H39.334V54.7972V14.1039V9.40512H34.6352H17.2034H12.5008V14.1039V27.4005V32.0993H12.6379H22.1306V45.3959H4.70256V4.70256H26.8332V1.39744V0H4.70256H0V4.70256V45.3959Z" fill="white"/>
-        <path fill-rule="evenodd" clip-rule="evenodd" d="M96.9056 15.813L90.2902 39.146H77.4874V15.813H72.125V43.6756H94.4462L100.027 20.2337H100.135C101.007 24.3197 102.011 28.2267 103.07 32.266H99.7853L98.8202 36.3208H103.832L105.825 43.6756H111.444L103.653 15.813H96.9134H96.9056Z" fill="white"/>
-        <path fill-rule="evenodd" clip-rule="evenodd" d="M114.907 42.6878C116.331 43.2482 118.433 43.6996 120.511 43.6996C126.815 43.6996 130.364 40.244 130.364 35.512C130.364 31.9475 128.426 29.4414 124.099 27.5035C120.791 25.9858 119.452 25.1063 119.452 23.1606C119.452 21.643 120.682 20.1642 123.429 20.1642C125.647 20.1642 127.305 20.8336 128.255 21.3317L128.286 21.1994V16.6075C127.072 16.1638 125.476 15.8214 123.538 15.8214C117.693 15.8214 114.214 19.2459 114.214 23.6899C114.214 27.2155 116.752 29.7605 120.83 31.5272C123.818 32.8347 125.126 33.9944 125.126 35.9401C125.126 37.8858 123.616 39.3256 120.729 39.3256C118.557 39.3256 116.324 38.6641 114.915 37.8235V42.6878H114.907Z" fill="white"/>
-        <path fill-rule="evenodd" clip-rule="evenodd" d="M172.742 16.4201C171.73 16.101 170.197 15.813 168.166 15.813C160.982 15.813 154.896 20.615 154.896 30.1101C154.896 38.1576 159.402 43.699 167.535 43.699C169.746 43.699 171.575 43.3643 172.75 42.983V38.4923C171.691 38.9437 169.987 39.255 168.384 39.255C163.488 39.255 160.36 35.9706 160.36 29.8299C160.36 23.269 163.947 20.1948 168.423 20.1948C170.29 20.1948 171.699 20.615 172.75 21.0742V16.4279L172.742 16.4201Z" fill="white"/>
-        <path fill-rule="evenodd" clip-rule="evenodd" d="M188.839 15.813C181.765 15.813 177.297 21.7591 177.297 29.8611C177.297 37.963 181.344 43.6912 188.489 43.6912C195.213 43.6912 200 38.8658 200 29.433C200 22.2183 196.342 15.813 188.839 15.813ZM188.699 20.0702C192.676 20.0702 194.544 24.6777 194.544 29.6432C194.544 35.0989 192.536 39.4262 188.668 39.4262C184.8 39.4262 182.753 35.06 182.753 29.7443C182.753 24.7789 184.621 20.0625 188.699 20.0625V20.0702Z" fill="white"/>
-        <path fill-rule="evenodd" clip-rule="evenodd" d="M134.919 42.6878C136.343 43.2482 138.445 43.6996 140.523 43.6996C146.827 43.6996 150.376 40.244 150.376 35.512C150.376 31.9475 148.438 29.4414 144.111 27.5035C140.803 25.9858 139.464 25.1063 139.464 23.1606C139.464 21.643 140.694 20.1642 143.441 20.1642C145.66 20.1642 147.31 20.8336 148.267 21.3317L148.298 21.1994V16.6075C147.084 16.1638 145.488 15.8214 143.55 15.8214C137.705 15.8214 134.227 19.2459 134.227 23.6899C134.227 27.2155 136.764 29.7605 140.842 31.5272C143.831 32.8347 145.138 33.9944 145.138 35.9401C145.138 37.8858 143.628 39.3256 140.741 39.3256C138.569 39.3256 136.336 38.6641 134.927 37.8235V42.6878H134.919Z" fill="white"/>
-        <path fill-rule="evenodd" clip-rule="evenodd" d="M58.6256 28.1575V32.3136H62.5715V38.9913C62.1123 39.2014 61.1473 39.3804 59.8709 39.3804C55.3568 39.3804 51.9869 36.1817 51.9869 29.862C51.9869 23.5423 55.6837 20.2735 60.548 20.2735C62.914 20.2735 64.4628 20.686 65.6925 21.2308V16.4833C64.3616 16.0786 62.5482 15.7984 60.4779 15.7984C52.625 15.7984 46.4844 20.7327 46.4844 29.971C46.4844 34.306 47.8308 38.034 50.1812 40.3455C52.4927 42.6181 55.6526 43.6843 59.8086 43.6843C62.8984 43.6843 65.9882 42.9372 67.5837 42.3379V28.1653H58.6334L58.6256 28.1575Z" fill="white"/>
+        <path fill-rule="evenodd" clip-rule="evenodd" d="M96.9058 15.813L90.2904 39.146H77.4876V15.813H72.1252V43.6756H94.4465L100.027 20.2336H100.136C101.007 24.3196 102.011 28.2266 103.07 32.2659H99.7855L98.8204 36.3208H103.833L105.825 43.6756H111.444L103.654 15.813H96.9136H96.9058Z" fill="white"/>
+        <path fill-rule="evenodd" clip-rule="evenodd" d="M114.907 42.6878C116.332 43.2482 118.433 43.6996 120.511 43.6996C126.815 43.6996 130.364 40.244 130.364 35.512C130.364 31.9475 128.426 29.4414 124.099 27.5035C120.791 25.9858 119.452 25.1064 119.452 23.1606C119.452 21.643 120.682 20.1642 123.429 20.1642C125.648 20.1642 127.305 20.8336 128.255 21.3317L128.286 21.1994V16.6075C127.072 16.1639 125.476 15.8214 123.538 15.8214C117.694 15.8214 114.215 19.2459 114.215 23.6899C114.215 27.2155 116.752 29.7605 120.83 31.5272C123.819 32.8347 125.126 33.9944 125.126 35.9401C125.126 37.8858 123.616 39.3256 120.729 39.3256C118.557 39.3256 116.324 38.6641 114.915 37.8235V42.6878H114.907Z" fill="white"/>
+        <path fill-rule="evenodd" clip-rule="evenodd" d="M172.742 16.42C171.73 16.101 170.197 15.813 168.166 15.813C160.982 15.813 154.896 20.615 154.896 30.1101C154.896 38.1576 159.402 43.699 167.535 43.699C169.745 43.699 171.574 43.3643 172.75 42.9829V38.4922C171.691 38.9436 169.987 39.2549 168.383 39.2549C163.488 39.2549 160.359 35.9706 160.359 29.8299C160.359 23.269 163.947 20.1947 168.422 20.1947C170.29 20.1947 171.699 20.615 172.75 21.0742V16.4278L172.742 16.42Z" fill="white"/>
+        <path fill-rule="evenodd" clip-rule="evenodd" d="M188.839 15.813C181.765 15.813 177.297 21.7591 177.297 29.861C177.297 37.963 181.344 43.6912 188.489 43.6912C195.213 43.6912 200 38.8658 200 29.433C200 22.2183 196.342 15.813 188.839 15.813ZM188.699 20.0702C192.676 20.0702 194.544 24.6777 194.544 29.6431C194.544 35.0989 192.536 39.4262 188.668 39.4262C184.8 39.4262 182.753 35.06 182.753 29.7443C182.753 24.7788 184.621 20.0624 188.699 20.0624V20.0702Z" fill="white"/>
+        <path fill-rule="evenodd" clip-rule="evenodd" d="M134.919 42.6878C136.343 43.2482 138.445 43.6996 140.523 43.6996C146.827 43.6996 150.376 40.244 150.376 35.512C150.376 31.9475 148.438 29.4414 144.111 27.5035C140.803 25.9858 139.464 25.1064 139.464 23.1606C139.464 21.643 140.694 20.1642 143.441 20.1642C145.66 20.1642 147.31 20.8336 148.267 21.3317L148.298 21.1994V16.6075C147.084 16.1639 145.488 15.8214 143.55 15.8214C137.705 15.8214 134.227 19.2459 134.227 23.6899C134.227 27.2155 136.764 29.7605 140.842 31.5272C143.831 32.8347 145.138 33.9944 145.138 35.9401C145.138 37.8858 143.628 39.3256 140.741 39.3256C138.569 39.3256 136.336 38.6641 134.927 37.8235V42.6878H134.919Z" fill="white"/>
+        <path fill-rule="evenodd" clip-rule="evenodd" d="M58.6256 28.1575V32.3136H62.5715V38.9912C62.1123 39.2014 61.1473 39.3804 59.8709 39.3804C55.3568 39.3804 51.9869 36.1816 51.9869 29.862C51.9869 23.5423 55.6837 20.2735 60.548 20.2735C62.914 20.2735 64.4628 20.686 65.6925 21.2308V16.4832C64.3616 16.0785 62.5482 15.7983 60.4779 15.7983C52.625 15.7983 46.4844 20.7327 46.4844 29.9709C46.4844 34.306 47.8308 38.034 50.1812 40.3455C52.4927 42.6181 55.6526 43.6843 59.8086 43.6843C62.8984 43.6843 65.9882 42.9372 67.5837 42.3379V28.1653H58.6334L58.6256 28.1575Z" fill="white"/>
       </svg>
-    </div>
+
+    </RouterLink>
 
     <div class="header__right">
-      <div class="contact">+995 500 500 255</div>
+      <div class="contact">{{ $t('burger.phone') }}</div>
 
       <div class="actions">
         <button
@@ -117,7 +121,7 @@ watch(isMenuOpen, async (open) => {
 
   <div v-if="isMenuOpen" class="overlay" ref="menuRef">
     <div class="overlay__top">
-      <div class="contact1 contact--dark">+995 500 500 255</div>
+      <div class="contact1 contact--dark">{{ $t('burger.phone') }}</div>
       <div class="overlay__actions">
         <button
             class="icon-button-lang1"
@@ -144,14 +148,7 @@ watch(isMenuOpen, async (open) => {
       <div class="overlay__section">
         <nav class="overlay__nav">
           <RouterLink
-              v-for="(item, i) in [
-                { to: '/OurProjects', label: 'Our Projects' },
-                { to: '/', label: 'Bada Group' },
-                { to: '/Construction', label: 'Bada Construction' },
-                { to: '/Development', label: 'Bada Development' },
-                { to: '/Glassco', label: 'Glassco' },
-                { to: '/Contact', label: 'Contact' }
-              ]"
+              v-for="(item, i) in menuItems"
               :key="i"
               :to="item.to"
               class="overlay__link"
@@ -165,7 +162,7 @@ watch(isMenuOpen, async (open) => {
 
       <div class="overlay__bottom">
         <div class="overlay__footer">
-          <div class="overlay__follow">Follow us</div>
+          <div class="overlay__follow">{{ $t('burger.followUs') }}</div>
           <div class="overlay__socials">
             <button class="social" type="button" aria-label="Facebook" onclick="window.open('https://www.facebook.com/badagroup.ge/', '_blank')">
               <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 25 25" fill="none">
@@ -185,7 +182,7 @@ watch(isMenuOpen, async (open) => {
             </button>
           </div>
         </div>
-        <button class="cta" type="button" onclick="window.location.href='tel:+995 500 500 255'">GET IN TOUCH</button>
+        <button class="cta" type="button" onclick="window.location.href='tel:+995 500 500 255'">{{ $t('burger.getInTouch') }}</button>
       </div>
     </div>
   </div>
@@ -314,14 +311,6 @@ watch(isMenuOpen, async (open) => {
   outline-offset: 3px;
 }
 
-.icon-button__icon {
-  width: 24px;
-  height: 24px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.5px;
-}
-
 .icon-button--ghost {
   background: transparent;
   border: 1px solid rgba(230, 215, 198, 0.6);
@@ -388,14 +377,6 @@ watch(isMenuOpen, async (open) => {
   gap: 32px;
   padding: 40px 0 0;
   height: auto;
-}
-
-.overlay__title {
-  font-size: 24px;
-  font-weight: 700;
-  margin-bottom: 24px;
-  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  color: #2f2f2f;
 }
 
 .overlay__nav {
@@ -470,7 +451,7 @@ watch(isMenuOpen, async (open) => {
   align-items: center;
   gap: 8px;
   border-radius: 100px;
-  border: none; /* ← добавлено */
+  border: none;
   background: #1E3006;
   color: #FFFAF3;
   text-align: center;
@@ -489,21 +470,19 @@ watch(isMenuOpen, async (open) => {
   align-items: center;
 }
 
-@media (max-width: 1279px) { /* Mobile + Tablet */
+@media (max-width: 1279px) {
   .header {
     display: flex;
-    width: 343px; /* Fixed width as requested */
-    margin: 0 auto; /* Center horizontally */
-    padding: 12px 24px; /* Internal spacing */
-    justify-content: space-between; /* Logo left, icons right */
-    align-items: center; /* Vertically centered */
+    width: 343px;
+    margin: 0 auto;
+    padding: 12px 24px;
+    justify-content: space-between;
+    align-items: center;
     gap: 12px;
-    border-radius: 8px; /* Pill shape */
-    backdrop-filter: blur(10px); /* Glass effect */
+    border-radius: 8px;
+    backdrop-filter: blur(10px);
   }
 
-  /* номер на планшете убираем (или оставляем? в макете мобильном нет, в планшете может быть?) */
-  /* Оставляем скрытым для простоты, так как меню бургер */
   .contact {
     display: none;
   }
@@ -513,28 +492,30 @@ watch(isMenuOpen, async (open) => {
   }
 
   .logo svg {
-    /* width: 114.858px; */
-    height: 24px; /* Scale by height or width */
+    height: 24px;
     width: auto;
     flex-shrink: 0;
   }
 
   .icon-button,
   .icon-button-lang {
-    width: 32px; /* Larger touch target */
+    width: 32px;
     height: 32px;
   }
 
-  .icon-button__icon { /* If there is such class inside slot, otherwise svg style */
+  .icon-button__icon {
     width: 24px;
     height: 24px;
   }
 
-  /* SVG inside buttons override */
   .icon-button svg,
   .icon-button-lang svg {
     width: 32px;
     height: 32px;
+  }
+
+  .overlay__nav {
+    left: 30px;
   }
 
   .icon-button-lang1 {
@@ -552,20 +533,20 @@ watch(isMenuOpen, async (open) => {
   }
 }
 
-@media (min-width: 744px) and (max-width: 1279px) { /* Tablet specific */
+@media (min-width: 744px) and (max-width: 1279px) {
   .header {
     display: flex;
-    width: 627px; /* Fixed width as requested */
-    margin: 0 auto; /* Center horizontally */
-    padding: 12px 24px; /* Internal spacing */
-    justify-content: space-between; /* Logo left, icons right */
-    align-items: center; /* Vertically centered */
+    width: 627px;
+    margin: 0 auto;
+    padding: 12px 24px;
+    justify-content: space-between;
+    align-items: center;
     gap: 12px;
-    border-radius: 8px; /* Pill shape */
-    backdrop-filter: blur(10px); /* Glass effect */
+    border-radius: 8px;
+    backdrop-filter: blur(10px);
   }
   .logo svg {
-    width: 160px; /* Чуть крупнее лого для планшета */
+    width: 160px;
   }
 }
 </style>

@@ -2,6 +2,8 @@
 import Header2 from "@/components/Header2.vue"
 import { ref, computed } from "vue"
 import { projects as allProjects } from "@/data/projects"
+import {useI18n} from "vue-i18n";
+const { t, locale } = useI18n()
 
 const activeTab = ref("current")
 const imageErrors = ref({})
@@ -21,6 +23,17 @@ const onImageError = (projectId) => {
     ...imageErrors.value,
     [projectId]: true
   }
+}
+
+function toMtavruli(str) {
+  return Array.from(str).map(ch => {
+    const cp = ch.codePointAt(0);
+
+    if (cp >= 0x10D0 && cp <= 0x10F6) {
+      return String.fromCodePoint(cp + 0x0BC0);
+    }
+    return ch;
+  }).join("");
 }
 </script>
 
@@ -49,9 +62,11 @@ const onImageError = (projectId) => {
             </g>
           </svg>
         </div>
-        <div class="reviews">PORTFOLIO</div>
-        <div class="clients">Our Projects</div>
-        <div class="clients2">We work with companies and studios that share our standards for quality and responsibility.</div>
+        <div class="reviews">{{ $t("ourprojects.title") }}</div>
+        <div class="clients" :lang="locale">
+          {{ locale === 'ge' ? toMtavruli($t('ourprojects.subtitle')) : $t('ourprojects.subtitle') }}
+        </div>
+        <div class="clients2" :lang="locale">{{ $t("ourprojects.foot") }}</div>
         <div class="gradient-line"></div>
       </div>
     </div>
@@ -62,14 +77,14 @@ const onImageError = (projectId) => {
             :class="{ active: activeTab === 'current' }"
             @click="activeTab = 'current'"
         >
-          Current
+          {{ $t("ourprojects.current") }}
         </button>
         <button
             class="tab"
             :class="{ active: activeTab === 'finished' }"
             @click="activeTab = 'finished'"
         >
-          Finished
+          {{ $t("ourprojects.finished") }}
         </button>
       </div>
       <div class="projects-grid">
@@ -85,21 +100,21 @@ const onImageError = (projectId) => {
             <img
                 v-if="getProjectImage(project) && !imageErrors[project.id]"
                 :src="getProjectImage(project)"
-                :alt="project.title || 'Project image'"
+                :alt="$t('projects.items.' + project.slug) || 'Project image'"
                 loading="lazy"
                 @error="onImageError(project.id)"
             />
             <div v-else class="project-card-placeholder">
-              <span>{{ project.title || "Project" }}</span>
+              <span>{{ $t('projects.items.' + project.slug) || "Project" }}</span>
             </div>
           </div>
           <div class="card-footer">
-            <span>{{ project.title }}</span>
+            <span class="title-proj">{{ $t('projects.items.' + project.slug) }}</span>
             <RouterLink
-                :to="`/projects/${project.slug}`"
+                :to="`/${$route.params.lang || 'en'}/projects/${project.slug}`"
                 class="read-more"
             >
-              READ MORE
+              {{ $t("ourprojects.readMore") }}
             </RouterLink>
           </div>
         </div>
@@ -148,9 +163,9 @@ const onImageError = (projectId) => {
 .contentpage-one {
   width: 1440px;
   height: 841px;
-  background-image: url("../assets/images/images2.jpg");
-  background-size: cover;
+  background-image: url("../assets/images/ourproj-photo.png");
   background-repeat: no-repeat;
+  background-size: auto;
 }
 
 .div-1 {
@@ -181,25 +196,46 @@ const onImageError = (projectId) => {
 }
 
 .clients {
-  width: 569px;
+  width: 560.694px;
   color: #FFFAF3;
-  font-size: 100px;
-  font-family: Badafont3;
+  font-size: 80px;
+  font-style: normal;
   font-weight: 500;
-  line-height: 80px;
+  line-height: 100%;
+  font-family: Badafont3;
   top: 110px;
   left: 32px;
   position: absolute;
   word-wrap: break-word;
 }
 
+.clients:lang(ge) {
+  width: 718px;
+  font-size: 70px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 100%;
+}
+
+.images-frames {
+  left: 155px;
+  position: relative;
+}
+
 .clients2 {
   position: absolute;
-  max-width: 560.694px;
-  top: 350px;
+  width: 560.694px;
+  top: 230px;
   left: 32px;
   color: rgba(255, 250, 243, 0.60);
   font-family: "badafont2";
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 22px;
+}
+
+.clients2:lang(ge) {
   font-size: 18px;
   font-style: normal;
   font-weight: 400;
@@ -319,20 +355,10 @@ const onImageError = (projectId) => {
   font-size: 24px;
 }
 
-. {
-  background: #1E3006;
-  color: #FFFAF3;
-  display: flex;
-  padding: 18px 24px 16px 24px;
-  justify-content: center;
-  align-items: center;
-  border: none;
-  outline: none;
-  gap: 8px;
-  border-radius: 100px;
-  font-size: 14px;
-  cursor: pointer;
+.title-proj {
+  width: 370px;
 }
+
 
 .read-more {
   position: relative;
@@ -353,14 +379,13 @@ const onImageError = (projectId) => {
 
 .read-more:hover {
   transform: scale(1.05);
-  background: #C04A0E;          /* ← оранжево-красный как на скрине */
+  background: #C04A0E;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
 }
 
 .buttoncta:hover .text-three {
-  color: #FFFFFF;               /* ← текст белый при наведении */
+  color: #FFFFFF;
 }
-
 
 .contentpage-seven {
   position: relative;
@@ -477,9 +502,13 @@ const onImageError = (projectId) => {
     height: 490px;
   }
 
+  .div-1 {
+    padding: 16px;
+  }
+
   .reviews-clients {
     width: 100%;
-    height: 232px;
+    height: 220px;
     left: 0px;
     top: 300px;
     border-radius: 12px;
@@ -514,6 +543,16 @@ const onImageError = (projectId) => {
     word-wrap: break-word;
   }
 
+  .clients:lang(ge) {
+    top: 60px;
+    font-size: 28px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 80%;
+    text-transform: uppercase;
+    width: 212px;
+  }
+
   .clients2 {
     position: absolute;
     width: 212px;
@@ -525,12 +564,21 @@ const onImageError = (projectId) => {
     line-height: 14px;
   }
 
+  .clients2:lang(ge) {
+    width: 212px;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 14px;
+    top: 115px;
+  }
+
   .gradient-line {
     width: 100%;
     height: 67.167px;
     position: absolute;
     border-radius: 0 0 12px 12px;
-    top: 170px;
+    top: 154px;
     background: linear-gradient(180deg, rgba(30, 48, 6, 0) 0%, #4B641E 100%);
   }
 
@@ -631,7 +679,7 @@ const onImageError = (projectId) => {
   }
 
   .card-footer {
-    padding: 12px 16px;
+    padding: 12px 12px;
     display: flex;
     flex-direction: row;
     color: #1E3006;
@@ -641,6 +689,10 @@ const onImageError = (projectId) => {
     font-style: normal;
     font-weight: 400;
     line-height: 14px;
+  }
+
+  .title-proj {
+    width: 185px;
   }
 
   .read-more {
@@ -664,20 +716,52 @@ const onImageError = (projectId) => {
     cursor: pointer;
   }
 
-  .map-card{
+  .contentpage-seven {
+    position: relative;
+    top: 0;
+
+    height: 560px;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .map-card {
     position: absolute;
-    margin: 12px 16px;
+    margin: 0;
+    border-radius: 10px;
     width: auto;
     box-shadow: 0 10px 30px rgba(0,0,0,0.15);
   }
 
+  .map-card.left {
+    width: calc(100% - 32px);
+    max-width: 345px;
+    height: 120px;
+    left: 16px;
+    top: 320px;
+    bottom: auto;
+    font-size: 10px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 110%;
+  }
+
   .map-card.center {
-    position: absolute;
     width: 170px;
     height: 90px;
     border-radius: 16px;
-    top: 470px;
-    left: 1px;
+    top: 450px;
+    left: 16px;
+    bottom: auto;
+  }
+
+  .map-card.right {
+    width: 150px;
+    height: 90px;
+    top: 450px;
+    left: 200px;
+    right: auto;
+    bottom: auto;
   }
 
   .map-card-content {
@@ -685,38 +769,28 @@ const onImageError = (projectId) => {
     left: 124px;
     position: absolute;
   }
-  .svg-icon3 {
-    position: absolute;
-    top: 20px;
-    left: 26px;
-    width: 18px;
-    height:14px;
-  }
-  .svg-icon4 {
-    position: absolute;
-    top: 20px;
-    left: 26px;
-    width: 18px;
-    height:14px;
-  }
-
-  .map-card.left {
-    width: 345px;
-    height: 120px;
-    position: absolute;
-    left: 1px;
-    top: 330px;
-    font-size: 10px;
-    font-style: normal;
-    font-weight: 400;
-    line-height: 110%;
-  }
 
   .svg-seven {
     position: absolute;
     top: 10px;
     width: 80px;
     height: 80px;
+  }
+
+  .svg-icon3 {
+    position: absolute;
+    top: 20px;
+    left: 26px;
+    width: 18px;
+    height: 14px;
+  }
+
+  .svg-icon4 {
+    position: absolute;
+    top: 20px;
+    left: 26px;
+    width: 18px;
+    height: 14px;
   }
 
   .map-card-text {
@@ -727,14 +801,6 @@ const onImageError = (projectId) => {
     line-height: 110%;
     top: 50px;
     left: 26px;
-  }
-
-  .map-card.right {
-    position: absolute;
-    top: 470px;
-    left: 200px;
-    width: 150px;
-    height: 90px;
   }
 
   .map-card-righttext {

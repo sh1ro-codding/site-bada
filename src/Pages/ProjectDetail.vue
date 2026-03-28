@@ -3,6 +3,7 @@ import { useRoute } from "vue-router"
 import { ref, computed } from "vue"
 import { projects } from "@/data/projects"
 import Header3 from "@/components/Header3.vue";
+const { locale } = useI18n();
 
 import img1 from "../assets/images/projectvill1.jpg"
 import img2 from "../assets/images/projectvill2.jpg"
@@ -11,6 +12,7 @@ import img4 from "../assets/images/projectvill4.jpg"
 import img5 from "../assets/images/projectvill5.jpg"
 import img6 from "../assets/images/projectvill6.jpg"
 import img7 from "../assets/images/projectvill7.jpg"
+import {useI18n} from "vue-i18n";
 const images = [img1, img2, img3, img4, img5, img6, img7]
 const current = ref(0)
 
@@ -53,11 +55,8 @@ const project = computed(() =>
         <div class="div-3">
           {{ $t('project_details.villa_caucasus.desc1') }}
         </div>
-        <div class="div-4">
+        <div class="div-4" :lang="locale">
           {{ $t('project_details.villa_caucasus.desc2') }}
-        </div>
-        <div class="div-5">
-          {{ $t('project_details.villa_caucasus.desc3') }}
         </div>
         <div class="div-6">
           {{ $t('project_details.villa_caucasus.desc4') }}
@@ -154,18 +153,18 @@ const project = computed(() =>
         <div class="blockfive-1">
           {{ $t('project_details.gldani.t1') }}
         </div>
-        <div class="blockfive-2">
-          <span class="five-texth1">{{ $t('project_details.gldani.t2h') }}</span><br>{{ $t('project_details.gldani.t2') }}
+        <div class="blockfive-2" :lang="locale">
+          <span class="five-texth1">{{ $t('project_details.villa_caucasus.t2h') }}</span><br>{{ $t('project_details.villa_caucasus.t2') }}
         </div>
-        <div class="blockfive-3">
-          <span class="five-texth1">{{ $t('project_details.gldani.t3h') }}</span><br>{{ $t('project_details.gldani.t3') }}
+        <div class="blockfive-3" :lang="locale">
+          <span class="five-texth1">{{ $t('project_details.villa_caucasus.t3h') }}</span><br>{{ $t('project_details.villa_caucasus.t3') }}
         </div>
         <div class="blockfive-4">
-          <span class="five-texth1">{{ $t('project_details.gldani.t4h') }}</span><br>{{ $t('project_details.gldani.t4') }}
+          <span class="five-texth1">{{ $t('project_details.villa_caucasus.t4h') }}</span><br>{{ $t('project_details.villa_caucasus.t4') }}
         </div>
         <div class="blockfive-5">
-          • {{ $t('project_details.gldani.t5_1') }}<br>
-          • {{ $t('project_details.gldani.t5_2') }}
+          • <span class="five-texth1">{{ $t('project_details.villa_caucasus.t5_1') }}</span>{{ $t('project_details.villa_caucasus.t5_2') }}<br>
+          • <span class="five-texth1">{{ $t('project_details.villa_caucasus.t5_3') }}</span>{{ $t('project_details.villa_caucasus.t5_4') }}<br>
         </div>
       </div>
       <div class="line4" style=""></div>
@@ -221,7 +220,6 @@ const project = computed(() =>
 <style scoped>
 .project-detail {
   min-height: 5000px;
-  //background-color: #1A1A1A;
 }
 .contentpage-one {
   width: 1440px;
@@ -248,36 +246,46 @@ const project = computed(() =>
   font-size: 78px;
   font-style: normal;
   font-weight: 500;
-  line-height: 80px; /* 102.564% */
+  line-height: 80px;
   letter-spacing: -1.56px;
   align-self: stretch;
 }
+
+.five-texth1 {
+  font-family: "badafont1";
+}
+
 .div-3 {
-  /* top: 381px; */
   position: absolute;
   width: 568px;
   flex-shrink: 0;
   color: #1E3006;
   text-align: justify;
-  font-family: "badafont2";
+  font-family: "badafont3";
   font-size: 18px;
   font-style: normal;
   font-weight: 400;
-  line-height: 22px; /* 122.222% */
+  line-height: 22px;
 }
 .div-4 {
-  top: 120px;
-  position: absolute;
+  top: 95px;
+  position: relative;
   width: 568px;
   flex-shrink: 0;
   color: #1E3006;
   text-align: justify;
-  font-family: "badafont2";
+  font-family: "badafont3";
   font-size: 18px;
   font-style: normal;
   font-weight: 400;
-  line-height: 22px; /* 122.222% */
+  line-height: 22px;
 }
+
+.div-4:lang(ge) {
+  top: 142px;
+  position: relative;
+}
+
 .div-5 {
   top: 220px;
   position: absolute;
@@ -285,11 +293,11 @@ const project = computed(() =>
   flex-shrink: 0;
   color: #1E3006;
   text-align: justify;
-  font-family: "badafont2";
+  font-family: "badafont3";
   font-size: 18px;
   font-style: normal;
   font-weight: 400;
-  line-height: 22px; /* 122.222% */
+  line-height: 22px;
 }
 .div-6 {
   position: absolute;
@@ -298,11 +306,11 @@ const project = computed(() =>
   flex-shrink: 0;
   color: #1E3006;
   text-align: justify;
-  font-family: "badafont2";
+  font-family: "badafont3";
   font-size: 18px;
   font-style: normal;
   font-weight: 400;
-  line-height: 22px; /* 122.222% */
+  line-height: 22px;
 }
 .div-7 {
   position: absolute;
@@ -312,14 +320,14 @@ const project = computed(() =>
   flex-shrink: 0;
   color: #1E3006;
   text-align: justify;
-  font-family: "badafont2";
+  font-family: "badafont3";
   font-size: 18px;
   font-style: normal;
   font-weight: 400;
-  line-height: 22px; /* 122.222% */
+  line-height: 22px;
 }
 .div-view-map {
-  top: 680px;
+  top: 640px;
   left: 32px;
   position: absolute;
   display: flex;
@@ -329,11 +337,11 @@ const project = computed(() =>
 .div-map-text {
   width: 568px;
   color: #6A8042;
-  font-family: "Badafont2";
+  font-family: "badafont3";
   font-size: 18px;
   font-style: normal;
   font-weight: 500;
-  line-height: 22px; /* 122.222% */
+  line-height: 22px;
   text-decoration-line: none;
   text-decoration-style: solid;
   text-decoration-skip-ink: none;
@@ -350,14 +358,13 @@ const project = computed(() =>
   width: 1376px;
   height: 774px;
   aspect-ratio: 16/9;
-  top: 745px;
+  top: 700px;
   left: 32px;
   position: absolute;
 }
 .contentpage-two {
   width: 1440px;
   height: 841px;
-  /* background-color: #1E3006; */
 }
 .div-block-two{
   display: flex;
@@ -376,7 +383,7 @@ const project = computed(() =>
   font-size: 78px;
   font-style: normal;
   font-weight: 500;
-  line-height: 80px; /* 102.564% */
+  line-height: 80px;
   letter-spacing: -1.56px;
 }
 .div-block-2texttwo {
@@ -389,7 +396,7 @@ const project = computed(() =>
   font-size: 32px;
   font-style: normal;
   font-weight: 500;
-  line-height: 32px; /* 100% */
+  line-height: 32px;
 }
 .img-project2 {
   top: 100px;
@@ -419,7 +426,7 @@ const project = computed(() =>
   font-size: 14px;
   font-style: normal;
   font-weight: 400;
-  line-height: 16px; /* 114.286% */
+  line-height: 16px;
 }
 .div-textt1 {
   color: #1E3006;
@@ -428,7 +435,7 @@ const project = computed(() =>
   font-size: 32px;
   font-style: normal;
   font-weight: 500;
-  line-height: 32px; /* 100% */
+  line-height: 32px;
 }
 
 .div-textt2 {
@@ -465,7 +472,7 @@ const project = computed(() =>
   font-size: 14px;
   font-style: normal;
   font-weight: 500;
-  line-height: 14px; /* 100% */
+  line-height: 14px;
   text-transform: uppercase;
 }
 
@@ -488,23 +495,23 @@ const project = computed(() =>
 
 .buttoncta:hover {
   transform: scale(1.05);
-  background: #C04A0E;          /* ← оранжево-красный как на скрине */
+  background: #C04A0E;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
 }
 
 .buttoncta:hover .text-three {
-  color: #FFFFFF;               /* ← текст белый при наведении */
+  color: #FFFFFF;
 }
 
 .text-three {
   color: #FFFFFF;
-  font-family: "Badafont1";
+  font-family: "badafont3";
   font-size: 12px;
   font-style: normal;
   font-weight: 700;
   line-height: 21px;
   text-transform: uppercase;
-  transition: color 0.3s ease;  /* ← плавная смена цвета текста */
+  transition: color 0.3s ease;
 }
 
 .buttoncta:active {
@@ -528,24 +535,18 @@ const project = computed(() =>
   top: 50%;
   left: 345px;
   transform: translate(-50%, -50%);
-
   width: 56px;
   height: 56px;
   border-radius: 50%;
-
   background: #F04A00;
   color: #fff;
-
   border: none;
   cursor: pointer;
-
   font-size: 24px;
   font-weight: bold;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   box-shadow: 0 10px 30px rgba(0,0,0,0.25);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
@@ -554,30 +555,24 @@ const project = computed(() =>
   top: 60%;
   left: 720px;
   transform: translate(-50%, -50%);
-
   width: 56px;
   height: 56px;
   border-radius: 50%;
-
   background: #F04A00;
   color: #fff;
-
   border: none;
   cursor: pointer;
-
   font-size: 24px;
   font-weight: bold;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   box-shadow: 0 10px 30px rgba(0,0,0,0.25);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .line {
-  top: 1440px;
+  top: 1420px;
   left: 32px;
   position: relative;
   width: 1376px;
@@ -586,7 +581,7 @@ const project = computed(() =>
   outline-offset: -0.50px
 }
 .line1 {
-  top: 80px;
+  top: 150px;
   left: 32px;
   position: relative;
   width: 1376px;
@@ -595,7 +590,7 @@ const project = computed(() =>
   outline-offset: -0.50px
 }
 .line2 {
-  top: 140px;
+  top: 200px;
   left: 32px;
   position: relative;
   width: 1376px;
@@ -612,7 +607,7 @@ const project = computed(() =>
   outline-offset: -0.50px
 }
 .line4 {
-  top: 400px;
+  top: 425px;
   left: 32px;
   position: relative;
   width: 1376px;
@@ -659,24 +654,18 @@ const project = computed(() =>
   top: 60%;
   left: 350px;
   transform: translate(-50%, -50%);
-
   width: 56px;
   height: 56px;
   border-radius: 50%;
-
   background: #F04A00;
   color: #fff;
-
   border: none;
   cursor: pointer;
-
   font-size: 24px;
   font-weight: bold;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   box-shadow: 0 10px 30px rgba(0,0,0,0.25);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
@@ -698,7 +687,7 @@ const project = computed(() =>
   font-size: 14px;
   font-style: normal;
   font-weight: 400;
-  line-height: 16px; /* 114.286% */
+  line-height: 16px;
 }
 .div-textt4 {
   color: #1E3006;
@@ -707,7 +696,7 @@ const project = computed(() =>
   font-size: 32px;
   font-style: normal;
   font-weight: 500;
-  line-height: 32px; /* 100% */
+  line-height: 32px;
 }
 .div-textt5 {
   width: 544px;
@@ -716,7 +705,7 @@ const project = computed(() =>
   font-size: 18px;
   font-style: normal;
   font-weight: 400;
-  line-height: 20px; /* 111.111% */
+  line-height: 20px;
 }
 
 .contentpage-four {
@@ -729,11 +718,11 @@ const project = computed(() =>
 }
 .blockfour-text{
   color: #1E3006;
-  font-family: "badafont3";
+  font-family: "badafont1";
   font-size: 78px;
   font-style: normal;
   font-weight: 500;
-  line-height: 80px; /* 102.564% */
+  line-height: 80px;
   letter-spacing: -1.56px;
   align-self: stretch;
 }
@@ -757,8 +746,6 @@ const project = computed(() =>
   width: 453px;
   height: 48px;
   display: flex;
-  width: 453px;
-  height: 48px;
   flex-direction: column;
   justify-content: center;
   color: #1E3006;
@@ -772,8 +759,6 @@ const project = computed(() =>
   width: 453px;
   height: 48px;
   display: flex;
-  width: 453px;
-  height: 48px;
   flex-direction: column;
   justify-content: center;
   color: #1E3006;
@@ -787,8 +772,6 @@ const project = computed(() =>
   width: 453px;
   height: 48px;
   display: flex;
-  width: 453px;
-  height: 48px;
   flex-direction: column;
   justify-content: center;
   color: #1E3006;
@@ -802,8 +785,6 @@ const project = computed(() =>
   width: 453px;
   height: 48px;
   display: flex;
-  width: 453px;
-  height: 48px;
   flex-direction: column;
   justify-content: center;
   color: #1E3006;
@@ -820,31 +801,23 @@ const project = computed(() =>
 
 .blockfour-img2 {
   width: 677.997px;
-  /* height: 721.342px; */
   flex-shrink: 0;
   border-radius: 24px;
-  /* aspect-ratio: 678.00/721.34; */
 }
 .blockfour-img3 {
   width: 677.997px;
-  /* height: 524.103px; */
   flex-shrink: 0;
   border-radius: 24px;
-  /* aspect-ratio: 678.00/524.10; */
 }
 .blockfour-img4 {
   border-radius: 24px;
   width: 677.997px;
-
-  /* height: 487px; */
-  /* aspect-ratio: 866.08/487.00; */
 }
 .contentpage-five {
   width: 1440px;
   height: 841px;
   top: 6120px;
   position: absolute;
-  /* background: #871515; */
 }
 .blockfive-text {
   left: 32px;
@@ -854,7 +827,7 @@ const project = computed(() =>
   font-size: 78px;
   font-style: normal;
   font-weight: 500;
-  line-height: 80px; /* 102.564% */
+  line-height: 80px;
   letter-spacing: -1.56px;
   align-self: stretch;
 }
@@ -872,37 +845,38 @@ const project = computed(() =>
   flex-shrink: 0;
   color: #1E3006;
   text-align: justify;
-  font-family: "badafont2";
+  font-family: "badafont3";
   font-size: 18px;
   font-style: normal;
   font-weight: 400;
-  line-height: 22px; /* 122.222% */
+  line-height: 22px;
 }
 .blockfive-2 {
-  top: 71px;
+  top: 95px;
   position: absolute;
   width: 568px;
   flex-shrink: 0;
   color: #1E3006;
   text-align: justify;
-  font-family: "badafont2";
+  font-family: "badafont3";
   font-size: 18px;
   font-style: normal;
   font-weight: 400;
-  line-height: 22px; /* 122.222% */
+  line-height: 22px;
 }
+
 .blockfive-3 {
-  top: 150px;
+  top: 200px;
   position: absolute;
   width: 568px;
   flex-shrink: 0;
   color: #1E3006;
   text-align: justify;
-  font-family: "badafont2";
+  font-family: "badafont3";
   font-size: 18px;
   font-style: normal;
   font-weight: 400;
-  line-height: 22px; /* 122.222% */
+  line-height: 22px;
 }
 .blockfive-4 {
   left: 696px;
@@ -911,11 +885,11 @@ const project = computed(() =>
   flex-shrink: 0;
   color: #1E3006;
   text-align: justify;
-  font-family: "badafont2";
+  font-family: "badafont3";
   font-size: 18px;
   font-style: normal;
   font-weight: 400;
-  line-height: 22px; /* 122.222% */
+  line-height: 22px;
 }
 .blockfive-5 {
   position: absolute;
@@ -925,16 +899,16 @@ const project = computed(() =>
   flex-shrink: 0;
   color: #1E3006;
   text-align: justify;
-  font-family: "badafont2";
+  font-family: "badafont3";
   font-size: 18px;
   font-style: normal;
   font-weight: 400;
-  line-height: 22px; /* 122.222% */
+  line-height: 22px;
 }
 .contentpage-six {
   width: 1440px;
   height: 841px;
-  top: 6560px;
+  top: 6580px;
   position: absolute;
 }
 .blocksix-text {
@@ -946,7 +920,7 @@ const project = computed(() =>
   font-size: 78px;
   font-style: normal;
   font-weight: 500;
-  line-height: 80px; /* 102.564% */
+  line-height: 80px;
   letter-spacing: -1.56px;
 }
 .slider {
@@ -954,10 +928,10 @@ const project = computed(() =>
   top: 100px;
   left: 32px;
   width: 100%;
-  max-width: 1376px;;
+  max-width: 1376px;
   height: 680px;
   border-radius: 24px;
-  overflow: hidden;        /* 🔥 ОБЯЗАТЕЛЬНО */
+  overflow: hidden;
 }
 
 .slider img {
@@ -991,21 +965,19 @@ const project = computed(() =>
 }
 .contentpage-seven {
   position: absolute;
-  top: 7400px;
+  top: 7430px;
   width: 100%;
   height: 450px;
   overflow: hidden;
   z-index: 2;
 }
 
-/* сама карта */
 .map {
   width: 100%;
   height: 100%;
   border: 0;
 }
 
-/* общие стили карточек */
 .map-card {
   position: absolute;
   background: #FFFAF3;
@@ -1017,13 +989,13 @@ const project = computed(() =>
 
 .map-card-content {
   color: #1E3006;
-  font-family: "badafont2";
+  font-family: "badafont3";
   top: 24px;
   left: 144px;
   position: absolute;
 }
 .map-card.left {
-  font-family: "badafont2";
+  font-family: "badafont3";
   font-size: 18px;
   font-style: normal;
   font-weight: 400;
@@ -1036,10 +1008,9 @@ const project = computed(() =>
 
 .map-card-content1 {
   color: #6A8042;
-  font-family: "badafont1";
+  font-family: "badafont3";
 }
 
-/* центральная */
 .map-card.center {
   width: 329px;
   height: 128px;
@@ -1057,7 +1028,7 @@ const project = computed(() =>
 
 .map-card-text {
   position: absolute;
-  font-family: "badafont2";
+  font-family: "badafont3";
   font-size: 18px;
   color: #1E3006;
   font-style: normal;
@@ -1066,9 +1037,8 @@ const project = computed(() =>
   top: 84px;
   left: 26px;
 }
-/* правая */
 .map-card.right {
-  font-family: "badafont4";
+  font-family: "badafont3";
   width: 329px;
   height: 128px;
   bottom: 24px;
@@ -1087,7 +1057,7 @@ const project = computed(() =>
 
 .map-card-righttext {
   position: absolute;
-  font-family: "badafont4";
+  font-family: "badafont3";
   font-size: 18px;
   font-style: normal;
   font-weight: 400;
@@ -1096,33 +1066,12 @@ const project = computed(() =>
   left: 26px;
 }
 
-.svg-icon4 {
-  position: relative;
-  top: 10px;
-  left: 12px;
-}
-
-.map-card-righttext {
-  position: absolute;
-  font-family: "badafont4";
-  font-size: 18px;
-  font-style: normal;
-  font-weight: 400;
-  line-height: 110%;
-  top: 66px;
-  left: 26px;
-}
-
-/* =========================================
-   MOBILE STYLES (max-width: 767px)
-   ========================================= */
 @media (max-width: 767px) {
   .project-detail {
     min-height: auto;
     overflow: visible;
   }
 
-  /* ---- SECTION 1: Hero ---- */
   .contentpage-one {
     width: 100%;
     height: auto;
@@ -1180,6 +1129,7 @@ const project = computed(() =>
 
   .div-3,
   .div-4,
+  .div-4:lang(ge),
   .div-5,
   .div-6,
   .div-7 {
@@ -1187,12 +1137,12 @@ const project = computed(() =>
     left: auto;
     top: auto;
     width: 100%;
+    font-family: "badafont3";
     font-size: 12px;
     font-weight: 400;
     line-height: 140%;
     color: #1E3006;
   }
-
   .div-view-map {
     position: relative;
     top: auto;
@@ -1206,6 +1156,7 @@ const project = computed(() =>
   }
 
   .div-map-text {
+    font-family: "badafont3";
     font-size: 11px;
     font-weight: 500;
     line-height: 120%;
@@ -1225,7 +1176,6 @@ const project = computed(() =>
     height: 0.477px;
   }
 
-  /* ---- SECTION 2 & 3: Project Structure ---- */
   .contentpage-two,
   .contentpage-three {
     width: 100%;
@@ -1259,6 +1209,7 @@ const project = computed(() =>
     position: relative;
     top: auto;
     left: auto;
+    font-family: "badafont3";
     font-size: 14px;
     color: #1E3006;
     text-align: left;
@@ -1296,6 +1247,7 @@ const project = computed(() =>
   }
 
   .div-textt {
+    font-family: "badafont3";
     font-size: 12px;
     color: rgba(30, 48, 6, 0.60);
     text-align: left;
@@ -1310,6 +1262,7 @@ const project = computed(() =>
   }
 
   .div-textt2 {
+    font-family: "badafont3";
     font-size: 11px;
     line-height: 140%;
     width: 100%;
@@ -1343,6 +1296,7 @@ const project = computed(() =>
 
   .text-three {
     color: #FFFAF3;
+    font-family: "badafont3";
     font-size: 12px;
     font-weight: 500;
   }
@@ -1352,7 +1306,6 @@ const project = computed(() =>
     top: 40px;
   }
 
-  /* Section 3 specific */
   .img-project3 {
     position: relative;
     top: auto;
@@ -1389,6 +1342,7 @@ const project = computed(() =>
   }
 
   .div-textt3 {
+    font-family: "badafont3";
     font-size: 12px;
     color: rgba(30, 48, 6, 0.60);
   }
@@ -1401,6 +1355,7 @@ const project = computed(() =>
   }
 
   .div-textt5 {
+    font-family: "badafont3";
     font-size: 11px;
     width: 100%;
     line-height: 140%;
@@ -1420,7 +1375,6 @@ const project = computed(() =>
     height: 0.477px;
   }
 
-  /* ---- SECTION 4: Interior Design ---- */
   .contentpage-four {
     width: 100%;
     height: auto;
@@ -1456,7 +1410,7 @@ const project = computed(() =>
     justify-content: center;
   }
 
-  .blockfour-img1, 
+  .blockfour-img1,
   .blockfour-img2,
   .blockfour-img3,
   .blockfour-img4 {
@@ -1490,7 +1444,8 @@ const project = computed(() =>
     left: auto;
     width: 100% !important;
     height: auto !important;
-    font-size: 10px;
+    font-family: "badafont3";
+    font-size: 12px;
     font-weight: 400;
     line-height: 120%;
     color: #1E3006;
@@ -1505,7 +1460,6 @@ const project = computed(() =>
     height: 0.477px;
   }
 
-  /* ---- SECTION 5: Terms of Payment ---- */
   .contentpage-five {
     width: 100%;
     height: auto;
@@ -1549,6 +1503,7 @@ const project = computed(() =>
     top: auto;
     left: auto;
     width: 100%;
+    font-family: "badafont3";
     font-size: 12px;
     line-height: 140%;
     color: #1E3006;
@@ -1563,7 +1518,6 @@ const project = computed(() =>
     height: 0.477px;
   }
 
-  /* ---- SECTION 6: Gallery ---- */
   .contentpage-six {
     width: 100%;
     height: auto;
@@ -1619,14 +1573,13 @@ const project = computed(() =>
     width: calc(100% - 32px);
   }
 
-  /* ---- SECTION 7: Map ---- */
   .contentpage-seven {
-    width: 100%;
-    height: 640px;
     position: relative;
     top: 0 !important;
     left: 0 !important;
     margin-top: 0 !important;
+    width: 100%;
+    height: 640px;
     overflow: hidden;
     display: flex;
     flex-direction: column;
@@ -1644,7 +1597,7 @@ const project = computed(() =>
     width: 170px;
     height: 90px;
     border-radius: 16px;
-    top: 470px;
+    top: 490px;
     left: 1px;
   }
 
@@ -1670,10 +1623,11 @@ const project = computed(() =>
 
   .map-card.left {
     width: 345px;
-    height: 120px;
+    height: 100px;
     position: absolute;
     left: 1px;
-    top: 330px;
+    top: 370px;
+    font-family: "badafont3";
     font-size: 10px;
     font-style: normal;
     font-weight: 400;
@@ -1689,6 +1643,7 @@ const project = computed(() =>
 
   .map-card-text {
     position: absolute;
+    font-family: "badafont3";
     font-size: 14px;
     font-style: normal;
     font-weight: 400;
@@ -1699,7 +1654,7 @@ const project = computed(() =>
 
   .map-card.right {
     position: absolute;
-    top: 470px;
+    top: 490px;
     left: 200px;
     width: 150px;
     height: 90px;
@@ -1707,6 +1662,7 @@ const project = computed(() =>
 
   .map-card-righttext {
     position: absolute;
+    font-family: "badafont3";
     font-size: 14px;
     font-style: normal;
     font-weight: 400;
@@ -1714,6 +1670,5 @@ const project = computed(() =>
     top: 50px;
     left: 26px;
   }
-
 }
 </style>

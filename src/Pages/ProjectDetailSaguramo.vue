@@ -136,7 +136,7 @@ const prev = () => {
   flex-shrink: 0;
   color: #1E3006;
   text-align: justify;
-  font-family: "badafont2";
+  font-family: "badafont3";
   font-size: 18px;
   font-style: normal;
   font-weight: 400;
@@ -149,7 +149,7 @@ const prev = () => {
   flex-shrink: 0;
   color: #1E3006;
   text-align: justify;
-  font-family: "badafont2";
+  font-family: "badafont3";
   font-size: 18px;
   font-style: normal;
   font-weight: 400;
@@ -293,13 +293,13 @@ const prev = () => {
 }
 .map-card-content {
   color: #1E3006;
-  font-family: "badafont2";
+  font-family: "badafont3";
   top: 24px;
   left: 144px;
   position: absolute;
 }
 .map-card.left {
-  font-family: "badafont2";
+  font-family: "badafont3";
   font-size: 18px;
   font-weight: 400;
   line-height: 110%;
@@ -327,7 +327,7 @@ const prev = () => {
 }
 .map-card-text {
   position: absolute;
-  font-family: "badafont2";
+  font-family: "badafont3";
   font-size: 18px;
   color: #1E3006;
   font-weight: 400;
@@ -368,8 +368,7 @@ const prev = () => {
     overflow: visible;
   }
 
-  /* ---- SECTION 1: Hero ---- */
-  .contentpage-one {
+.contentpage-one {
     width: 100%;
     height: auto;
     display: flex;
@@ -400,7 +399,7 @@ const prev = () => {
 
   .img-project {
     position: relative;
-    top: auto;
+    top: 12px;
     left: auto;
     width: calc(100% - 32px);
     margin: 0 16px;
@@ -437,15 +436,14 @@ const prev = () => {
 
   .line {
     position: relative;
-    top: auto;
+    top: 12px;
     left: auto;
     margin: 24px 16px;
     width: calc(100% - 32px);
     height: 0;
   }
 
-  /* ---- SECTION 2: Terms of Payment ---- */
-  .contentpage-two {
+.contentpage-two {
     position: relative;
     top: 0 !important;
     left: 0 !important;
@@ -494,8 +492,7 @@ const prev = () => {
     height: 0;
   }
 
-  /* ---- SECTION 6: Gallery ---- */
-  .contentpage-six {
+.contentpage-six {
     position: relative;
     top: 0 !important;
     left: 0 !important;
@@ -548,8 +545,7 @@ const prev = () => {
     transform: translateY(-50%);
   }
 
-  /* ---- SECTION 7: Map ---- */
-  .contentpage-seven {
+.contentpage-seven {
     position: relative;
     top: 0 !important;
     left: 0 !important;
@@ -573,7 +569,7 @@ const prev = () => {
     width: 170px;
     height: 90px;
     border-radius: 16px;
-    top: 470px;
+    top: 490px;
     left: 1px;
   }
 
@@ -599,10 +595,10 @@ const prev = () => {
 
   .map-card.left {
     width: 345px;
-    height: 120px;
+    height: 100px;
     position: absolute;
     left: 1px;
-    top: 330px;
+    top: 370px;
     font-size: 10px;
     font-style: normal;
     font-weight: 400;
@@ -628,7 +624,7 @@ const prev = () => {
 
   .map-card.right {
     position: absolute;
-    top: 470px;
+    top: 490px;
     left: 200px;
     width: 150px;
     height: 90px;

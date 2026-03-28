@@ -1,9 +1,10 @@
 <script setup>
 import { ref, computed, onMounted } from "vue"
-import { useI18n } from "vue-i18n"
+import { useI18n } from 'vue-i18n'
+import { useLang } from '@/composables/useLang'
 import { useRouter } from "vue-router"
 
-const { locale } = useI18n({ useScope: "global" })
+const { locale, t } = useI18n({ useScope: "global" })
 const router = useRouter()
 const languages = ["en", "ge"]
 
@@ -16,10 +17,14 @@ const nextLanguage = computed(() =>
   locale.value === "en" ? "ge" : "en"
 )
 
-const toggleLanguage = () => {
-  locale.value = locale.value === "en" ? "ge" : "en"
-  localStorage.setItem("lang", locale.value)
-}
+const menuItems = computed(() => [
+  { to: langPath('/OurProjects'), label: t('burger.item') },
+  { to: langPath('/'),            label: t('burger.item1') },
+  { to: langPath('/Construction'),label: t('burger.item2') },
+  { to: langPath('/Development'), label: t('burger.item3') },
+  { to: langPath('/Glassco'),     label: t('burger.item4') },
+  { to: langPath('/Contact'),     label: t('burger.item5') },
+])
 
 const goToContact = () => {
     router.push('/Contact')
@@ -35,7 +40,7 @@ onMounted(() => {
 
 <template>
   <header class="header4">
-    <div class="logo">
+    <RouterLink :to="`/${$route.params.lang || 'en'}`" class="logo">
       <svg xmlns="http://www.w3.org/2000/svg" width="160" height="32" viewBox="0 0 241 48" fill="none">
         <path d="M112.554 25.8065V26.3009C112.554 31.7969 109.554 34.6673 103.804 34.6673H70.1943V5.87207H98.5431C104.298 5.87207 107.298 8.74247 107.298 14.2385V14.7329C107.298 16.4129 106.847 17.6033 105.777 18.5057C110.212 18.9137 112.554 20.9633 112.554 25.8065ZM76.2327 17.4401H98.5431C100.473 17.4401 101.255 16.4945 101.255 14.7329V14.2385C101.255 12.4337 100.53 11.7041 98.6007 11.7041H76.2903L76.2327 17.4401ZM106.516 25.8065C106.516 24.0017 105.738 23.0609 103.804 23.0609H76.2327V29.0081H103.804C105.734 29.0081 106.516 28.1057 106.516 26.3009V25.8065Z" fill="#1E3006"/>
         <path d="M154.189 20.0175V34.6671H126.666C115.909 34.6671 115.953 20.6271 126.666 20.6271H148.381V20.3823C148.381 18.5919 146.994 17.2911 145.276 17.2911L118.588 17.3391V11.9199H145.645C150.306 11.9199 154.189 15.2559 154.189 20.0175ZM148.381 25.9983H126.46C124.045 25.9983 124.089 29.2575 126.46 29.2575H148.381V25.9983Z" fill="#1E3006"/>
@@ -50,14 +55,14 @@ onMounted(() => {
         <path d="M0 0V21.2304L21.336 0H0Z" fill="#1E3006"/>
         <path d="M0 21.4667V43.7051H21.4512V21.3467L0 21.4667Z" fill="#1E3006"/>
       </svg>
-    </div>
+    </RouterLink>
 
     <div class="header__right">
       <button class="btn-orange" type="button" @click="goToContact">
-        GET IN TOUCH
+        {{ $t('burger.getInTouch') }}
       </button>
 
-      <div class="contact">+995 500 500 255</div>
+      <div class="contact">{{ $t('burger.phone') }}</div>
 
       <div class="actions">
         <button
@@ -84,7 +89,7 @@ onMounted(() => {
 
   <div v-if="isMenuOpen" class="overlay">
     <div class="overlay__top">
-      <div class="contact--dark">+995 500 500 255</div>
+      <div class="contact--dark">{{ $t('burger.phone') }}</div>
       <button class="icon-button" type="button" @click="toggleMenu">
         <span class="close">×</span>
       </button>
@@ -92,18 +97,20 @@ onMounted(() => {
 
     <div class="overlay__content">
       <nav class="overlay__nav">
-        <RouterLink to="/OurProjects" class="overlay__link" @click="toggleMenu">Our Projects</RouterLink>
-        <RouterLink to="/" class="overlay__link" @click="toggleMenu">Bada Group</RouterLink>
-        <RouterLink to="/Construction" class="overlay__link" @click="toggleMenu">Bada Construction</RouterLink>
-        <RouterLink to="/Development" class="overlay__link" @click="toggleMenu">Bada Development</RouterLink>
-        <RouterLink to="/Glassco" class="overlay__link" @click="toggleMenu">Glassco</RouterLink>
-        <RouterLink to="/Contact" class="overlay__link" @click="toggleMenu">Contact</RouterLink>
+        <RouterLink
+            v-for="(item, i) in menuItems"
+            :key="i"
+            :to="item.to"
+            class="overlay__link"
+            @click="toggleMenu"
+        >
+          {{ item.label }}
+        </RouterLink>
       </nav>
-      
+
       <div class="overlay__footer">
-        <div class="overlay__follow">Follow us</div>
+        <div class="overlay__follow">{{ $t('burger.followUs') }}</div>
         <div class="overlay__socials">
-           <!-- simplified socials for brevity -->
            <span>FB</span>
            <span>IG</span>
         </div>

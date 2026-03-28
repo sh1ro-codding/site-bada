@@ -22,152 +22,118 @@ export const projects = [
         slug: "villa-caucasus",
         status: "current",
         template: "ProjectDetail",
-        title: "Villa Caucasus",
-        image: img1,
-        description: "Luxury private villa located in a green area."
+        image: img1
     },
     {
         id: 2,
         slug: "house-near-saguramo",
         status: "current",
         template: "ProjectDetailSaguramo",
-        title: "The house is near Saguramo",
-        image: img2,
-        description: "A cozy house in an ecologically clean area near Saguramo."
+        image: img2
     },
     {
         id: 3,
         slug: "bada-gldani",
-        status: "current",
+        status: "finished",
         template: "ProjectDetailGldani",
-        title: "Bada Gldani",
-        image: img3,
-        description: "A modern residential complex in the Gldani district of Tbilisi."
+        image: img3
     },
     {
         id: 4,
         slug: "navdaraantkari",
         status: "current",
         template: "ProjectDetailNavdaraantkari",
-        title: "Individual Residential Project in Navdaraantkari",
-        image: img4,
-        description: "An individual residential project in the Navdaraantkari area."
+        image: img4
     },
     {
         id: 5,
         slug: "didi-dighomi",
         status: "current",
         template: "ProjectDetailDidiDighomi",
-        title: "Residential building in Didi Dighomi",
-        image: img5,
-        description: "Modern residential building in the Didi Dighomi district of Tbilisi."
+        image: img5
     },
     {
         id: 6,
         slug: "varketili-metro",
         status: "current",
         template: "ProjectDetailVarketili",
-        title: "Varketili Metro Rehabilitation Project",
-        image: img6,
-        description: "Rehabilitation and renovation of infrastructure near Varketili Metro station."
+        image: img6
     },
     {
         id: 7,
         slug: "atrium",
         status: "finished",
         template: "ProjectDetailAtrium",
-        title: "Atrium",
-        image: imgAtrium,
-        description: "A completed architectural project by Bada Group."
+        image: imgAtrium
     },
     {
         id: 8,
         slug: "business-center-bms",
         status: "finished",
         template: "ProjectDetailBMS",
-        title: "Business Center BMS",
-        image: imgBMS,
-        description: "A completed business center project by Bada Group."
+        image: imgBMS
     },
     {
         id: 9,
         slug: "hotel-nishniadze",
         status: "finished",
         template: "ProjectDetailHotelNishniadze",
-        title: "Hotel Nishniadze",
-        image: imgHotelNishniadze,
-        description: "A completed hotel project by Bada Group."
+        image: imgHotelNishniadze
     },
     {
         id: 10,
         slug: "bolnisi-museum",
         status: "finished",
         template: "ProjectDetailBolnisiMuseum",
-        title: "Bolnisi Museum",
-        image: imgBolnisiMuseum,
-        description: "A completed museum project by Bada Group."
+        image: imgBolnisiMuseum
     },
     {
         id: 11,
         slug: "agrohub-university-str",
         status: "finished",
         template: "ProjectDetailAgroHub",
-        title: "AgroHub University Str",
-        image: imgAgroHubUniversity,
-        description: "A completed AgroHub project by Bada Group."
+        image: imgAgroHubUniversity
     },
     {
         id: 12,
         slug: "agrohub-tsiskvili",
         status: "finished",
         template: "ProjectDetailAgroHubTsiskvili",
-        title: "AgroHub Tsiskvili",
-        image: imgAgroHubTsiskvili,
-        description: "A completed AgroHub Tsiskvili project by Bada Group."
+        image: imgAgroHubTsiskvili
     },
     {
         id: 13,
         slug: "axis-ippodrome",
         status: "finished",
         template: "ProjectDetailAxisIppodrome",
-        title: "Axis Ippodrome",
-        image: imgAxisIppodrome,
-        description: "A completed Axis Ippodrome project by Bada Group."
+        image: imgAxisIppodrome
     },
     {
         id: 14,
         slug: "dirsi",
         status: "finished",
         template: "ProjectDetailDirsi",
-        title: "Dirsi",
-        image: imgDirsi,
-        description: "A completed Dirsi project by Bada Group."
+        image: imgDirsi
     },
     {
         id: 15,
         slug: "dona-group",
         status: "finished",
         template: "ProjectDetailDonaGroup",
-        title: "Dona Group",
-        image: imgDonaGroup,
-        description: "A completed Dona Group project by Bada Group."
+        image: imgDonaGroup
     },
     {
         id: 16,
         slug: "redco-gudauri",
         status: "finished",
         template: "ProjectDetailRedcoGudauri",
-        title: "Redco Gudauri",
-        image: imgRedcoGudauri,
-        description: "A completed Redco Gudauri project by Bada Group."
+        image: imgRedcoGudauri
     },
     {
         id: 17,
         slug: "hotel-orbeliani",
         status: "finished",
         template: "ProjectDetailHotelOrbeliani",
-        title: "Hotel Orbeliani",
-        image: imgHotelOrbeliani,
-        description: "A completed Hotel Orbeliani project by Bada Group."
+        image: imgHotelOrbeliani
     }
 ]

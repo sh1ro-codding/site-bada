@@ -2,6 +2,7 @@
 import Header from "@/components/Header_Glassco.vue";
 
 import { useI18n } from 'vue-i18n'
+import { toMtavruli } from '@/composables/useMtavruli'
 const { t, locale } = useI18n()
 
 const toggleLanguage = () => {
@@ -38,18 +39,13 @@ const reviews = [
 const total = reviews.length
 const index = ref(0)
 
-/**
- * В DOM держим 3 карточки:
- * [left(active), right(next), upcoming(nextNext)]
- * upcoming нужен только чтобы справа “появлялось” без рывка.
- */
 const cards = ref([
   reviews[0],
   reviews[1],
   reviews[2],
 ])
 
-const stage = ref("idle") // 'idle' | 'anim'
+const stage = ref("idle")
 const trackRef = ref(null)
 
 const isMobile = ref(false)
@@ -61,16 +57,13 @@ const updateLayout = () => {
   isTablet.value = w >= 744 && w < 1280
 }
 
-// под твой макет: ширина карточки 800, gap 32 (Desktop)
-// Mobile: 343 + 16 = 359
-// Tablet: 696 + 24 = 720 (Card 696px, Gap 24px)
 const SHIFT = computed(() => {
   if (isMobile.value) return 359
   if (isTablet.value) return 720
   return 832
 })
 const DURATION = 900
-const INTERVAL = 6000 // поменяй на 5000/8000 как хочешь
+const INTERVAL = 6000
 
 const activeNum = computed(() => index.value + 1)
 const nextNum = computed(() => ((index.value + 1) % total) + 1)
@@ -79,19 +72,12 @@ const run = async () => {
   if (stage.value === "anim") return
   stage.value = "anim"
 
-  // запускаем движение трека влево
   const track = trackRef.value
   if (track) track.style.transform = `translateX(-${SHIFT.value}px)`
 
-  // после окончания — переставляем данные БЕЗ видимого скачка
   setTimeout(async () => {
-    // сдвигаем индекс
     index.value = (index.value + 1) % total
 
-    // после сдвига:
-    // новый active = старый next
-    // новый next   = старый upcoming
-    // новый upcoming = следующий по кругу
     const nextIndex = (index.value + 1) % total
     const upcomingIndex = (index.value + 2) % total
 
@@ -103,7 +89,6 @@ const run = async () => {
 
     await nextTick()
 
-    // мгновенно возвращаем transform обратно без transition (мы его не используем на inline)
     if (track) track.style.transform = "translateX(0)"
     stage.value = "idle"
   }, DURATION)
@@ -120,7 +105,6 @@ onUnmounted(() => {
   clearInterval(J)
 })
 
-/* ================= DATA ================= */
 const projectsCarousel_dataList = [
   {
     image: new URL("../assets/images/AgroHubTsiskvili.webp", import.meta.url).href,
@@ -139,14 +123,12 @@ const projectsCarousel_dataList = [
   },
 ]
 
-/* ================= STATE ================= */
 const projectsCarousel_totalCount = projectsCarousel_dataList.length
 const projectsCarousel_visualIndex = ref(1)
 
 const projectsCarousel_trackEl = ref(null)
 const projectsCarousel_isRunning = ref(false)
 
-/* ================= CONFIG ================= */
 const PROJECTS_CARD_WIDTH = computed(() => {
   if (isMobile.value) return 343
   if (isTablet.value) return 696
@@ -162,7 +144,6 @@ const PROJECTS_SHIFT = computed(() => PROJECTS_CARD_WIDTH.value + PROJECTS_GAP.v
 const PROJECTS_DURATION = 900
 const PROJECTS_INTERVAL = 6000
 
-/* ================= ACTIVE PROJECT (DOM = SOURCE OF TRUTH) ================= */
 const activeProject = computed(() => {
   const track = projectsCarousel_trackEl.value
   if (!track || !track.firstElementChild) return null
@@ -173,7 +154,6 @@ const activeProject = computed(() => {
   return projectsCarousel_dataList[index] || null
 })
 
-/* ================= SLIDE (DOM LOOP) ================= */
 const projectsCarousel_slideNext = () => {
   if (projectsCarousel_isRunning.value) return
   const track = projectsCarousel_trackEl.value
@@ -181,18 +161,15 @@ const projectsCarousel_slideNext = () => {
 
   projectsCarousel_isRunning.value = true
 
-  /* движение */
   track.style.transform = `translateX(-${PROJECTS_SHIFT.value}px)`
 
   setTimeout(() => {
     track.style.transition = "none"
 
-    /* 🔥 ПЕРЕСТАВЛЯЕМ DOM, А НЕ ДАННЫЕ */
     track.appendChild(track.firstElementChild)
 
     track.style.transform = "translateX(0)"
 
-    /* счётчик — отдельно */
     requestAnimationFrame(() => {
       projectsCarousel_visualIndex.value =
           projectsCarousel_visualIndex.value %
@@ -206,7 +183,6 @@ const projectsCarousel_slideNext = () => {
   }, PROJECTS_DURATION)
 }
 
-/* ================= LIFECYCLE ================= */
 let projectsCarousel_timerId
 
 onMounted(() => {
@@ -217,19 +193,6 @@ onMounted(() => {
 onUnmounted(() => {
   clearInterval(projectsCarousel_timerId)
 })
-
-function toMtavruli(str) {
-  return Array.from(str).map(ch => {
-    const cp = ch.codePointAt(0);
-
-    // Mkhedruli: U+10D0..U+10F6
-    if (cp >= 0x10D0 && cp <= 0x10F6) {
-      return String.fromCodePoint(cp + 0x0BC0); // → Mtavruli U+1C90..
-    }
-    return ch;
-  }).join("");
-}
-
 </script>
 
 <template>
@@ -246,19 +209,19 @@ function toMtavruli(str) {
       </section>
       <div class="content-image">
         <div class="contentim">
-          <div class="image-card" @click="$router.push('/projects/dirsi')">
+          <div class="image-card" @click="$router.push(`/${$route.params.lang || 'en'}/projects/dirsi`)">
             <img class="images" src="..\assets\images\Axis.webp" />
           </div>
           <div class="text-one">{{ $t("glassco.oneblock.features.manufacturing") }}</div>
         </div>
         <div class="contentim">
-          <div class="image-card" @click="$router.push('/projects/hotel-nishniadze')">
+          <div class="image-card" @click="$router.push(`/${$route.params.lang || 'en'}/projects/hotel-nishniadze`)">
             <img class="images" src="..\assets\images\image_glassco3.png" />
           </div>
           <div class="text-image1">{{ $t("glassco.oneblock.features.architecture") }}</div>
         </div>
-        <div class="contentim3">
-          <div class="image-card" @click="$router.push('/projects/agrohub-tsiskvili')">
+        <div class="contentim">
+          <div class="image-card" @click="$router.push(`/${$route.params.lang || 'en'}/projects/agrohub-tsiskvili`)">
             <img class="images" src="..\assets\images\AgroHubUniversity.webp" />
           </div>
           <div class="text-image2">{{ $t("glassco.oneblock.features.municipal") }}</div>
@@ -279,14 +242,14 @@ function toMtavruli(str) {
       </button>
       <div class="hero-bottom">
         <div class="text-two">{{ $t("glassco.oneblock.intro.description") }}</div>
-        <RouterLink to="/OurProjects" class="buttoncta">
+        <RouterLink :to="`/${$route.params.lang || 'en'}/OurProjects`" class="buttoncta">
           <div class="text-three">{{ $t("home.intro.cta") }}</div>
         </RouterLink>
       </div>
     </div>
     <div class="gradient-line"></div>
   </div>
-  <div class="contentpage-two">
+  <div class="contentpage-two" :class="{ 'lang-ge': locale === 'ge' }">
     <div class="images-frames">
       <svg width="1519" height="485" viewBox="0 0 1519 485" fill="none" xmlns="http://www.w3.org/2000/svg">
         <g opacity="0.1">
@@ -307,9 +270,9 @@ function toMtavruli(str) {
     </div>
     <div class="text-about" :class="`lang-${locale}`">
       <span class="about-part1">
-        {{ $t("glassco.twoblock.about.title.part1") }}
+        {{ locale === 'ge' ? toMtavruli($t('glassco.twoblock.about.title.part1')) : $t('glassco.twoblock.about.title.part1') }}
       </span> <span class="about-part2">
-        {{ $t("glassco.twoblock.about.title.part2") }}
+        {{ locale === 'ge' ? toMtavruli($t('glassco.twoblock.about.title.part2')) : $t('glassco.twoblock.about.title.part2') }}
       </span>
     </div>
     <div class="text-ab">
@@ -323,7 +286,7 @@ function toMtavruli(str) {
     </div>
   </div>
   <div class="contentpage-three">
-    <img class="forest-bg" src="../assets/images/les.jpg" />
+    <img class="forest-bg" src="../assets/images/glass_photo.png" />
     <div class="reviews-clients">
       <div class="images-frames">
         <svg viewBox="0 0 1279 677" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -343,9 +306,11 @@ function toMtavruli(str) {
           </g>
         </svg>
       </div>
-      <div class="reviews">{{ $t("glassco.threeblock.reviews.label") }}</div>
-      <div class="clients">
-        {{ $t("glassco.threeblock.reviews.title") }}
+      <div class="reviews" :lang="locale">
+        {{ locale === 'ge' ? toMtavruli($t('glassco.threeblock.reviews.label')) : $t('glassco.threeblock.reviews.label') }}
+      </div>
+      <div class="clients" :lang="locale">
+        {{ locale === 'ge' ? toMtavruli($t('glassco.threeblock.reviews.title')) : $t('glassco.threeblock.reviews.title') }}
       </div>
 
       <div class="reviews-carousel">
@@ -354,54 +319,41 @@ function toMtavruli(str) {
             class="reviews-track"
             :class="{ anim: stage === 'anim' }"
         >
-          <!-- ACTIVE (левая, большая) -->
           <div class="review-card review-active">
             <img class="review-avatar left-avatar" :src="cards[0].avatar" alt="" />
-
             <div class="review-text left-text">
               <div class="review-p">{{ $t(cards[0].text1) }}</div>
               <div v-if="cards[0].text2" class="review-p mt">
                 {{ $t(cards[0].text2) }}
               </div>
             </div>
-
             <div class="review-counter left-counter">
               {{ activeNum }} <span>/ {{ total }}</span>
             </div>
-
             <div class="review-author left-author">
               <div class="author-name">{{ $t(cards[0].author) }}</div>
               <div class="author-role">{{ $t(cards[0].role) }}</div>
             </div>
           </div>
 
-          <!-- NEXT (правая, меньшая) -->
           <div class="review-card review-next">
             <img class="review-avatar right-avatar" :src="cards[1].avatar" alt="" />
-
             <div class="review-text right-text">
-              <div class="review-p">
-                {{ $t(cards[1].text1) }}
-              </div>
+              <div class="review-p">{{ $t(cards[1].text1) }}</div>
             </div>
-
             <div class="review-counter right-counter">
               {{ nextNum }} <span>/ {{ total }}</span>
             </div>
-
             <div class="review-author right-author">
               <div class="author-name">{{ $t(cards[1].author) }}</div>
               <div class="author-role">{{ $t(cards[1].role) }}</div>
             </div>
           </div>
 
-          <!-- UPCOMING (третья — за экраном справа, чтобы появление было плавным) -->
           <div class="review-card review-upcoming" aria-hidden="true">
             <img class="review-avatar right-avatar" :src="cards[2].avatar" alt="" />
             <div class="review-text right-text">
-              <div class="review-p">
-                {{ $t(cards[2].text1) }}
-              </div>
+              <div class="review-p">{{ $t(cards[2].text1) }}</div>
             </div>
             <div class="review-counter right-counter">
               {{ ((index + 2) % total) + 1 }} <span>/ {{ total }}</span>
@@ -418,13 +370,9 @@ function toMtavruli(str) {
     </div>
   </div>
   <div class="contentpage-four">
-
-    <!-- TITLE -->
-    <div class="projects-our">
-      Our Projects
+    <div class="projects-our" :lang="locale">
+      {{ locale === 'ge' ? toMtavruli($t('projects.title')) : $t('projects.title') }}
     </div>
-
-    <!-- COUNTER -->
     <div class="numbers-pages">
       {{ projectsCarousel_visualIndex }}
       <span class="paint-num-pages">
@@ -432,119 +380,53 @@ function toMtavruli(str) {
       </span>
     </div>
 
-    <!-- CAROUSEL -->
     <div class="content-image-projects">
-      <div
-          ref="projectsCarousel_trackEl"
-          class="projects-track"
-      >
+      <div ref="projectsCarousel_trackEl" class="projects-track">
         <div
             v-for="(project, i) in projectsCarousel_dataList"
             :key="i"
             class="content-imagess"
         >
-          <img
-              class="image-4"
-              :src="project.image"
-              alt=""
-          />
-
-          <!-- ТЕКСТ — КАК БЫЛ -->
-          <div class="text-four">
-            {{ $t(project.title) }}
-          </div>
-
-          <!-- КНОПКА — КАК БЫЛА -->
-          <router-link
-              :to="`/projects/${project.slug}`"
-              class="button-reads"
-          >
-            <div class="text-reads">
-              {{ $t("glassco.fourthblock.projects.readMore") }}
-            </div>
+          <img class="image-4" :src="project.image" alt="" />
+          <div class="text-four">{{ $t('projects.items.' + project.slug) }}</div>
+          <router-link :to="`/${$route.params.lang || 'en'}/projects/${project.slug}`" class="button-reads">
+            <div class="text-reads">{{ $t("glassco.fourthblock.projects.readMore") }}</div>
           </router-link>
         </div>
       </div>
     </div>
-
   </div>
   <div class="contentpage-five">
-    <div class="text-bada">
-      GLASSCO
-    </div>
-    <div class="text-fivespages">
-      {{ $t("glassco.fifthblock.company.subtitle") }}
-    </div>
+    <div class="text-bada">GLASSCO</div>
+    <div class="text-fivespages">{{ $t("glassco.fifthblock.company.subtitle") }}</div>
     <div class="container-pagesfive">
       <div class="group-one">
-        <svg xmlns="http://www.w3.org/2000/svg"
-             viewBox="0 0 32 32"
-             fill="none"
-             class="group-one-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" class="group-one-icon">
           <circle cx="16" cy="16" r="16" fill="#4C6782"/>
-          <path
-              d="M8.33363 12.9882L5.58947 10.2441L4.41113 11.4224L8.33363 15.3449L16.4228 7.25573L15.2445 6.07739L8.33363 12.9882Z"
-              fill="#FFFAF3"
-              transform="translate(6 6)"
-          />
+          <path d="M8.33363 12.9882L5.58947 10.2441L4.41113 11.4224L8.33363 15.3449L16.4228 7.25573L15.2445 6.07739L8.33363 12.9882Z" fill="#FFFAF3" transform="translate(6 6)"/>
         </svg>
-        <div class="group-one-text">
-          {{ $t("glassco.fifthblock.company.points.experience") }}
-        </div>
+        <div class="group-one-text">{{ $t("glassco.fifthblock.company.points.experience") }}</div>
       </div>
       <div class="group-two">
-        <svg xmlns="http://www.w3.org/2000/svg"
-             width="32"
-             height="32"
-             viewBox="0 0 32 32"
-             fill="none"
-             class="group-one-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" class="group-one-icon">
           <circle cx="16" cy="16" r="16" fill="#4C6782"/>
-          <path
-              d="M8.33363 12.9882L5.58947 10.2441L4.41113 11.4224L8.33363 15.3449L16.4228 7.25573L15.2445 6.07739L8.33363 12.9882Z"
-              fill="#FFFAF3"
-              transform="translate(6 6)"
-          />
+          <path d="M8.33363 12.9882L5.58947 10.2441L4.41113 11.4224L8.33363 15.3449L16.4228 7.25573L15.2445 6.07739L8.33363 12.9882Z" fill="#FFFAF3" transform="translate(6 6)"/>
         </svg>
-        <div class="group-two-text">
-          {{ $t("glassco.fifthblock.company.points.team") }}
-        </div>
+        <div class="group-two-text">{{ $t("glassco.fifthblock.company.points.team") }}</div>
       </div>
       <div class="group-three">
-        <svg xmlns="http://www.w3.org/2000/svg"
-             width="32"
-             height="32"
-             viewBox="0 0 32 32"
-             fill="none"
-             class="group-one-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" class="group-one-icon">
           <circle cx="16" cy="16" r="16" fill="#4C6782"/>
-          <path
-              d="M8.33363 12.9882L5.58947 10.2441L4.41113 11.4224L8.33363 15.3449L16.4228 7.25573L15.2445 6.07739L8.33363 12.9882Z"
-              fill="#FFFAF3"
-              transform="translate(6 6)"
-          />
+          <path d="M8.33363 12.9882L5.58947 10.2441L4.41113 11.4224L8.33363 15.3449L16.4228 7.25573L15.2445 6.07739L8.33363 12.9882Z" fill="#FFFAF3" transform="translate(6 6)"/>
         </svg>
-        <div class="group-three-text">
-          {{ $t("glassco.fifthblock.company.points.projects") }}
-        </div>
+        <div class="group-three-text">{{ $t("glassco.fifthblock.company.points.projects") }}</div>
       </div>
       <div class="group-four">
-        <svg xmlns="http://www.w3.org/2000/svg"
-             width="32"
-             height="32"
-             viewBox="0 0 32 32"
-             fill="none"
-             class="group-one-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" class="group-one-icon">
           <circle cx="16" cy="16" r="16" fill="#4C6782"/>
-          <path
-              d="M8.33363 12.9882L5.58947 10.2441L4.41113 11.4224L8.33363 15.3449L16.4228 7.25573L15.2445 6.07739L8.33363 12.9882Z"
-              fill="#FFFAF3"
-              transform="translate(6 6)"
-          />
+          <path d="M8.33363 12.9882L5.58947 10.2441L4.41113 11.4224L8.33363 15.3449L16.4228 7.25573L15.2445 6.07739L8.33363 12.9882Z" fill="#FFFAF3" transform="translate(6 6)"/>
         </svg>
-        <div class="group-four-text">
-          {{ $t("glassco.fifthblock.company.points.quality") }}
-        </div>
+        <div class="group-four-text">{{ $t("glassco.fifthblock.company.points.quality") }}</div>
       </div>
     </div>
   </div>
@@ -569,9 +451,7 @@ function toMtavruli(str) {
       <svg xmlns="http://www.w3.org/2000/svg" width="20" height="16" viewBox="0 0 20 16" fill="none" class="svg-icon3">
         <path d="M18 0H2C0.9 0 0 0.9 0 2V14C0 15.1 0.9 16 2 16H18C19.1 16 20 15.1 20 14V2C20 0.9 19.1 0 18 0ZM17.6 4.25L11.06 8.34C10.41 8.75 9.59 8.75 8.94 8.34L2.4 4.25C2.29973 4.19371 2.21192 4.11766 2.14189 4.02645C2.07186 3.93525 2.02106 3.83078 1.99258 3.71937C1.96409 3.60796 1.9585 3.49194 1.97616 3.37831C1.99381 3.26468 2.03434 3.15581 2.09528 3.0583C2.15623 2.96079 2.23632 2.87666 2.33073 2.811C2.42513 2.74533 2.53187 2.69951 2.6445 2.6763C2.75712 2.65309 2.87328 2.65297 2.98595 2.67595C3.09863 2.69893 3.20546 2.74453 3.3 2.81L10 7L16.7 2.81C16.7945 2.74453 16.9014 2.69893 17.014 2.67595C17.1267 2.65297 17.2429 2.65309 17.3555 2.6763C17.4681 2.69951 17.5749 2.74533 17.6693 2.811C17.7637 2.87666 17.8438 2.96079 17.9047 3.0583C17.9657 3.15581 18.0062 3.26468 18.0238 3.37831C18.0415 3.49194 18.0359 3.60796 18.0074 3.71937C17.9789 3.83078 17.9281 3.93525 17.8581 4.02645C17.7881 4.11766 17.7003 4.19371 17.6 4.25Z" fill="#4C6782"/>
       </svg>
-      <div class="map-card-text">
-        info@badagroup.ge
-      </div>
+      <div class="map-card-text">info@badagroup.ge</div>
     </div>
 
     <div class="map-card right">
@@ -586,6 +466,7 @@ function toMtavruli(str) {
 </template>
 
 <style scoped>
+
 .contentpage-one {
   width: 1440px;
   height: 841px;
@@ -608,11 +489,11 @@ function toMtavruli(str) {
 .title-font {
   position: absolute;
   color: #FFFAF3;
-  font-family: "badafont1";
+  font-family: "badafont2";
   font-size: 24px;
   font-style: normal;
   font-weight: 400;
-  line-height: 100%; /* 24px */
+  line-height: 100%;
   text-transform: uppercase;
 }
 
@@ -621,40 +502,35 @@ function toMtavruli(str) {
   position: absolute;
   color: #FFFAF3;
   font-family: "badafont1";
-  font-size: 100px;
+  font-size: 90px;
   font-style: normal;
   font-weight: 500;
   line-height: 100%;
 }
 
 .hero.lang-ge .title-font,
-.hero.lang-ge .title2-font,
+.hero.lang-ge .text-sixpages,
 .hero.lang-ge .title3-font {
-
-  /* Немного уменьшим для безопасности */
-  line-height: 1.1; /* Увеличим интерлиньяж */
-
+  line-height: 1.1;
   white-space: normal;
   overflow-wrap: anywhere;
   word-break: break-word;
-
   text-transform: none;
-
-  /* визуально как “капс” */
-  letter-spacing: 0.02em; /* Чуть меньше разрядка */
+  letter-spacing: 0.02em;
 }
 
-/* точечная подгонка позиций */
 .hero.lang-ge .title-font {
   max-width: 950px;
 }
 
 .hero.lang-ge .title3-font {
-
+  font-size: 80px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 100%;
 }
 
 .content-image {
-  margin-top: 50px;
   margin-left: 32px;
   gap: 8px;
   z-index: 2;
@@ -699,7 +575,7 @@ function toMtavruli(str) {
   display: block;
 }
 
-.text-one, .text-image1, .text-image2 {
+.text-one {
   color: #F1F6FF;
   top: 240px;
   width: 338px;
@@ -708,7 +584,31 @@ function toMtavruli(str) {
   font-size: 19.764px;
   font-style: normal;
   font-weight: 400;
-  line-height: 21.741px; /* 110% */
+  line-height: 21.741px;
+}
+
+.text-image1 {
+  color: #F1F6FF;
+  top: 240px;
+  width: 338px;
+  position: absolute;
+  font-family: "badafont2";
+  font-size: 19.764px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 21.741px;
+}
+
+.text-image2 {
+  color: #F1F6FF;
+  top: 240px;
+  width: 350px;
+  position: absolute;
+  font-family: "badafont2";
+  font-size: 19.764px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 21.741px;
 }
 
 .content-two {
@@ -718,7 +618,7 @@ function toMtavruli(str) {
 }
 
 .icon-button1 {
-  top: 500px;
+  top: 457px;
   left: 1350px;
   position: absolute;
   display: inline-flex;
@@ -737,13 +637,13 @@ function toMtavruli(str) {
 .content-three,
 .hero-bottom {
   left: 1100px;
-  top: 570px;
+  top: 520px;
   position: absolute;
   flex-direction: column;
   justify-content: flex-start;
   align-items: flex-end;
   gap: 38px;
-  display: inline-flex
+  display: inline-flex;
 }
 
 .text-two {
@@ -754,30 +654,35 @@ function toMtavruli(str) {
   font-family: Badafont2;
   font-weight: 400;
   line-height: 22px;
-  word-wrap: break-word
+  word-wrap: break-word;
+}
+
+.content-four {
+
 }
 
 .buttoncta {
   padding: 20px;
   background: #FFFAF3;
-  border-radius: 150px;
+  border-radius: 100px;
   justify-content: center;
   align-items: center;
   gap: 12px;
   display: flex;
-  cursor: pointer;
   border: none;
-  transition: transform 150ms ease, box-shadow 150ms ease;
+  outline: none;
+  cursor: pointer;
+  transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
 }
 
 .buttoncta:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+  transform: scale(1.05);
+  background: #C04A0E;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
 }
 
-.buttoncta:active {
-  transform: translateY(0);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+.buttoncta:hover .text-three {
+  color: #FFFFFF;
 }
 
 .text-three {
@@ -786,12 +691,18 @@ function toMtavruli(str) {
   font-size: 21px;
   font-style: normal;
   font-weight: 700;
-  line-height: 21px; /* 100% */
+  line-height: 21px;
   text-transform: uppercase;
+  transition: color 0.3s ease;
+}
+
+.buttoncta:active {
+  transform: scale(0.97);
+  transition: transform 0.1s ease;
 }
 
 .gradient-line {
-  top: -31px;
+  top: 20px;
   position: relative;
   border-radius: 0 0 24px 24px;
   width: 1440px;
@@ -803,7 +714,7 @@ function toMtavruli(str) {
   width: 100%;
   height: 598px;
   position: relative;
-  overflow: hidden
+  overflow: hidden;
 }
 
 .images-frames {
@@ -818,37 +729,33 @@ function toMtavruli(str) {
   color: #30303A;
 }
 
-.text-about{
+.text-about {
   position: relative;
   top: 108px;
   left: 32px;
   display: inline-flex;
   gap: 16px;
   font-family: Badafont1;
-  font-size: 78px;
+  font-size: 80px;
   font-style: normal;
   font-weight: 500;
-  line-height: 80px; /* 102.564% */
+  line-height: 80px;
   letter-spacing: -1.56px;
 }
 
-/* первая часть */
-.text-about .about-part1{
+.text-about .about-part1 {
   color: #30303A;
 }
 
-/* вторая часть */
-.text-about .about-part2{
+.text-about .about-part2 {
   color: #4C6782;
 }
 
-/* EN — как было: About зелёный, BADA DEVELOPMENT оранжевый */
-.text-about.lang-en .about-part1{ color: #30303A; }
-.text-about.lang-en .about-part2{ color: #4C6782; }
+.text-about.lang-en .about-part1 { color: #30303A; }
+.text-about.lang-en .about-part2 { color: #4C6782; }
 
-/* GE — как на втором скрине */
-.text-about.lang-ge .about-part1{ color: #4C6782; }
-.text-about.lang-ge .about-part2{ color: #30303A; }
+.text-about.lang-ge .about-part1 { color: #4C6782; font-size: 70px; }
+.text-about.lang-ge .about-part2 { color: #30303A; font-size: 70px; }
 
 .text-ab {
   left: 32px;
@@ -863,6 +770,7 @@ function toMtavruli(str) {
   font-weight: 400;
   line-height: 22px;
 }
+
 .text-ab1 {
   left: 720px;
   top: 268px;
@@ -876,6 +784,7 @@ function toMtavruli(str) {
   font-weight: 400;
   line-height: 22px;
 }
+
 .text-ab2 {
   left: 720px;
   top: 430px;
@@ -895,7 +804,7 @@ function toMtavruli(str) {
   height: 1440px;
   left: 0px;
   position: relative;
-  overflow: hidden
+  overflow: hidden;
 }
 
 .reviews-clients {
@@ -911,53 +820,62 @@ function toMtavruli(str) {
 
 .reviews {
   color: #FFFAF3;
-  font-size: 10px;
-  font-family: Helvetica;
+  font-size: 18px;
+  font-style: normal;
   font-weight: 400;
+  line-height: 11px;
+  font-family: badafont2;
   line-height: 22px;
   top: 48px;
   left: 32px;
   position: absolute;
-  word-wrap: break-word
+  word-wrap: break-word;
+}
+
+.reviews:lang(ge) {
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 22px;
+}
+
+.clients:lang(ge) {
+  font-size: 70px;
 }
 
 .clients {
-  width: 573px;
+  width: 100%;
   color: #FFFAF3;
-  font-size: 95px;
-  font-family: "Badafont3", "Noto Sans Georgian", system-ui, sans-serif;
+  font-size: 80px;
+  font-family: "Badafont1";
   font-weight: 500;
   line-height: 90px;
   top: 100px;
   left: 32px;
   position: absolute;
-  word-wrap: break-word
+  word-wrap: break-word;
 }
 
-/* контейнер карусели */
-.reviews-carousel{
-  position: absolute; /* если у тебя было в абсолюте в contentpage-three */
-  top: 256px;         /* подгони под свой блок, если нужно */
+.reviews-carousel {
+  position: absolute;
+  top: 256px;
   left: 32px;
   width: 1376px;
   overflow: hidden;
 }
 
-/* трек с 3 карточками */
-.reviews-track{
+.reviews-track {
   display: flex;
   gap: 32px;
   transform: translateX(0);
   will-change: transform;
 }
 
-/* движение */
-.reviews-track.anim{
+.reviews-track.anim {
   transition: transform 0.9s cubic-bezier(0.4,0,0.2,1);
 }
 
-/* общая карточка */
-.review-card{
+.review-card {
   position: relative;
   width: 800px;
   height: 402px;
@@ -969,45 +887,45 @@ function toMtavruli(str) {
   transform-origin: center;
 }
 
-/* active / next размеры как на скрине */
-.review-active{
+.review-active {
   transform: scale(1);
   opacity: 1;
 }
-.review-next{
-  transform: scale(0.92);
-  opacity: 0.85;
-}
-.review-upcoming{
+
+.review-next {
   transform: scale(0.92);
   opacity: 0.85;
 }
 
-/* во время анимации: next увеличивается, active уменьшается */
-.reviews-track.anim .review-active{
+.review-upcoming {
+  transform: scale(0.92);
+  opacity: 0.85;
+}
+
+.reviews-track.anim .review-active {
   transform: scale(0.92);
   opacity: 0.7;
   transition: transform 0.9s cubic-bezier(0.4,0,0.2,1), opacity 0.9s ease;
 }
-.reviews-track.anim .review-next{
+
+.reviews-track.anim .review-next {
   transform: scale(1);
   opacity: 1;
   transition: transform 0.9s cubic-bezier(0.4,0,0.2,1), opacity 0.9s ease;
 }
 
-/* аватары */
-.review-avatar{
+.review-avatar {
   width: 96px;
   height: 96px;
   border-radius: 9999px;
   position: absolute;
   top: 32px;
 }
-.left-avatar{ left: 32px; }
-.right-avatar{ left: 32px; } /* как на скрине в правой карточке тоже слева */
 
-/* текстовые блоки */
-.review-text{
+.left-avatar { left: 32px; }
+.right-avatar { left: 32px; }
+
+.review-text {
   position: absolute;
   top: 32px;
   color: #FFFAF3;
@@ -1015,21 +933,21 @@ function toMtavruli(str) {
   font-size: 18px;
   line-height: 22px;
 }
-.left-text{
-  left: 238px;
-  width: 530px;
-}
-.right-text{
+
+.left-text {
   left: 238px;
   width: 530px;
 }
 
-/* параграфы */
-.review-p{ margin: 0; }
-.review-p.mt{ margin-top: 22px; }
+.right-text {
+  left: 238px;
+  width: 530px;
+}
 
-/* счетчик */
-.review-counter{
+.review-p { margin: 0; }
+.review-p.mt { margin-top: 5px; }
+
+.review-counter {
   position: absolute;
   left: 32px;
   bottom: 28px;
@@ -1037,12 +955,12 @@ function toMtavruli(str) {
   font-family: badafont2;
   font-size: 18px;
 }
-.review-counter span{
+
+.review-counter span {
   color: rgba(255,250,243,0.60);
 }
 
-/* автор */
-.review-author{
+.review-author {
   position: absolute;
   left: 238px;
   bottom: 28px;
@@ -1050,9 +968,9 @@ function toMtavruli(str) {
   font-size: 18px;
   line-height: 22px;
 }
-.author-name{ color: #FFFAF3; }
-.author-role{ color: rgba(255,250,243,0.60); }
 
+.author-name { color: #FFFAF3; }
+.author-role { color: rgba(255,250,243,0.60); }
 
 .gradient-line-1 {
   width: 1440px;
@@ -1061,12 +979,8 @@ function toMtavruli(str) {
   border-radius: 0 0 24px 24px;
   top: 670px;
   background: linear-gradient(180deg, rgba(30, 48, 6, 0) 0%, #5270AE 100%);
-
 }
 
-/* =====================================================
-   PAGE
-===================================================== */
 .contentpage-four {
   width: 1440px;
   height: 832px;
@@ -1074,23 +988,31 @@ function toMtavruli(str) {
   overflow: hidden;
 }
 
-/* TITLE */
 .projects-our {
   position: absolute;
   top: 90px;
   left: 32px;
-  color: #5270AE;
-  font-family: "badafont3";
-  font-size: 78px;
+  color: #4C6782;
+  font-family: "badafont1";
+  font-size: 80px;
   line-height: 80px;
 }
 
-/* COUNTER */
+.projects-our:lang(ge) {
+  font-size: 70px;
+  line-height: 1.1;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  text-transform: none;
+  letter-spacing: 0.02em;
+}
+
 .numbers-pages {
   position: absolute;
   top: 90px;
   left: 1256px;
-  color: #30303A;
+  color: #4C6782;
   font-family: "badafont2";
   font-size: 78px;
 }
@@ -1099,7 +1021,6 @@ function toMtavruli(str) {
   color: rgba(48, 48, 58, 0.20);
 }
 
-/* CAROUSEL WRAPPER */
 .content-image-projects {
   position: absolute;
   height: 620px;
@@ -1110,7 +1031,6 @@ function toMtavruli(str) {
   overflow-y: visible;
 }
 
-/* TRACK */
 .projects-track {
   display: flex;
   gap: 32px;
@@ -1119,14 +1039,12 @@ function toMtavruli(str) {
   will-change: transform;
 }
 
-/* CARD */
 .content-imagess {
   position: relative;
   width: 866px;
   flex-shrink: 0;
 }
 
-/* IMAGE */
 .image-4 {
   width: 866px;
   height: 487px;
@@ -1135,7 +1053,6 @@ function toMtavruli(str) {
   display: block;
 }
 
-/* TEXT — КАК БЫЛ */
 .text-four {
   position: absolute;
   top: 520px;
@@ -1146,7 +1063,6 @@ function toMtavruli(str) {
   color: #1E3006;
 }
 
-/* BUTTON — КАК БЫЛА */
 .button-reads {
   position: absolute;
   top: 510px;
@@ -1158,7 +1074,6 @@ function toMtavruli(str) {
   cursor: pointer;
 }
 
-/* BUTTON TEXT */
 .text-reads {
   color: #FFFAF3;
   font-family: "badafont3";
@@ -1167,28 +1082,22 @@ function toMtavruli(str) {
   white-space: nowrap;
 }
 
-
 .contentpage-five {
   width: 1440px;
   height: 832px;
   position: relative;
-  overflow: hidden
+  overflow: hidden;
 }
 
 .text-bada {
-
-  color: rgba(38, 48, 6, 0.25);
   top: 48px;
   position: absolute;
-  white-space: nowrap;   /* не переносить */
-  width: max-content;    /* ширина по тексту, а не по контейнеру */
-  max-width: none;
-  font-family: "badafont1";
-  font-size: 220px;
+  color: rgba(38, 48, 6, 0.25);
+  font-family: "Badafont1";
+  font-size: 216px;
   font-style: normal;
   font-weight: 500;
-  line-height: 100%; /* 220px */
-  overflow: hidden /* 220px */
+  line-height: 100%;
 }
 
 .text-fivespages {
@@ -1210,7 +1119,7 @@ function toMtavruli(str) {
   left: 706px;
   display: flex;
   align-items: flex-start;
-  gap: 24px;
+  gap: 12px;
   max-width: 332px;
 }
 
@@ -1221,9 +1130,7 @@ function toMtavruli(str) {
 }
 
 .group-one-text {
-  max-width: 250px;
-  font-size: 14px;
-  line-height: 1.5;
+  width: 250px;
   color: #1E3006;
   font-family: "badafont2";
   font-size: 18px;
@@ -1238,14 +1145,12 @@ function toMtavruli(str) {
   left: 1088px;
   display: flex;
   align-items: flex-start;
-  gap: 24px;
+  gap: 12px;
   max-width: 332px;
 }
 
 .group-two-text {
-  max-width: 270px;
-  font-size: 14px;
-  line-height: 1.5;
+  width: 250px;
   color: #1E3006;
   font-family: "badafont2";
   font-size: 18px;
@@ -1256,18 +1161,16 @@ function toMtavruli(str) {
 
 .group-three {
   position: absolute;
-  top: 517px;
+  top: 530px;
   left: 706px;
   display: flex;
   align-items: flex-start;
-  gap: 24px;
+  gap: 12px;
   max-width: 332px;
 }
 
 .group-three-text {
-  max-width: 280px;
-  font-size: 14px;
-  line-height: 1.5;
+  width: 250px;
   color: #1E3006;
   font-family: "badafont2";
   font-size: 18px;
@@ -1278,199 +1181,22 @@ function toMtavruli(str) {
 
 .group-four {
   position: absolute;
-  top: 517px;
+  top: 530px;
   left: 1088px;
   display: flex;
   align-items: flex-start;
-  gap: 24px;
+  gap: 12px;
   max-width: 332px;
 }
 
 .group-four-text {
-  max-width: 260px;
-  font-size: 14px;
-  line-height: 1.5;
+  width: 250px;
   color: #1E3006;
   font-family: "badafont2";
   font-size: 18px;
   font-style: normal;
   font-weight: 400;
   line-height: 22px;
-}
-
-/* =========================================================
-   ROOT BLOCK
-========================================================= */
-.contentpage-six {
-  width: 1440px;
-  height: 810px;
-  position: relative;
-  border-radius: 24px;
-  background: #1E3006;
-  overflow: hidden;
-}
-/* =========================================================
-   STATIC TEXT
-========================================================= */
-.text-sixpages {
-  position: absolute;
-  top: 48px;
-  left: 32px;
-  color: #FFF;
-  font-family: "badafont2";
-  font-size: 18px;
-}
-
-.text2-sixpages {
-  position: absolute;
-  top: 110px;
-  left: 32px;
-  max-width: 560px;
-  color: #FFF;
-  font-family: "badafont1";
-  font-size: 120px;
-  line-height: 0.8;
-}
-
-.text3-sixpages {
-  position: absolute;
-  top: 342px;
-  left: 32px;
-  max-width: 560px;
-  color: rgba(255,250,243,0.6);
-  font-family: "badafont2";
-  font-size: 18px;
-}
-
-/* =========================================================
-   TEXT LOOP
-========================================================= */
-.p6-text-wrapper {
-  position: absolute;
-  top: 500px;
-  left: 32px;
-  width: 560px;
-  height: 160px;
-  overflow: hidden;
-}
-
-.p6-text-track {
-  display: flex;
-  flex-direction: column;
-  transition: transform 0.9s cubic-bezier(0.4,0,0.2,1);
-}
-
-.p6-text-item {
-  height: 160px;
-}
-
-.text4-sixpages {
-  max-width: 560.694px;
-  color: #FFF;
-  font-family: "badafont2";
-  font-size: 32px;
-  font-style: normal;
-  font-weight: 400;
-  line-height: 40px;
-}
-
-.text5-sixpages {
-  margin-top: 8px;
-  max-width: 560.694px;
-  color: rgba(255, 250, 243, 0.60);
-  font-family: "badafont2";
-  font-size: 18px;
-  font-style: normal;
-  font-weight: 500;
-  line-height: 22px;
-}
-
-.text6-sixpages {
-  margin-top: 10px;
-  max-width: 500px;
-  color: rgba(255, 250, 243, 0.60);
-  font-family: "badafont2";
-  font-size: 18px;
-  font-style: normal;
-  font-weight: 400;
-  line-height: 22px;
-}
-
-/* =========================================================
-   COUNTER
-========================================================= */
-.text7-sixpages {
-  color: #FFF;
-  top: 731px;
-  left: 32px;
-  position: absolute;
-  font-family: "badafont2";
-  font-size: 18px;
-  font-style: normal;
-  font-weight: 400;
-  line-height: normal;
-}
-
-.text8-sixpages {
-  color: rgba(255,250,243,0.6);
-}
-
-/* =========================================================
-   IMAGE CAROUSEL (PROJECTS STYLE, VERTICAL)
-========================================================= */
-.border-sixpages {
-  position: absolute;
-  top: 32px;
-  left: 858px;
-
-  width: 488px;
-  height: 1464px; /* 3 × 488 */
-
-  overflow: hidden;
-}
-
-.partners-track {
-  display: flex;
-  flex-direction: column;
-  transition: transform 0.9s cubic-bezier(0.4,0,0.2,1);
-}
-
-.partner-card {
-  width: 488px;
-  height: 488px;
-  border-radius: 24px;
-  overflow: hidden;
-  flex-shrink: 0;
-}
-
-.partner-image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-/* VISUAL DEPTH */
-.partners-track > .partner-card:nth-child(1) {
-  transform: scale(1);
-  opacity: 1;
-}
-
-.partners-track > .partner-card:nth-child(2) {
-  transform: scale(0.96);
-  opacity: 0.7;
-}
-
-.partners-track > .partner-card:nth-child(3) {
-  transform: scale(0.92);
-  opacity: 0.45;
-}
-.gradient-line-2 {
-  width: 1440px;
-  height: 130px;
-  position: absolute;
-  border-radius: 0 0 24px 24px;
-  top: 680px;
-  background: linear-gradient(180deg, rgba(30, 48, 6, 0) 0%, #5270AE  100%);
 }
 
 .contentpage-seven {
@@ -1481,14 +1207,12 @@ function toMtavruli(str) {
   z-index: 2;
 }
 
-/* сама карта */
 .map {
   width: 100%;
   height: 100%;
   border: 0;
 }
 
-/* общие стили карточек */
 .map-card {
   position: absolute;
   background: #FFFAF3;
@@ -1505,6 +1229,7 @@ function toMtavruli(str) {
   left: 144px;
   position: absolute;
 }
+
 .map-card.left {
   font-family: "badafont2";
   font-size: 18px;
@@ -1522,7 +1247,6 @@ function toMtavruli(str) {
   font-family: "badafont1";
 }
 
-/* центральная */
 .map-card.center {
   width: 329px;
   height: 128px;
@@ -1534,7 +1258,7 @@ function toMtavruli(str) {
 
 .svg-icon3 {
   width: 20px;
-  height:16px;
+  height: 16px;
   position: relative;
   top: 13px;
   left: 12px;
@@ -1551,7 +1275,7 @@ function toMtavruli(str) {
   top: 84px;
   left: 26px;
 }
-/* правая */
+
 .map-card.right {
   font-family: "badafont4";
   width: 329px;
@@ -1565,7 +1289,6 @@ function toMtavruli(str) {
 }
 
 .svg-icon4 {
-
   position: relative;
   top: 10px;
   left: 12px;
@@ -1590,8 +1313,7 @@ function toMtavruli(str) {
 
 @media (max-width: 767px) {
 
-  /* ====== GLOBAL ====== */
-  .contentpage-one,
+.contentpage-one,
   .contentpage-two,
   .contentpage-three,
   .contentpage-four,
@@ -1602,8 +1324,7 @@ function toMtavruli(str) {
 
   }
 
-  /* ====== PAGE 1 ====== */
-  .contentpage-one{
+.contentpage-one{
     border-radius: 0 0 12px 12px;
     height: 490px;
   }
@@ -1611,9 +1332,9 @@ function toMtavruli(str) {
   .div-1{ padding: 16px; }
 
   .hero{
-    width: 100%;
+    width: 287.922px;
     height: auto;
-    margin: 20px 0 0; /* Align with parent padding (16px from div-1) */
+    margin: 20px 0 0;
     position: relative;
     display: flex;
     flex-direction: column;
@@ -1631,33 +1352,32 @@ function toMtavruli(str) {
     margin: 8px;
   }
 
-  /* 1. An integrated */
-  .title-font {
-    font-size: 16px;
+.title-font {
+    font-size: 12px;
   }
 
-  /* 2. ecosystem for (Orange) */
-  .title3-font {
-    font-size: 24px;
+.title3-font {
+    font-size: 28px;
   }
 
-
-
-  /* точечная подгонка позиций */
-  .hero.lang-ge .title-font {
+.hero.lang-ge .title-font {
     max-width: 950px;
   }
 
   .hero.lang-ge .title3-font {
+    font-size: 22px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 100%;
+  }
+
+  .hero.lang-ge .title2-font {
 
   }
 
-
-  /* PHONE BUTTON */
-  /* PHONE BUTTON - VISIBLE and positioned near top text */
-  .icon-button1 {
+.icon-button1 {
     position: absolute;
-    top: 100px; /* Moved up to align with first line */
+    top: 90px;
     right: 16px;
     left: auto;
     margin-top: 0;
@@ -1669,18 +1389,14 @@ function toMtavruli(str) {
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 4px 12px rgba(231, 61, 0, 0.3);
   }
 
-  /* Scale the icon inside */
-  .icon-button1 svg {
+.icon-button1 svg {
     width: 8.75px;
     height: 8.75px;
   }
 
-  /* BUTTON FIX */
-  /* SCROLL CONTAINER */
-  .content-image {
+.content-image {
     position: relative;
     margin-top: 30px;
     margin-left: 1px;
@@ -1698,8 +1414,16 @@ function toMtavruli(str) {
     display: none;
   }
 
-  /* CARDS */
-  .contentim, .contentim3 {
+  .image-card:hover {
+    transform: none !important;
+  }
+
+  .image-card:active {
+    transform: none !important;
+    transition: none !important;
+  }
+
+.contentim {
     display: flex;
     width: 165px;
     height: 170px;
@@ -1711,10 +1435,19 @@ function toMtavruli(str) {
   .image-card {
     width: 165px;
     height: 110px;
-    border-radius: 14px;
+    border-radius: 14px !important;
     overflow: hidden;
     position: relative;
+    transition: none !important;
     cursor: pointer;
+  }
+
+  .image-card .images {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 14px;
+    display: block;
   }
 
   .text-one,
@@ -1729,30 +1462,27 @@ function toMtavruli(str) {
     white-space: normal;
   }
 
-  /* Force contentpage-one relative to catch button */
-  .contentpage-one {
+.contentpage-one {
     position: relative;
   }
 
   .content-two{ margin-left: 0; }
 
-  /* BOTTOM BAR */
-  .hero-bottom {
-    position: static; /* Override desktop absolute */
+.hero-bottom {
+    position: static;
     width: 344px;
     height: auto;
     display: flex;
-    flex-direction: row; /* FORCE ROW to override desktop column */
+    flex-direction: row;
     align-items: flex-start;
-    margin-top: 18px; /* Push to bottom */
+    margin-top: 18px;
     gap: 38px;
   }
 
-  /* Description */
-  .text-two {
-    position: static; /* Override desktop absolute */
+.text-two {
+    position: static;
     top: auto;
-    width: 179.801px; /* Ensure enough width for text */
+    width: 179.801px;
     text-align: left;
     font-size: 10px;
     font-style: normal;
@@ -1760,27 +1490,45 @@ function toMtavruli(str) {
     line-height: 11px;
   }
 
+.content-four {
+    padding: 10px 16px;
+    width: 125px;
+    height: 30px;
+    background: #FFFAF3;
+    border-radius: 100px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    white-space: nowrap;
+    min-width: 140px;
+  }
   .text-three {
     width: 100%;
     color: #1E3006;
     font-size: 10px;
     font-style: normal;
     font-weight: 700;
-    line-height: 8.839px; /* 88.394% */
+    line-height: 8.839px;
     text-transform: uppercase;
   }
 
   .buttoncta {
-    width: 145px;
+    width: 170px;
     height: 30px;
     padding: 10px 16px;
     background: #FFFAF3;
+    text-align: center;
     justify-content: center;
     align-items: center;
     gap: 4px;
   }
 
-  .gradient-line{
+  .icon-button1 {
+    display: flex;
+  }
+
+.gradient-line{
     position: absolute;
     top: 423px;
     border-radius: 0 0 12px 12px;
@@ -1788,10 +1536,14 @@ function toMtavruli(str) {
     height: 67.167px;
   }
 
-  /* ====== PAGE 2 (ABOUT) ====== */
-  .contentpage-two{
-    height: 297px;
+.contentpage-two {
+    height: auto;
+    min-height: 250px;
     padding: 28px 16px;
+  }
+
+  .contentpage-two.lang-ge {
+    min-height: 300px;
   }
 
   .images-frames{
@@ -1806,11 +1558,17 @@ function toMtavruli(str) {
     position: static;
     left: auto;
     top: auto;
-    font-size: 28px;
+    font-size: 22px;
     line-height: 40px;
     letter-spacing: -0.56px;
     gap: 10px;
   }
+
+  .text-about.lang-en .about-part1 { color: #30303A; }
+  .text-about.lang-en .about-part2 { color: #4C6782; }
+
+  .text-about.lang-ge .about-part1 { color: #4C6782; font-size: 22px; }
+  .text-about.lang-ge .about-part2 { color: #30303A; font-size: 22px; }
 
   .text-ab,
   .text-ab1,
@@ -1819,17 +1577,16 @@ function toMtavruli(str) {
     left: auto;
     top: auto;
     width: 100%;
-    margin-top: 20px;
+    margin-top: 15px;
     font-size: 12px;
     font-style: normal;
     font-weight: 400;
     line-height: 14px;
   }
 
-  /* ====== PAGE 3 (REVIEWS) ====== */
-  .contentpage-three{
+.contentpage-three{
     width: 375px;
-    height: 650px;
+    height: 580px;
   }
 
   .forest-bg {
@@ -1840,80 +1597,96 @@ function toMtavruli(str) {
 
   .reviews-clients{
     position: relative;
-    height: 423px; /* Reduced from 665px to fit content snugly */
+    height: 350px;
     top: 226px;
     width: 375px;
     border-radius: 12px;
   }
 
-  .reviews{
-    position: relative;
-    top: 24px;
-    left: 16px; /* Ensure left alignment */
+  .reviews:lang(ge){
+    font-size: 10px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 11px;
   }
 
-  .clients{
+  .reviews{
     position: relative;
-    width: 260px; /* Increase width for title */
-    top: 32px; /* Adjusted spacing */
+    font-size: 10px;
+    top: 24px;
     left: 16px;
-    font-size: 42px; /* Larger title */
+  }
+
+  .clients {
+    position: relative;
+    width: 100%;
+    top: 40px;
+    left: 16px;
+    font-size: 24px;
     font-style: normal;
     font-weight: 500;
     line-height: 100%;
+  }
+
+  .clients:lang(ge) {
+    font-size: 22px;
   }
 
   .reviews-carousel{
     position: relative;
     top: 64px;
     left: 16px;
-    width: 343px; /* Allow full width of card */
-    height: 380px; /* Space for shadow/card */
-    overflow: visible; /* Allow shadow */
+    width: 343px;
+    height: 380px;
+    overflow: visible;
   }
 
   .reviews-track{ gap: 16px; }
 
-  .review-card{
+    .review-card{
     width: 343px;
-    height: auto; /* Allow flexible height */
+    height: auto;
     min-height: 200px;
-    padding-bottom: 40px; /* Space for counter/author */
+    padding-bottom: 16px;
     border-radius: 16px;
-    /* Glassmorphism inherited from desktop */
+    position: relative;
   }
 
-  .review-avatar{
+    .review-avatar{
+    position: absolute;
     width: 49.6px;
     height: 49.6px;
     top: 24px;
     left: 24px;
-    /* Если карточка растянется, аватар останется сверху */
   }
 
-  .review-text{
-    position: absolute;
-    width: 200px; /* Fit next to avatar */
-    top: 16px;
-    left: 96px; /* 24 + 56 + 16 gap */
-    font-size: 8px;
+    .review-text{
+    position: relative;
+    width: 220px;
+    top: auto;
+    margin-top: 24px;
+    left: 96px;
+    padding-bottom: 64px;
+    font-size: 10px;
     font-style: normal;
     font-weight: 400;
-    line-height: 10px;
+    line-height: 120%;
   }
 
-  .review-counter{
+    .review-counter{
     position: absolute;
     left: 26px;
-    top: 175px;
+    top: auto;
+    bottom: 24px;
     font-size: 10px;
     color: #FFFAF3;
   }
 
-  .review-author{
+    .review-author{
     position: absolute;
-    left: 96px; /* Aligned with text */
-    top: 165px;
+    left: 96px;
+    top: auto;
+    bottom: 24px;
     font-size: 10px;
     font-style: normal;
     font-weight: 400;
@@ -1924,22 +1697,29 @@ function toMtavruli(str) {
     width: 375px;
     height: 67.167px;
     position: absolute;
-    top: 356px;
+    top: 283px;
     border-radius: 0 0 12px 12px;
   }
 
-  /* ====== PAGE 4 (PROJECTS) ====== */
-  .contentpage-four{
+.contentpage-four{
     width: 100%;
     height: 370px;
   }
 
   .projects-our{
     position: absolute;
-    top: 30px;
+    top: 28px;
     left: 16px;
-    font-size: 28px;
+    font-size: 24px;
     line-height: 40px;
+  }
+
+  .projects-our:lang(ge) {
+    top: 38px;
+    font-size: 22px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 100%;
   }
 
   .numbers-pages{
@@ -1998,7 +1778,7 @@ function toMtavruli(str) {
     font-size: 7.233px;
     font-style: normal;
     font-weight: 500;
-    line-height: 7.233px;/* 116.667% */
+    line-height: 7.233px;
   }
 
   .contentpage-five {
@@ -2007,26 +1787,29 @@ function toMtavruli(str) {
   }
 
   .text-bada {
-    font-size: 160px; /* Huge text as in screenshot */
+    font-size: 160px;
     font-style: normal;
     font-weight: 500;
     line-height: 100%;
-    white-space: nowrap; /* Keep on one line */
-    left: -20px; /* Shift slightly to show BADA centered */
-    opacity: 0.18; /* Ensure visibility matches */
+    white-space: nowrap;
+    left: -20px;
+    opacity: 0.18;
   }
 
   .text-fivespages {
     width: 150px;
     position: absolute;
-    top: 200px;
+    top: 220px;
     left: 16px;
     font-size: 12px;
     font-style: normal;
     font-weight: 400;
-    line-height: 14px; /* 116.667% */
+    line-height: 14px;
   }
-
+  .container-pagesfive {
+    position: relative;
+    top: 30px;
+  }
   .group-one-icon {
     width: 17px;
     height: 17px;
@@ -2043,7 +1826,7 @@ function toMtavruli(str) {
   }
 
   .group-one-text {
-    max-width: 140px;
+    width: 130px;
     font-size: 10px;
     font-style: normal;
     font-weight: 400;
@@ -2053,14 +1836,14 @@ function toMtavruli(str) {
   .group-two {
     position: absolute;
     top: 250px;
-    left: 204px;
+    left: 190px;
     display: flex;
     align-items: flex-start;
     max-width: 190px;
   }
 
   .group-two-text {
-    max-width: 150px;
+    width: 130px;
     font-size: 10px;
     font-style: normal;
     font-weight: 400;
@@ -2077,7 +1860,7 @@ function toMtavruli(str) {
   }
 
   .group-three-text {
-    max-width: 120px;
+    width: 130px;
     font-size: 10px;
     font-style: normal;
     font-weight: 400;
@@ -2087,162 +1870,145 @@ function toMtavruli(str) {
   .group-four {
     position: absolute;
     top: 380px;
-    left: 204px;
+    left: 190px;
     display: flex;
     align-items: flex-start;
-    gap: 24px;
+    gap: 12px;
     max-width: 150px;
   }
 
   .group-four-text {
-    max-width: 120px;
+    width: 130px;
     font-size: 10px;
     font-style: normal;
     font-weight: 400;
     line-height: 12px;
   }
 
-  /* ====== PAGE 6 (PARTNERS) — ИСПРАВЛЕНО ДЛЯ ГОРИЗОНТАЛЬНОЙ АНИМАЦИИ ====== */
-  .contentpage-six {
+.contentpage-six {
     width: 100%;
-    height: 700px;
+    height: 496px;
     padding: 24px 16px 40px;
     display: flex;
     flex-direction: column;
   }
 
-  /* ЛЕЙБЛЫ (сверху) */
-  .text-sixpages {
+.text-sixpages {
     position: absolute;
-    top: 24px;
+    top: 28px;
     left: 16px;
-    font-size: 12px;
+    font-size: 10px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 11px;
     color: #FFF;
   }
-  .text7-sixpages {
-    position: absolute;
-    top: 24px;
-    right: 16px;
-    left: auto;
-    font-size: 12px;
-    color: #FFF;
-  }
-  .text8-sixpages { color: rgba(255,255,255,0.6); }
 
-  /* ЗАГОЛОВОК Trusted Partners */
+  .text-sixpages:lang(ge) {
+    font-size: 10px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 11px;
+  }
+
   .text2-sixpages {
     position: static;
-    width: 149.637px;
+    width: 300px;
     margin-top: 40px;
-    font-size: 42px;
-    line-height: 1;
+    font-size: 24px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 100%;
     color: #FFF;
   }
 
-  /* СТАТИЧЕСКОЕ ОПИСАНИЕ */
+  .text2-sixpages:lang(ge) {
+    font-size: 22px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 100%;
+  }
+
   .text3-sixpages {
     position: static;
     margin-top: 16px;
-    font-size: 14px;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 14px;
     color: rgba(255,250,243,0.8);
   }
 
-  .text4-sixpages {
-    margin-top: 10px;
-    max-width: 560.694px;
-    font-size: 25px;
+  .text3-sixpages:lang(ge) {
+    font-size: 12px;
     font-style: normal;
     font-weight: 400;
-    line-height: 20.667px;
+    line-height: 14px;
   }
 
-  .text5-sixpages {
-
-    margin-top: 10px;
-    max-width: 560.694px;
-    color: rgba(255, 250, 243, 0.60);
-    font-family: "badafont2";
-    font-size: 17px;
-    font-style: normal;
-    font-weight: 500;
-    line-height: 22px;
-  }
-
-
-  /* ===== ТЕКСТОВАЯ КАРУСЕЛЬ (ГОРИЗОНТАЛЬНАЯ) ===== */
-  .p6-text-wrapper {
-    position: static;
+  .partners {
+    top: 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+    padding: 0 16px;
     width: 100%;
-    height: 150px;
-    margin-top: 35px;
-    overflow: hidden;
-  }
-
-  .p6-text-track {
-    display: flex;
-    flex-direction: row;
-    width: max-content;
-    transition: transform 0.9s cubic-bezier(0.4,0,0.2,1);
-    transform: translateX(0);
-    will-change: transform;
-  }
-
-  .p6-text-item {
-    width: calc(100vw - 32px);
-    flex-shrink: 0;
     box-sizing: border-box;
   }
 
-  /* ===== КАРУСЕЛЬ ИЗОБРАЖЕНИЙ (ГОРИЗОНТАЛЬНАЯ) ===== */
-  .border-sixpages {
-    position: relative;
-    left: 12px;
-    width: 100%;
-    height: 200px;
-    margin-top: 24px;
-    overflow: hidden;
-    border-radius: 16px;
-  }
-
-  .partners-track {
-    display: flex;
-    flex-direction: row;
-    gap: 16px;
-    width: max-content;
-    transition: transform 0.9s cubic-bezier(0.4,0,0.2,1);
-    transform: translateX(0);
-    will-change: transform;
-  }
-
   .partner-card {
-    width: 200px;
-    height: 200px;
-    flex-shrink: 0;
+    width: 110px;
+    height: 110px;
+    transition: none;
+  }
+
+.partner-card:nth-child(4) {
+    grid-column: 1 / 2;
+    margin-left: auto;
+  }
+
+  .partner-card:nth-child(5) {
+    grid-column: 2 / 3;
+  }
+
+  .partner-card:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .partner-card:active {
+    transform: scale(0.97);
+    transition: transform 0.1s ease;
+  }
+
+  .partner-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
     border-radius: 16px;
-    overflow: hidden;
-    background: #FFF;
   }
 
-  /* СЧЁТЧИК (дублируется наверху, можно оставить и внизу) */
-  .text7-sixpages {
-    position: absolute;
-    left: 333px;
-    top: 23.0001px;
-  }
-
-  /* СКРЫТЬ НЕНУЖНОЕ */
   .gradient-line-2 {
     width: 375px;
     height: 67.167px;
     position: absolute;
     left: 1px;
-    top: 650px;
+    top: 430px;
   }
-  .text6-sixpages { display: none; }
 
-  /* ====== MAP ====== */
   .contentpage-seven{
-    height: 560px;
+    height: 530px;
+  }
+  .contentpage-seven {
+    position: relative;
+    top: 0 !important;
+    left: 0 !important;
+    margin-top: 0 !important;
+    width: 100%;
+    height: 640px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
   }
 
   .map-card{
@@ -2257,7 +2023,7 @@ function toMtavruli(str) {
     width: 170px;
     height: 90px;
     border-radius: 16px;
-    top: 450px;
+    top: 490px;
     left: 1px;
   }
 
@@ -2286,7 +2052,7 @@ function toMtavruli(str) {
     height: 100px;
     position: absolute;
     left: 1px;
-    top: 330px;
+    top: 370px;
     font-size: 10px;
     font-style: normal;
     font-weight: 400;
@@ -2312,7 +2078,7 @@ function toMtavruli(str) {
 
   .map-card.right {
     position: absolute;
-    top: 450px;
+    top: 490px;
     left: 200px;
     width: 150px;
     height: 90px;
@@ -2327,261 +2093,6 @@ function toMtavruli(str) {
     top: 50px;
     left: 26px;
   }
+
 }
-
-@media (min-width: 744px) and (max-width: 1279px) {
-  /* ===== GLOBAL ===== */
-  .contentpage-one,
-  .contentpage-two,
-  .contentpage-three,
-  .contentpage-four,
-  .contentpage-five,
-  .contentpage-six,
-  .contentpage-seven {
-    width: 100%;
-    max-width: 100%;
-    margin: 0;
-    height: auto;
-    border-radius: 0;
-  }
-
-  /* ===== HERO ===== */
-  .div-1 { padding: 24px; }
-  .hero {
-    width: 100%;
-    height: auto;
-    margin: 40px 0 0 0;
-    position: relative;
-  }
-  .hero {
-    width: 100%;
-    height: auto;
-    margin: 40px 0 0 0;
-    position: relative;
-  }
-
-  .title-font,
-  .title2-font,
-  .title3-font {
-    position: static;
-    font-size: 64px;
-    line-height: 0.95;
-    margin: 0;
-    text-align: left;
-    width: 100%;
-  }
-
-  .title2-font { margin-top: 8px; }
-  .title3-font { margin-top: 8px; }
-
-  /* ===== FEATURES GRID (2 COLS) ===== */
-  .content-image {
-    margin: 32px 0 0 0;
-    width: 100%;
-    display: grid;
-    grid-template-columns: 1fr 1fr; /* 2 columns */
-    gap: 24px;
-  }
-  .images {
-    width: 100%;
-    height: 240px;
-    object-fit: cover;
-    border-radius: 20px;
-  }
-  /* TEXT UNDER IMAGES */
-  .text-one, .text-image1, .text-image2 {
-    position: static;
-    margin-top: 12px;
-    width: 100%;
-    font-size: 18px;
-  }
-  /* CONTENT-TWO (Right block - moves to bottom or stays in grid?) */
-  /* Let's make it span full width or be part of grid? */
-  /* For simplicity, stack it below grid or as last item */
-  .content-two {
-    margin-left: 0;
-    grid-column: 1 / -1; /* Full width */
-    margin-top: 24px;
-  }
-  .icon-button1 {
-    position: static;
-    margin-top: 0;
-  }
-  .content-three {
-    position: static;
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    width: 100%;
-    margin-top: 16px;
-  }
-  .text-two {
-    width: 60%;
-    text-align: left;
-    font-size: 20px;
-  }
-  .gradient-line { display: none; }
-
-  /* ===== ABOUT ===== */
-  .contentpage-two { padding: 40px 24px; }
-  .images-frames { display: none; }
-  .text-about {
-    position: static;
-    font-size: 56px;
-    line-height: 60px;
-  }
-  .text-ab, .text-ab1, .text-ab2 {
-    position: static;
-    width: 100%;
-    margin-top: 24px;
-    font-size: 18px;
-  }
-
-  /* ===== REVIEWS ===== */
-  .contentpage-three > .forest-bg {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-  .reviews-clients {
-    height: auto;
-    padding: 32px 0;
-    top: auto;
-  }
-  .clients {
-    position: static;
-    width: auto;
-    margin: 8px 24px 0;
-    font-size: 64px;
-    line-height: 64px;
-  }
-  .reviews {
-    position: static;
-    margin: 0 24px;
-  }
-  .reviews-carousel {
-    position: static;
-    width: 100%;
-    padding: 0 24px; /* gap/2 or padding */
-    margin-top: 32px;
-    overflow: hidden;
-  }
-  .reviews-track { gap: 24px; }
-  .review-card {
-    width: 696px; /* 744 - 24*2 */
-    min-height: 360px;
-    height: auto;
-  }
-  .review-text {
-    position: static;
-    margin: 60px 24px 0 240px; /* shift text right of avatar */
-    width: auto;
-    font-size: 20px;
-  }
-  .review-avatar {
-    width: 120px;
-    height: 120px;
-    top: 32px;
-    left: 32px;
-  }
-  .review-counter {
-    position: static;
-    margin: 24px 24px 0 240px;
-  }
-  .review-author {
-    position: static;
-    margin: 12px 24px 24px 240px;
-  }
-  .gradient-line-1 { display: none; }
-
-  /* ===== PROJECTS ===== */
-  .contentpage-four { padding: 40px 24px; }
-  .projects-our {
-    position: static;
-    font-size: 64px;
-  }
-  .numbers-pages {
-    position: static;
-    margin-top: 12px;
-    font-size: 40px;
-  }
-  .content-image-projects {
-    position: static;
-    width: 100%;
-    height: auto;
-    margin-top: 32px;
-    overflow: hidden;
-  }
-  .projects-track { gap: 24px; }
-  .content-imagess { width: 696px; }
-  .image-4 {
-    width: 696px;
-    height: 400px;
-  }
-  .text-four {
-    position: static;
-    margin-top: 16px;
-    font-size: 24px;
-  }
-  .button-reads {
-    position: static;
-    margin-top: 16px;
-  }
-
-  /* ===== BADA GROUP (Page 5) ===== */
-  .contentpage-five { padding: 40px 24px; height: auto; }
-  .text-bada {
-    position: static;
-    font-size: 100px;
-    line-height: normal;
-  }
-  .text-fivespages {
-    position: static;
-    width: 100%;
-    margin-top: 24px;
-    font-size: 20px;
-  }
-  .container-pagesfive {
-    margin-top: 40px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 32px;
-  }
-  .group-one, .group-two, .group-three, .group-four {
-    position: static;
-    max-width: 100%;
-  }
-
-  /* ===== PARTNERS ===== */
-  .contentpage-six { padding: 40px 24px; }
-  .text2-sixpages { position: static; font-size: 64px; max-width: 100%; }
-  .text3-sixpages { position: static; margin-top: 24px; max-width: 100%; }
-  .border-sixpages { display: none; }
-  .p6-text-wrapper {
-    position: static;
-    width: 100%;
-    height: 180px;
-    margin-top: 32px;
-  }
-  .p6-text-item { height: 180px; }
-  .text7-sixpages { position: static; margin-top: 24px; }
-  .gradient-line-2 { display: none; }
-
-  /* ===== MAP ===== */
-  .contentpage-seven { height: 600px; }
-  .map-card {
-    position: static;
-    margin: 16px 24px;
-    width: auto;
-  }
-  .map-card.left, .map-card.center, .map-card.right {
-    height: auto;
-    width: auto;
-  }
-  .map-card-content, .map-card-text, .map-card-righttext {
-    position: static;
-    margin-top: 12px;
-  }
-}
-
 </style>

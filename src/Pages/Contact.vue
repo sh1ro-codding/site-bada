@@ -8,9 +8,8 @@ function toMtavruli(str) {
   return Array.from(str).map(ch => {
     const cp = ch.codePointAt(0);
 
-    // Mkhedruli: U+10D0..U+10F6
     if (cp >= 0x10D0 && cp <= 0x10F6) {
-      return String.fromCodePoint(cp + 0x0BC0); // → Mtavruli U+1C90..
+      return String.fromCodePoint(cp + 0x0BC0);
     }
     return ch;
   }).join("");
@@ -47,10 +46,10 @@ function toMtavruli(str) {
       <div class="reviews">
         {{ $t('contact.title') }}
       </div>
-      <div class="clients" :class="`lang-${locale}`">
+      <div class="clients" :lang="locale">
         {{ locale === 'ge' ? toMtavruli($t('contact.readyToStart')) : $t('contact.readyToStart') }}
       </div>
-      <div class="clients2" :class="`lang-${locale}`">
+      <div class="clients2" :lang="locale">
         {{ $t('contact.visionReality') }}
       </div>
       <form class="contact-form" @submit.prevent>
@@ -119,7 +118,7 @@ function toMtavruli(str) {
 </template>
 
 <style scoped>
-/* ====== ГЛОБАЛЬНЫЙ СБРОС ГОРИЗОНТАЛЬНОГО СКРОЛЛА ====== */
+
 .contentpage-one,
 .contentpage-seven {
   overflow-x: hidden;
@@ -131,10 +130,11 @@ function toMtavruli(str) {
   position: relative;
   width: 100%;
   max-width: 1440px;
-  height: 1250px;
-  background-image: url("../assets/images/images2.jpg");
-  background-size: cover;
+  height: 1270px;
+  background-image: url("../assets/images/contact-photo.png");
+  background-size: auto;
   background-repeat: no-repeat;
+  overflow: hidden;
 
 }
 
@@ -146,7 +146,7 @@ function toMtavruli(str) {
   width: 100%;
   height: 700px;
   left: 0;
-  top: 438px;
+  top: 453px;
   border-radius: 32px;
   position: relative;
   background: #1E3006;
@@ -166,7 +166,6 @@ function toMtavruli(str) {
   word-wrap: break-word
 }
 
-/* ===== FORM WRAPPER ===== */
 .contact-form {
   position: absolute;
   top: 110px;
@@ -181,7 +180,6 @@ function toMtavruli(str) {
   z-index: 5;
 }
 
-/* ===== NAMES ROW ===== */
 .names-row {
   display: flex;
   height: 51px;
@@ -191,7 +189,6 @@ function toMtavruli(str) {
   align-self: stretch;
 }
 
-/* ===== FIELD BASE ===== */
 .field {
   display: flex;
   height: 51px;
@@ -221,7 +218,6 @@ function toMtavruli(str) {
   line-height: 16px;
 }
 
-/* ===== MESSAGE ===== */
 .field-message {
   height: auto;
   flex: 1;
@@ -242,7 +238,6 @@ function toMtavruli(str) {
   line-height: 16px;
 }
 
-/* ===== SUBMIT ===== */
 .submit {
   align-self: stretch;
   height: 51px;
@@ -256,46 +251,42 @@ function toMtavruli(str) {
 }
 
 .clients {
-  width: 569px;
   color: #FFFAF3;
-  font-family: Badafont3;
-  font-weight: 500;
+  font-family: Badafont1;
   top: 110px;
   left: 32px;
   position: absolute;
   word-wrap: break-word;
-  font-size: 120px;
-  font-style: normal;
-  line-height: 80%;
-}
-
-.clients.lang-ge {
-  width: 800px; /* ან სხვა საჭირო სიგანე ქართულისთვის */
-  color: #FFF;
-  font-size: 100px;
+  width: 560.694px;
+  font-size: 80px;
   font-style: normal;
   font-weight: 500;
-  line-height: 90%; /* 70.2px */
-  text-transform: uppercase;
-  line-height: 1.1; /* Увеличим интерлиньяж */
+  line-height: 100%;
+}
 
-  white-space: normal;
-  overflow-wrap: anywhere;
-  word-break: break-word;
-
-  text-transform: none;
-
-  /* визуально как “капс” */
-  letter-spacing: 0.02em; /* Чуть меньше разрядка */
+.clients:lang(ge) {
+  width: 560.694px;
+  font-size: 70px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 100%;
 }
 
 .clients2 {
   position: absolute;
   max-width: 500px;
-  top: 450px;
+  top: 320px;
   left: 32px;
   color: rgba(255, 250, 243, 0.60);
   font-family: "badafont2";
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 22px;
+}
+
+.clients2:lang(ge) {
+  top: 340px;
   font-size: 18px;
   font-style: normal;
   font-weight: 400;
@@ -317,10 +308,9 @@ function toMtavruli(str) {
   background: linear-gradient(180deg, rgba(30, 48, 6, 0) 0%, #4B641E 100%);
 }
 
-/* ====== MAP SECTION ====== */
 .contentpage-seven {
   position: relative;
-  /* УБРАН top: 410px — он создавал лишнее пространство и скролл */
+
   width: 100%;
   height: 450px;
   overflow: hidden;
@@ -425,7 +415,6 @@ function toMtavruli(str) {
   left: 26px;
 }
 
-/* ====== TABLET ====== */
 @media (max-width: 1280px) and (min-width: 744px) {
   .contentpage-one {
     height: auto;
@@ -471,7 +460,6 @@ function toMtavruli(str) {
   }
 }
 
-/* ====== MOBILE ====== */
 @media (max-width: 767px) {
   .contentpage-one {
     width: 100%;
@@ -491,86 +479,77 @@ function toMtavruli(str) {
     left: 0;
     top: 0;
     margin-top: 160px;
-    border-radius: 24px 24px 0 0;
+    border-radius: 24px;
     padding-bottom: 40px;
     background: #1E3006;
     height: auto;
-    min-height: 811px;
+    min-height: 700px;
     box-sizing: border-box;
   }
 
   .reviews {
-    position: relative;
-    left: 16px;
-    top: 26px;
-    font-size: 13px;
+    font-family: badafont2;
+    font-size: 10px;
     font-style: normal;
     font-weight: 400;
-    line-height: 11px; /* 110% */
+    line-height: 11px;
     text-transform: uppercase;
+    top: 28px;
+    left: 16px;
+    position: absolute;
+    word-wrap: break-word
   }
 
   .clients {
-    position: relative;
-    top: 60px;
-    left: 16px;
-    width: 185px;
-    font-size: 40px;
-    font-style: normal;
-    font-weight: 500;
-    line-height: 80%;
-  }
+    width: 149.637px;
+    color: #FFFAF3;
 
-  .clients.lang-ge {
-    width: 212px;
     font-size: 28px;
     font-style: normal;
     font-weight: 500;
-    line-height: 80%; /* 22.4px */
-    text-transform: uppercase;
-    line-height: 90%; /* 70.2px */
-    text-transform: uppercase;
-    line-height: 1.1; /* Увеличим интерлиньяж */
+    line-height: 90%;
+    top: 60px;
+    left: 16px;
+    position: absolute;
+    word-wrap: break-word;
+  }
 
-    white-space: normal;
-    overflow-wrap: anywhere;
-    word-break: break-word;
-
-    text-transform: none;
-
-    /* визуально как “капс” */
-    letter-spacing: 0.02em; /* Чуть меньше разрядка */
-
+.clients:lang(ge) {
+    top: 60px;
+    font-size: 22px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 1.2;
+    width: 212px;
   }
 
   .clients2 {
     position: relative;
-    top: 100px;
+    width: 212px;
+    top: 150px;
     left: 16px;
-    width: 285px;
-    max-width: none;
-    font-size: 16px;
-    line-height: 140%;
-    color: rgba(255, 250, 243, 0.7);
-  }
-
-  .clients2.lang-ge {
-    width: 285px;
-    color: rgba(255, 250, 243, 0.60);
-    font-family: "Helvetica Neue";
     font-size: 12px;
     font-style: normal;
     font-weight: 400;
-    line-height: 14px; /* 116.667% */
+    line-height: 14px;
+  }
+
+  .clients2:lang(ge) {
+    width: 212px;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 14px;
+    top: 155px;
   }
 
   .contact-form {
     position: relative;
-    top: 120px;
+    top: 150px;
     right: auto;
     width: auto;
-    margin: 32px 24px;
-    height: auto;
+    margin: 32px 16px;
+    height: 370px;
     padding: 0;
   }
 
@@ -608,11 +587,10 @@ function toMtavruli(str) {
     display: none;
   }
 
-  /* MAP MOBILE */
-  .contentpage-seven {
+.contentpage-seven {
     position: relative;
     top: 0;
-    /* УБРАН top: 753px — главная причина лишнего скролла на мобиле */
+
     height: 560px;
     width: 100%;
     overflow: hidden;

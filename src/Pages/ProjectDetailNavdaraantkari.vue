@@ -46,8 +46,7 @@ const prev = () => {
       <div class="blockfive-texts">
         <div class="blockfive-1">
           {{ $t('project_details.navdaraantkari.ps1') }}<br>
-          • <span class="five-texth1">{{ $t('project_details.navdaraantkari.ps1_1') }}</span>  OR<br>
-          • <span class="five-texth1">{{ $t('project_details.navdaraantkari.ps1_2') }}</span> {{ $t('project_details.navdaraantkari.ps1_3') }}
+          • <span class="five-texth1">{{ $t('project_details.navdaraantkari.ps1_1') }}</span><br>
         </div>
         <div class="blockfive-2">
           <span class="five-texth1">{{ $t('project_details.navdaraantkari.ps2_h') }}</span><br>
@@ -143,7 +142,7 @@ const prev = () => {
   display: flex;
   align-items: flex-start;
   gap: 126px;
-  top: 367px;
+  top: 385px;
   left: 32px;
   position: absolute;
 }
@@ -166,7 +165,7 @@ const prev = () => {
   flex-shrink: 0;
   color: #1E3006;
   text-align: justify;
-  font-family: "badafont2";
+  font-family: "badafont3";
   font-size: 18px;
   font-style: normal;
   font-weight: 400;
@@ -179,7 +178,7 @@ const prev = () => {
   flex-shrink: 0;
   color: #1E3006;
   text-align: justify;
-  font-family: "badafont2";
+  font-family: "badafont3";
   font-size: 18px;
   font-style: normal;
   font-weight: 400;
@@ -195,7 +194,7 @@ const prev = () => {
   width: 1376px;
   height: 774px;
   aspect-ratio: 16/9;
-  top: 400px;
+  top: 420px;
   left: 32px;
   position: relative;
 }
@@ -206,7 +205,6 @@ const prev = () => {
 }
 .block-div-4 {
   position: absolute;
-  /* top: 100px; */
   left: 32px;
   color: #1E3006;
   display: flex;
@@ -229,11 +227,11 @@ const prev = () => {
   flex-shrink: 0;
   color: #1E3006;
   text-align: justify;
-  font-family: "badafont2";
+  font-family: "badafont3";
   font-size: 18px;
   font-style: normal;
   font-weight: 400;
-  line-height: 22px; /* 122.222% */
+  line-height: 22px;
 }
 
 .five-texth1 {
@@ -241,17 +239,17 @@ const prev = () => {
 }
 
 .blockfive-2 {
-  top: 80px;
+  top: 56px;
   position: absolute;
   width: 568px;
   flex-shrink: 0;
   color: #1E3006;
   text-align: justify;
-  font-family: "badafont2";
+  font-family: "badafont3";
   font-size: 18px;
   font-style: normal;
   font-weight: 400;
-  line-height: 22px; /* 122.222% */
+  line-height: 22px;
 }
 .blockfive-3 {
   top: 170px;
@@ -260,11 +258,11 @@ const prev = () => {
   flex-shrink: 0;
   color: #1E3006;
   text-align: justify;
-  font-family: "badafont2";
+  font-family: "badafont3";
   font-size: 18px;
   font-style: normal;
   font-weight: 400;
-  line-height: 22px; /* 122.222% */
+  line-height: 22px;
 }
 .blockfive-4 {
   left: 696px;
@@ -273,11 +271,11 @@ const prev = () => {
   flex-shrink: 0;
   color: #1E3006;
   text-align: justify;
-  font-family: "badafont2";
+  font-family: "badafont3";
   font-size: 18px;
   font-style: normal;
   font-weight: 400;
-  line-height: 22px; /* 122.222% */
+  line-height: 22px;
 }
 .blockfive-5 {
   position: absolute;
@@ -287,11 +285,11 @@ const prev = () => {
   flex-shrink: 0;
   color: #1E3006;
   text-align: justify;
-  font-family: "badafont2";
+  font-family: "badafont3";
   font-size: 18px;
   font-style: normal;
   font-weight: 400;
-  line-height: 22px; /* 122.222% */
+  line-height: 22px;
 }
 
 .div-textt5 {
@@ -303,7 +301,7 @@ const prev = () => {
   font-size: 78px;
   font-style: normal;
   font-weight: 500;
-  line-height: 80px; /* 102.564% */
+  line-height: 80px;
   letter-spacing: -1.56px;
 }
 
@@ -462,13 +460,13 @@ const prev = () => {
 }
 .map-card-content {
   color: #1E3006;
-  font-family: "badafont2";
+  font-family: "badafont3";
   top: 24px;
   left: 144px;
   position: absolute;
 }
 .map-card.left {
-  font-family: "badafont2";
+  font-family: "badafont3";
   font-size: 18px;
   font-weight: 400;
   line-height: 110%;
@@ -496,7 +494,7 @@ const prev = () => {
 }
 .map-card-text {
   position: absolute;
-  font-family: "badafont2";
+  font-family: "badafont3";
   font-size: 18px;
   color: #1E3006;
   font-weight: 400;
@@ -538,8 +536,7 @@ const prev = () => {
     overflow: visible;
   }
 
-  /* ---- Hero ---- */
-  .contentpage-one {
+.contentpage-one {
     width: 100%;
     height: auto;
     display: flex;
@@ -558,14 +555,14 @@ const prev = () => {
   }
 
   .img-project {
-    position: relative; top: auto; left: auto;
+    position: relative; top: -2px; left: auto;
     width: calc(100% - 32px); margin: 0 16px;
     height: auto; aspect-ratio: 16/9; object-fit: cover;
     border-radius: 16px; display: block;
   }
 
   .div-texts {
-    position: relative; top: auto; left: auto;
+    position: relative; top: -14px; left: auto;
     display: flex; flex-direction: column; gap: 12px;
     padding: 16px 16px 0 16px; width: 100%; box-sizing: border-box;
   }
@@ -575,8 +572,7 @@ const prev = () => {
     width: 100%; font-size: 12px; font-weight: 400; line-height: 140%; text-align: left;
   }
 
-  /* ---- Project Structure ---- */
-  .contentpage-three {
+.contentpage-three {
     position: relative; top: 0 !important; left: 0 !important; margin-top: 0 !important;
     width: 100%; height: auto; display: flex; flex-direction: column; padding: 24px 0;
   }
@@ -610,8 +606,7 @@ const prev = () => {
     margin: 24px 16px 0 16px; width: calc(100% - 32px); height: 0;
   }
 
-  /* ---- Terms of Payment ---- */
-  .contentpage-two {
+.contentpage-two {
     position: relative; top: 0 !important; left: 0 !important; margin-top: 0 !important;
     width: 100%; height: auto; display: flex; flex-direction: column; padding: 24px 0;
   }
@@ -633,8 +628,7 @@ const prev = () => {
     margin: 24px 16px 0 16px; width: calc(100% - 32px); height: 0;
   }
 
-  /* ---- Gallery ---- */
-  .contentpage-six {
+.contentpage-six {
     position: relative; top: 0 !important; left: 0 !important; margin-top: 0 !important;
     width: 100%; height: auto; display: flex; flex-direction: column; padding: 24px 0;
   }
@@ -655,10 +649,16 @@ const prev = () => {
 
   .arrow { width: 36px; height: 36px; font-size: 20px; top: 50%; transform: translateY(-50%); }
 
-  /* ---- Map ---- */
-  .contentpage-seven {
-    position: relative; top: 0 !important; left: 0 !important; margin-top: 0 !important;
-    width: 100%; height: 640px; overflow: hidden; display: flex; flex-direction: column;
+.contentpage-seven {
+    position: relative;
+    top: 0 !important;
+    left: 0 !important;
+    margin-top: 0 !important;
+    width: 100%;
+    height: 640px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
   }
 
   .map-card{
@@ -673,7 +673,7 @@ const prev = () => {
     width: 170px;
     height: 90px;
     border-radius: 16px;
-    top: 470px;
+    top: 490px;
     left: 1px;
   }
 
@@ -699,10 +699,10 @@ const prev = () => {
 
   .map-card.left {
     width: 345px;
-    height: 120px;
+    height: 100px;
     position: absolute;
     left: 1px;
-    top: 330px;
+    top: 370px;
     font-size: 10px;
     font-style: normal;
     font-weight: 400;
@@ -728,7 +728,7 @@ const prev = () => {
 
   .map-card.right {
     position: absolute;
-    top: 470px;
+    top: 490px;
     left: 200px;
     width: 150px;
     height: 90px;

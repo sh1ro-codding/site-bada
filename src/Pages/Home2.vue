@@ -2,6 +2,7 @@
 import Header from "@/components/Header.vue";
 
 import { useI18n } from 'vue-i18n'
+import { toMtavruli } from '@/composables/useMtavruli'
 const { t, locale } = useI18n()
 
 const toggleLanguage = () => {
@@ -10,7 +11,6 @@ const toggleLanguage = () => {
 }
 
 import { ref, computed, onMounted, onUnmounted, nextTick } from "vue"
-
 
 const reviews = [
   {
@@ -39,18 +39,13 @@ const reviews = [
 const total = reviews.length
 const index = ref(0)
 
-/**
- * В DOM держим 3 карточки:
- * [left(active), right(next), upcoming(nextNext)]
- * upcoming нужен только чтобы справа “появлялось” без рывка.
- */
 const cards = ref([
   reviews[0],
   reviews[1],
   reviews[2],
 ])
 
-const stage = ref("idle") // 'idle' | 'anim'
+const stage = ref("idle")
 const trackRef = ref(null)
 
 const isMobile = ref(false)
@@ -62,16 +57,13 @@ const updateLayout = () => {
   isTablet.value = w >= 744 && w < 1280
 }
 
-// под твой макет: ширина карточки 800, gap 32 (Desktop)
-// Mobile: 343 + 16 = 359
-// Tablet: 696 + 24 = 720 (Card 696px, Gap 24px)
 const SHIFT = computed(() => {
   if (isMobile.value) return 359
   if (isTablet.value) return 720
   return 832
 })
 const DURATION = 900
-const INTERVAL = 6000 // поменяй на 5000/8000 как хочешь
+const INTERVAL = 6000
 
 const activeNum = computed(() => index.value + 1)
 const nextNum = computed(() => ((index.value + 1) % total) + 1)
@@ -80,19 +72,12 @@ const run = async () => {
   if (stage.value === "anim") return
   stage.value = "anim"
 
-  // запускаем движение трека влево
   const track = trackRef.value
   if (track) track.style.transform = `translateX(-${SHIFT.value}px)`
 
-  // после окончания — переставляем данные БЕЗ видимого скачка
   setTimeout(async () => {
-    // сдвигаем индекс
     index.value = (index.value + 1) % total
 
-    // после сдвига:
-    // новый active = старый next
-    // новый next   = старый upcoming
-    // новый upcoming = следующий по кругу
     const nextIndex = (index.value + 1) % total
     const upcomingIndex = (index.value + 2) % total
 
@@ -104,7 +89,6 @@ const run = async () => {
 
     await nextTick()
 
-    // мгновенно возвращаем transform обратно без transition (мы его не используем на inline)
     if (track) track.style.transform = "translateX(0)"
     stage.value = "idle"
   }, DURATION)
@@ -121,33 +105,30 @@ onUnmounted(() => {
   clearInterval(J)
 })
 
-/* ================= DATA ================= */
 const projectsCarousel_dataList = [
   {
-    image: new URL("../assets/images/imagesd.png", import.meta.url).href,
-    title: "projects.items.residential",
-    slug: "didi-dighomi"
+    image: new URL("../assets/images/Varketili.webp", import.meta.url).href,
+    title: "project_details.varketili.title",
+    slug: "varketili-metro"
   },
   {
-    image: new URL("../assets/images/image-5.png", import.meta.url).href,
-    title: "projects.items.gldani",
-    slug: "bada-gldani"
+    image: new URL("../assets/images/Atrium.webp", import.meta.url).href,
+    title: "project_details.atrium.title",
+    slug: "atrium"
   },
   {
-    image: new URL("../assets/images/image-6.png", import.meta.url).href,
-    title: "Villa Caucasus",
-    slug: "villa-caucasus"
+    image: new URL("../assets/images/Bolnisi1.webp", import.meta.url).href,
+    title: "project_details.bolnisi_museum.title",
+    slug: "bolnisi-museum"
   },
 ]
 
-/* ================= STATE ================= */
 const projectsCarousel_totalCount = projectsCarousel_dataList.length
 const projectsCarousel_visualIndex = ref(1)
 
 const projectsCarousel_trackEl = ref(null)
 const projectsCarousel_isRunning = ref(false)
 
-/* ================= CONFIG ================= */
 const PROJECTS_CARD_WIDTH = computed(() => {
   if (isMobile.value) return 343
   if (isTablet.value) return 696
@@ -163,7 +144,6 @@ const PROJECTS_SHIFT = computed(() => PROJECTS_CARD_WIDTH.value + PROJECTS_GAP.v
 const PROJECTS_DURATION = 900
 const PROJECTS_INTERVAL = 6000
 
-/* ================= ACTIVE PROJECT (DOM = SOURCE OF TRUTH) ================= */
 const activeProject = computed(() => {
   const track = projectsCarousel_trackEl.value
   if (!track || !track.firstElementChild) return null
@@ -174,7 +154,6 @@ const activeProject = computed(() => {
   return projectsCarousel_dataList[index] || null
 })
 
-/* ================= SLIDE (DOM LOOP) ================= */
 const projectsCarousel_slideNext = () => {
   if (projectsCarousel_isRunning.value) return
   const track = projectsCarousel_trackEl.value
@@ -182,19 +161,16 @@ const projectsCarousel_slideNext = () => {
 
   projectsCarousel_isRunning.value = true
 
-  /* движение */
-  track.style.transform = `translateX(-${PROJECTS_SHIFT.value}px)`
+track.style.transform = `translateX(-${PROJECTS_SHIFT.value}px)`
 
   setTimeout(() => {
     track.style.transition = "none"
 
-    /* 🔥 ПЕРЕСТАВЛЯЕМ DOM, А НЕ ДАННЫЕ */
-    track.appendChild(track.firstElementChild)
+track.appendChild(track.firstElementChild)
 
     track.style.transform = "translateX(0)"
 
-    /* счётчик — отдельно */
-    requestAnimationFrame(() => {
+requestAnimationFrame(() => {
       projectsCarousel_visualIndex.value =
           projectsCarousel_visualIndex.value %
           projectsCarousel_totalCount + 1
@@ -207,7 +183,6 @@ const projectsCarousel_slideNext = () => {
   }, PROJECTS_DURATION)
 }
 
-/* ================= LIFECYCLE ================= */
 let projectsCarousel_timerId
 
 onMounted(() => {
@@ -218,47 +193,6 @@ onMounted(() => {
 onUnmounted(() => {
   clearInterval(projectsCarousel_timerId)
 })
-
-/* ================= DATA ================= */
-const partnersCarousel_dataList = [
-  {
-    image: new URL("@/assets/images/image-stone.jpg", import.meta.url).href,
-    title: "partners.item.name",
-    subtitle: "partners.item.subtitle",
-  },
-  {
-    image: new URL("@/assets/images/logo-atri1.png", import.meta.url).href,
-    title: "partners.item2.name",
-    subtitle: "partners.item2.subtitle",
-  },
-  {
-    image: new URL("@/assets/images/logo-1.jpg", import.meta.url).href,
-    title: "partners.item3.name",
-    subtitle: "partners.item3.subtitle",
-  },
-  {
-    image: new URL("@/assets/images/logo-2.jpg", import.meta.url).href,
-    title: "partners.item4.name",
-    subtitle: "partners.item4.subtitle",
-  },
-  {
-    image: new URL("@/assets/images/logo-3.jpg", import.meta.url).href,
-    title: "partners.item5.name",
-    subtitle: "partners.item5.subtitle",
-  }
-]
-
-function toMtavruli(str) {
-  return Array.from(str).map(ch => {
-    const cp = ch.codePointAt(0);
-
-    // Mkhedruli: U+10D0..U+10F6
-    if (cp >= 0x10D0 && cp <= 0x10F6) {
-      return String.fromCodePoint(cp + 0x0BC0); // → Mtavruli U+1C90..
-    }
-    return ch;
-  }).join("");
-}
 
 </script>
 
@@ -277,19 +211,19 @@ function toMtavruli(str) {
       </section>
       <div class="content-image">
         <div class="contentim">
-          <div class="image-card" @click="$router.push('/projects/house-near-saguramo')">
+          <div class="image-card" @click="$router.push(`/${$route.params.lang || 'en'}/projects/house-near-saguramo`)">
             <img class="images" src="..\assets\images\image-1.png" />
           </div>
           <div class="text-one">{{ $t("home.features.manufacturing") }}</div>
         </div>
         <div class="contentim">
-          <div class="image-card" @click="$router.push('/projects/atrium')">
+          <div class="image-card" @click="$router.push(`/${$route.params.lang || 'en'}/projects/atrium`)">
             <img class="images" src="..\assets\images\image-2.png" />
           </div>
           <div class="text-image1">{{ $t("home.features.architecture") }}</div>
         </div>
         <div class="contentim">
-          <div class="image-card" @click="$router.push('/projects/bolnisi-museum')">
+          <div class="image-card" @click="$router.push(`/${$route.params.lang || 'en'}/projects/bolnisi-museum`)">
             <img class="images" src="..\assets\images\image-3.png" />
           </div>
           <div class="text-image2">{{ $t("home.features.municipal") }}</div>
@@ -310,7 +244,7 @@ function toMtavruli(str) {
       </button>
       <div class="hero-bottom">
         <div class="text-two">{{ $t("home.intro.description") }}</div>
-        <RouterLink to="/OurProjects" class="buttoncta">
+        <RouterLink :to="`/${$route.params.lang || 'en'}/OurProjects`" class="buttoncta">
           <div class="text-three">{{ $t("home.intro.cta") }}</div>
         </RouterLink>
       </div>
@@ -338,9 +272,9 @@ function toMtavruli(str) {
     </div>
     <div class="text-about" :class="`lang-${locale}`">
       <span class="about-part1">
-        {{ $t("about.title.part1") }}
+        {{ locale === 'ge' ? toMtavruli($t('about.title.part1')) : $t('about.title.part1') }}
       </span> <span class="about-part2">
-        {{ $t("about.title.part2") }}
+      {{ locale === 'ge' ? toMtavruli($t('about.title.part2')) : $t('about.title.part2') }}
       </span>
     </div>
     <div class="text-ab">
@@ -353,9 +287,9 @@ function toMtavruli(str) {
       {{ $t("about.description3") }}
     </div>
   </div>
-  <div class="contentpage-three">
-    <img class="forest-bg" src="../assets/images/les.jpg" />
-    <div class="reviews-clients">
+  <div class="contentpage-three" :class="{ 'lang-ge': locale === 'ge' }">
+    <img class="forest-bg" src="../assets/images/les1.png" />
+    <div class="reviews-clients" :class="{ 'lang-ge': locale === 'ge' }">
       <div class="images-frames">
         <svg viewBox="0 0 1279 677" fill="none" xmlns="http://www.w3.org/2000/svg">
           <g opacity="0.1">
@@ -374,9 +308,11 @@ function toMtavruli(str) {
           </g>
         </svg>
       </div>
-      <div class="reviews">{{ $t("reviews.label") }}</div>
-      <div class="clients">
-        {{ $t("reviews.title") }}
+      <div class="reviews" :lang="locale">
+        {{ locale === 'ge' ? toMtavruli($t('reviews.label')) : $t('reviews.label') }}
+      </div>
+      <div class="clients" :lang="locale">
+        {{ locale === 'ge' ? toMtavruli($t('reviews.title')) : $t('reviews.title') }}
       </div>
 
       <div class="reviews-carousel">
@@ -385,7 +321,6 @@ function toMtavruli(str) {
             class="reviews-track"
             :class="{ anim: stage === 'anim' }"
         >
-          <!-- ACTIVE (левая, большая) -->
           <div class="review-card review-active">
             <img class="review-avatar left-avatar" :src="cards[0].avatar" alt="" />
 
@@ -406,7 +341,6 @@ function toMtavruli(str) {
             </div>
           </div>
 
-          <!-- NEXT (правая, меньшая) -->
           <div class="review-card review-next">
             <img class="review-avatar right-avatar" :src="cards[1].avatar" alt="" />
 
@@ -426,7 +360,6 @@ function toMtavruli(str) {
             </div>
           </div>
 
-          <!-- UPCOMING (третья — за экраном справа, чтобы появление было плавным) -->
           <div class="review-card review-upcoming" aria-hidden="true">
             <img class="review-avatar right-avatar" :src="cards[2].avatar" alt="" />
             <div class="review-text right-text">
@@ -445,17 +378,13 @@ function toMtavruli(str) {
         </div>
       </div>
 
-      <div class="gradient-line-1"></div>
+      <div class="gradient-line-1" :class="{ 'lang-ge': locale === 'ge' }"></div>
     </div>
   </div>
   <div class="contentpage-four">
-
-    <!-- TITLE -->
-    <div class="projects-our">
-      Our Projects
+    <div class="projects-our" :lang="locale">
+      {{ locale === 'ge' ? toMtavruli($t('projects.title')) : $t('projects.title') }}
     </div>
-
-    <!-- COUNTER -->
     <div class="numbers-pages">
       {{ projectsCarousel_visualIndex }}
       <span class="paint-num-pages">
@@ -463,7 +392,6 @@ function toMtavruli(str) {
       </span>
     </div>
 
-    <!-- CAROUSEL -->
     <div class="content-image-projects">
       <div
           ref="projectsCarousel_trackEl"
@@ -480,14 +408,12 @@ function toMtavruli(str) {
               alt=""
           />
 
-          <!-- ТЕКСТ — КАК БЫЛ -->
           <div class="text-four">
-            {{ $t(project.title) }}
+            {{ $t('projects.items.' + project.slug) }}
           </div>
 
-          <!-- КНОПКА — КАК БЫЛА -->
           <router-link
-              :to="`/projects/${project.slug}`"
+              :to="`/${$route.params.lang || 'en'}/projects/${project.slug}`"
               class="button-reads"
           >
             <div class="text-reads">
@@ -599,13 +525,13 @@ function toMtavruli(str) {
       </svg>
     </div>
 
-    <div class="text-sixpages">
-      {{ $t("devel.sixblock.partners.label") }}
+    <div class="text-sixpages" :lang="locale">
+      {{ locale === 'ge' ? toMtavruli($t('devel.sixblock.partners.label')) : $t('devel.sixblock.partners.label') }}    </div>
+    <div class="text2-sixpages" :lang="locale">
+      {{ locale === 'ge' ? toMtavruli($t('devel.sixblock.partners.title')) : $t('devel.sixblock.partners.title') }}
+
     </div>
-    <div class="text2-sixpages">
-      {{ $t("devel.sixblock.partners.title") }}
-    </div>
-    <div class="text3-sixpages">
+    <div class="text3-sixpages" :lang="locale">
       {{ $t("devel.sixblock.partners.description") }}
     </div>
 
@@ -689,11 +615,11 @@ function toMtavruli(str) {
 .title-font {
   position: absolute;
   color: #FFFAF3;
-  font-family: "badafont1";
+  font-family: "badafont2";
   font-size: 24px;
   font-style: normal;
   font-weight: 400;
-  line-height: 100%; /* 24px */
+  line-height: 100%;
   text-transform: uppercase;
 }
 
@@ -702,18 +628,17 @@ function toMtavruli(str) {
   position: absolute;
   color: #FFFAF3;
   font-family: "badafont1";
-  font-size: 100px;
+  font-size: 90px;
   font-style: normal;
   font-weight: 500;
   line-height: 100%;
 }
 
 .hero.lang-ge .title-font,
-.hero.lang-ge .title2-font,
+.hero.lang-ge .text-sixpages,
 .hero.lang-ge .title3-font {
 
-   /* Немного уменьшим для безопасности */
-  line-height: 1.1; /* Увеличим интерлиньяж */
+line-height: 1.1;
 
   white-space: normal;
   overflow-wrap: anywhere;
@@ -721,24 +646,20 @@ function toMtavruli(str) {
 
   text-transform: none;
 
-  /* визуально как “капс” */
-  letter-spacing: 0.02em; /* Чуть меньше разрядка */
+letter-spacing: 0.02em;
 }
 
-/* точечная подгонка позиций */
 .hero.lang-ge .title-font {
+
   max-width: 950px;
 }
 
 .hero.lang-ge .title3-font {
-
+  font-size: 80px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 100%;
 }
-
-.hero.lang-ge .title2-font {
-  left: 400px;
-  max-width: 1200px;
-}
-
 .content-image {
   margin-left: 32px;
   gap: 8px;
@@ -768,7 +689,7 @@ function toMtavruli(str) {
 }
 
 .image-card:hover {
-  transform: scale(1.06);  /* ← весь блок увеличивается */
+  transform: scale(1.06);
 }
 
 .image-card:active {
@@ -886,12 +807,12 @@ function toMtavruli(str) {
 
 .buttoncta:hover {
   transform: scale(1.05);
-  background: #C04A0E;          /* ← оранжево-красный как на скрине */
+  background: #C04A0E;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
 }
 
 .buttoncta:hover .text-three {
-  color: #FFFFFF;               /* ← текст белый при наведении */
+  color: #FFFFFF;
 }
 
 .text-three {
@@ -902,7 +823,7 @@ function toMtavruli(str) {
   font-weight: 700;
   line-height: 21px;
   text-transform: uppercase;
-  transition: color 0.3s ease;  /* ← плавная смена цвета текста */
+  transition: color 0.3s ease;
 }
 
 .buttoncta:active {
@@ -945,30 +866,26 @@ function toMtavruli(str) {
   display: inline-flex;
   gap: 16px;
   font-family: Badafont1;
-  font-size: 78px;
+  font-size: 80px;
   font-style: normal;
   font-weight: 500;
-  line-height: 80px; /* 102.564% */
+  line-height: 80px;
   letter-spacing: -1.56px;
 }
 
-/* первая часть */
 .text-about .about-part1{
   color: #1E3006;
 }
 
-/* вторая часть */
 .text-about .about-part2{
   color: #EE7A13;
 }
 
-/* EN — как было: About зелёный, BADA DEVELOPMENT оранжевый */
 .text-about.lang-en .about-part1{ color: #1E3006; }
 .text-about.lang-en .about-part2{ color: #EE7A13; }
 
-/* GE — как на втором скрине */
-.text-about.lang-ge .about-part1{ color: #EE7A13; }
-.text-about.lang-ge .about-part2{ color: #1E3006; }
+.text-about.lang-ge .about-part1{ color: #EE7A13; font-size: 70px;}
+.text-about.lang-ge .about-part2{ color: #1E3006; font-size: 70px;}
 
 .text-ab {
   left: 32px;
@@ -1031,8 +948,11 @@ function toMtavruli(str) {
 
 .reviews {
   color: #FFFAF3;
-  font-size: 10px;
-  font-family: Helvetica;
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 11px;
+  font-family: badafont2;
   font-weight: 400;
   line-height: 22px;
   top: 48px;
@@ -1041,11 +961,21 @@ function toMtavruli(str) {
   word-wrap: break-word
 }
 
+.reviews:lang(ge){
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 22px;
+}
+
+.clients:lang(ge){
+  font-size: 70px;
+}
 .clients {
-  width: 573px;
+  width: 100%;
   color: #FFFAF3;
-  font-size: 95px;
-  font-family: "Badafont3", "Noto Sans Georgian", system-ui, sans-serif;
+  font-size: 80px;
+  font-family: "Badafont1";
   font-weight: 500;
   line-height: 90px;
   top: 100px;
@@ -1054,16 +984,14 @@ function toMtavruli(str) {
   word-wrap: break-word
 }
 
-/* контейнер карусели */
 .reviews-carousel{
-  position: absolute; /* если у тебя было в абсолюте в contentpage-three */
-  top: 256px;         /* подгони под свой блок, если нужно */
+  position: absolute;
+  top: 256px;
   left: 32px;
   width: 1376px;
   overflow: hidden;
 }
 
-/* трек с 3 карточками */
 .reviews-track{
   display: flex;
   gap: 32px;
@@ -1071,12 +999,10 @@ function toMtavruli(str) {
   will-change: transform;
 }
 
-/* движение */
 .reviews-track.anim{
   transition: transform 0.9s cubic-bezier(0.4,0,0.2,1);
 }
 
-/* общая карточка */
 .review-card{
   position: relative;
   width: 800px;
@@ -1089,7 +1015,6 @@ function toMtavruli(str) {
   transform-origin: center;
 }
 
-/* active / next размеры как на скрине */
 .review-active{
   transform: scale(1);
   opacity: 1;
@@ -1103,7 +1028,6 @@ function toMtavruli(str) {
   opacity: 0.85;
 }
 
-/* во время анимации: next увеличивается, active уменьшается */
 .reviews-track.anim .review-active{
   transform: scale(0.92);
   opacity: 0.7;
@@ -1115,7 +1039,6 @@ function toMtavruli(str) {
   transition: transform 0.9s cubic-bezier(0.4,0,0.2,1), opacity 0.9s ease;
 }
 
-/* аватары */
 .review-avatar{
   width: 96px;
   height: 96px;
@@ -1124,9 +1047,8 @@ function toMtavruli(str) {
   top: 32px;
 }
 .left-avatar{ left: 32px; }
-.right-avatar{ left: 32px; } /* как на скрине в правой карточке тоже слева */
+.right-avatar{ left: 32px; }
 
-/* текстовые блоки */
 .review-text{
   position: absolute;
   top: 32px;
@@ -1144,11 +1066,9 @@ function toMtavruli(str) {
   width: 530px;
 }
 
-/* параграфы */
 .review-p{ margin: 0; }
-.review-p.mt{ margin-top: 22px; }
+.review-p.mt{ margin-top: 5px; }
 
-/* счетчик */
 .review-counter{
   position: absolute;
   left: 32px;
@@ -1161,7 +1081,6 @@ function toMtavruli(str) {
   color: rgba(255,250,243,0.60);
 }
 
-/* автор */
 .review-author{
   position: absolute;
   left: 238px;
@@ -1173,7 +1092,6 @@ function toMtavruli(str) {
 .author-name{ color: #FFFAF3; }
 .author-role{ color: rgba(255,250,243,0.60); }
 
-
 .gradient-line-1 {
   width: 1440px;
   height: 130px;
@@ -1184,9 +1102,6 @@ function toMtavruli(str) {
 
 }
 
-/* =====================================================
-   PAGE
-===================================================== */
 .contentpage-four {
   width: 1440px;
   height: 832px;
@@ -1194,18 +1109,29 @@ function toMtavruli(str) {
   overflow: hidden;
 }
 
-/* TITLE */
 .projects-our {
   position: absolute;
   top: 90px;
   left: 32px;
   color: #6A8042;
-  font-family: "badafont3";
-  font-size: 78px;
+  font-family: "badafont1";
+  font-size: 80px;
   line-height: 80px;
 }
 
-/* COUNTER */
+.projects-our:lang(ge) {
+  font-size: 70px;
+  line-height: 1.1;
+
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+
+  text-transform: none;
+
+letter-spacing: 0.02em;
+}
+
 .numbers-pages {
   position: absolute;
   top: 90px;
@@ -1219,7 +1145,6 @@ function toMtavruli(str) {
   color: rgba(106, 128, 66, 0.2);
 }
 
-/* CAROUSEL WRAPPER */
 .content-image-projects {
   position: absolute;
   height: 620px;
@@ -1230,7 +1155,6 @@ function toMtavruli(str) {
   overflow-y: visible;
 }
 
-/* TRACK */
 .projects-track {
   display: flex;
   gap: 32px;
@@ -1239,14 +1163,12 @@ function toMtavruli(str) {
   will-change: transform;
 }
 
-/* CARD */
 .content-imagess {
   position: relative;
   width: 866px;
   flex-shrink: 0;
 }
 
-/* IMAGE */
 .image-4 {
   width: 866px;
   height: 487px;
@@ -1255,7 +1177,6 @@ function toMtavruli(str) {
   display: block;
 }
 
-/* TEXT — КАК БЫЛ */
 .text-four {
   position: absolute;
   top: 520px;
@@ -1266,7 +1187,6 @@ function toMtavruli(str) {
   color: #1E3006;
 }
 
-/* BUTTON — КАК БЫЛА */
 .button-reads {
   position: absolute;
   top: 510px;
@@ -1278,7 +1198,6 @@ function toMtavruli(str) {
   cursor: pointer;
 }
 
-/* BUTTON TEXT */
 .text-reads {
   color: #FFFAF3;
   font-family: "badafont3";
@@ -1286,7 +1205,6 @@ function toMtavruli(str) {
   line-height: 14px;
   white-space: nowrap;
 }
-
 
 .contentpage-five {
   width: 1440px;
@@ -1303,7 +1221,7 @@ function toMtavruli(str) {
   font-size: 216px;
   font-style: normal;
   font-weight: 500;
-  line-height: 100%; /* 220px */
+  line-height: 100%;
 }
 
 .text-fivespages {
@@ -1325,7 +1243,7 @@ function toMtavruli(str) {
   left: 706px;
   display: flex;
   align-items: flex-start;
-  gap: 24px;
+  gap: 12px;
   max-width: 332px;
 }
 
@@ -1336,9 +1254,7 @@ function toMtavruli(str) {
 }
 
 .group-one-text {
-  max-width: 250px;
-  font-size: 14px;
-  line-height: 1.5;
+  width: 250px;
   color: #1E3006;
   font-family: "badafont2";
   font-size: 18px;
@@ -1353,14 +1269,12 @@ function toMtavruli(str) {
   left: 1088px;
   display: flex;
   align-items: flex-start;
-  gap: 24px;
+  gap: 12px;
   max-width: 332px;
 }
 
 .group-two-text {
-  max-width: 270px;
-  font-size: 14px;
-  line-height: 1.5;
+  width: 250px;
   color: #1E3006;
   font-family: "badafont2";
   font-size: 18px;
@@ -1371,18 +1285,16 @@ function toMtavruli(str) {
 
 .group-three {
   position: absolute;
-  top: 517px;
+  top: 550px;
   left: 706px;
   display: flex;
   align-items: flex-start;
-  gap: 24px;
+  gap: 12px;
   max-width: 332px;
 }
 
 .group-three-text {
-  max-width: 280px;
-  font-size: 14px;
-  line-height: 1.5;
+  width: 250px;
   color: #1E3006;
   font-family: "badafont2";
   font-size: 18px;
@@ -1393,18 +1305,16 @@ function toMtavruli(str) {
 
 .group-four {
   position: absolute;
-  top: 517px;
+  top: 550px;
   left: 1088px;
   display: flex;
   align-items: flex-start;
-  gap: 24px;
+  gap: 12px;
   max-width: 332px;
 }
 
 .group-four-text {
-  max-width: 260px;
-  font-size: 14px;
-  line-height: 1.5;
+  width: 250px;
   color: #1E3006;
   font-family: "badafont2";
   font-size: 18px;
@@ -1413,9 +1323,6 @@ function toMtavruli(str) {
   line-height: 22px;
 }
 
-/* =========================================================
-   ROOT BLOCK
-========================================================= */
 .contentpage-six {
   width: 1440px;
   height: 810px;
@@ -1424,9 +1331,7 @@ function toMtavruli(str) {
   background: #1E3006;
   overflow: hidden;
 }
-/* =========================================================
-   STATIC TEXT
-========================================================= */
+
 .text-sixpages {
   position: absolute;
   top: 48px;
@@ -1434,22 +1339,30 @@ function toMtavruli(str) {
   color: #FFF;
   font-family: "badafont2";
   font-size: 18px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 22px;
 }
 
 .text2-sixpages {
   position: absolute;
   top: 110px;
   left: 32px;
-  max-width: 560px;
   color: #FFF;
   font-family: "badafont1";
-  font-size: 120px;
-  line-height: 0.8;
+  font-size: 80px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 80%;
+}
+
+.text2-sixpages:lang(ge) {
+  font-size: 70px;
 }
 
 .text3-sixpages {
   position: absolute;
-  top: 342px;
+  top: 200px;
   left: 32px;
   max-width: 560px;
   color: rgba(255,250,243,0.6);
@@ -1457,9 +1370,6 @@ function toMtavruli(str) {
   font-size: 18px;
 }
 
-/* =========================================================
-   TEXT LOOP
-========================================================= */
 .partners {
   position: relative;
   top: 430px;
@@ -1515,14 +1425,12 @@ function toMtavruli(str) {
   z-index: 2;
 }
 
-/* сама карта */
 .map {
   width: 100%;
   height: 100%;
   border: 0;
 }
 
-/* общие стили карточек */
 .map-card {
   position: absolute;
   background: #FFFAF3;
@@ -1556,7 +1464,6 @@ function toMtavruli(str) {
   font-family: "badafont1";
 }
 
-/* центральная */
 .map-card.center {
   width: 329px;
   height: 128px;
@@ -1585,7 +1492,7 @@ function toMtavruli(str) {
   top: 84px;
   left: 26px;
 }
-/* правая */
+
 .map-card.right {
   font-family: "badafont4";
   width: 329px;
@@ -1624,8 +1531,7 @@ function toMtavruli(str) {
 
 @media (max-width: 767px) {
 
-  /* ====== GLOBAL ====== */
-  .contentpage-one,
+.contentpage-one,
   .contentpage-two,
   .contentpage-three,
   .contentpage-four,
@@ -1636,8 +1542,7 @@ function toMtavruli(str) {
 
   }
 
-  /* ====== PAGE 1 ====== */
-  .contentpage-one{
+.contentpage-one{
     border-radius: 0 0 12px 12px;
     height: 490px;
   }
@@ -1645,9 +1550,9 @@ function toMtavruli(str) {
   .div-1{ padding: 16px; }
 
   .hero{
-    width: 100%;
+    width: 300px;
     height: auto;
-    margin: 20px 0 0; /* Align with parent padding (16px from div-1) */
+    margin: 20px 0 0;
     position: relative;
     display: flex;
     flex-direction: column;
@@ -1665,37 +1570,32 @@ function toMtavruli(str) {
     margin: 8px;
   }
 
-  /* 1. An integrated */
-  .title-font {
-    font-size: 16px;
+.title-font {
+    font-size: 12px;
   }
 
-  /* 2. ecosystem for (Orange) */
-  .title3-font {
-    font-size: 24px;
+.title3-font {
+    font-size: 28px;
   }
 
-
-
-  /* точечная подгонка позиций */
-  .hero.lang-ge .title-font {
+.hero.lang-ge .title-font {
     max-width: 950px;
   }
 
   .hero.lang-ge .title3-font {
-
+    font-size: 22px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 100%;
   }
 
   .hero.lang-ge .title2-font {
 
   }
 
-
-  /* PHONE BUTTON */
-  /* PHONE BUTTON - VISIBLE and positioned near top text */
-  .icon-button1 {
+.icon-button1 {
     position: absolute;
-    top: 100px; /* Moved up to align with first line */
+    top: 90px;
     right: 16px;
     left: auto;
     margin-top: 0;
@@ -1707,18 +1607,14 @@ function toMtavruli(str) {
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 4px 12px rgba(231, 61, 0, 0.3);
   }
 
-  /* Scale the icon inside */
-  .icon-button1 svg {
+.icon-button1 svg {
     width: 8.75px;
     height: 8.75px;
   }
 
-  /* BUTTON FIX */
-  /* SCROLL CONTAINER */
-  .content-image {
+.content-image {
     position: relative;
     margin-top: 30px;
     margin-left: 1px;
@@ -1736,8 +1632,16 @@ function toMtavruli(str) {
     display: none;
   }
 
-  /* CARDS */
-  .contentim {
+  .image-card:hover {
+    transform: none !important;
+  }
+
+  .image-card:active {
+    transform: none !important;
+    transition: none !important;
+  }
+
+.contentim {
     display: flex;
     width: 165px;
     height: 170px;
@@ -1749,10 +1653,19 @@ function toMtavruli(str) {
   .image-card {
     width: 165px;
     height: 110px;
-    border-radius: 14px;
+    border-radius: 14px !important;
     overflow: hidden;
     position: relative;
+    transition: none !important;
     cursor: pointer;
+  }
+
+  .image-card .images {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 14px;
+    display: block;
   }
 
   .text-one,
@@ -1767,30 +1680,27 @@ function toMtavruli(str) {
     white-space: normal;
   }
 
-  /* Force contentpage-one relative to catch button */
-  .contentpage-one {
+.contentpage-one {
     position: relative;
   }
 
   .content-two{ margin-left: 0; }
 
-  /* BOTTOM BAR */
-  .hero-bottom {
-    position: static; /* Override desktop absolute */
+.hero-bottom {
+    position: static;
     width: 344px;
     height: auto;
     display: flex;
-    flex-direction: row; /* FORCE ROW to override desktop column */
+    flex-direction: row;
     align-items: flex-start;
-    margin-top: 18px; /* Push to bottom */
+    margin-top: 18px;
     gap: 38px;
   }
 
-  /* Description */
-  .text-two {
-    position: static; /* Override desktop absolute */
+.text-two {
+    position: static;
     top: auto;
-    width: 179.801px; /* Ensure enough width for text */
+    width: 179.801px;
     text-align: left;
     font-size: 10px;
     font-style: normal;
@@ -1798,9 +1708,7 @@ function toMtavruli(str) {
     line-height: 11px;
   }
 
-  /* BUTTON EXPLORE */
-  /* BUTTON EXPLORE */
-  .content-four {
+.content-four {
     padding: 10px 16px;
     width: 125px;
     height: 30px;
@@ -1811,7 +1719,7 @@ function toMtavruli(str) {
     align-items: center;
     flex-shrink: 0;
     white-space: nowrap;
-    min-width: 140px; /* legible minimum */
+    min-width: 140px;
   }
   .text-three {
     width: 100%;
@@ -1819,7 +1727,7 @@ function toMtavruli(str) {
     font-size: 10px;
     font-style: normal;
     font-weight: 700;
-    line-height: 8.839px; /* 88.394% */
+    line-height: 8.839px;
     text-transform: uppercase;
   }
 
@@ -1835,12 +1743,10 @@ function toMtavruli(str) {
   }
 
   .icon-button1 {
-    display: flex; /* Restore button display if it was hidden */
+    display: flex;
   }
 
-
-
-  .gradient-line{
+.gradient-line{
     position: absolute;
     top: 423px;
     border-radius: 0 0 12px 12px;
@@ -1848,10 +1754,14 @@ function toMtavruli(str) {
     height: 67.167px;
   }
 
-  /* ====== PAGE 2 (ABOUT) ====== */
-  .contentpage-two{
-    height: 297px;
+.contentpage-two {
+    height: auto;
+    min-height: 250px;
     padding: 28px 16px;
+  }
+
+  .contentpage-two.lang-ge {
+    min-height: 300px;
   }
 
   .images-frames{
@@ -1866,30 +1776,40 @@ function toMtavruli(str) {
     position: static;
     left: auto;
     top: auto;
-    font-size: 28px;
+    font-size: 22px;
     line-height: 40px;
     letter-spacing: -0.56px;
     gap: 10px;
   }
 
-  .text-ab,
+  .text-about.lang-en .about-part1 { color: #1E3006; }
+  .text-about.lang-en .about-part2 { color: #EE7A13; }
+
+  .text-about.lang-ge .about-part1 { color: #EE7A13; font-size: 22px; }
+  .text-about.lang-ge .about-part2 { color: #1E3006; font-size: 22px; }
+
+.text-ab,
   .text-ab1,
   .text-ab2{
     position: static;
     left: auto;
     top: auto;
     width: 100%;
-    margin-top: 20px;
+    margin-top: 15px;
     font-size: 12px;
     font-style: normal;
     font-weight: 400;
     line-height: 14px;
   }
 
-  /* ====== PAGE 3 (REVIEWS) ====== */
-  .contentpage-three{
+.contentpage-three{
     width: 375px;
-    height: 650px;
+    height: auto;
+    min-height: 650px;
+  }
+
+  .contentpage-three.lang-ge {
+    height: 690px;
   }
 
   .forest-bg {
@@ -1900,80 +1820,103 @@ function toMtavruli(str) {
 
   .reviews-clients{
     position: relative;
-    height: 423px; /* Reduced from 665px to fit content snugly */
+    height: 400px;
     top: 226px;
     width: 375px;
     border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .reviews-clients.lang-ge {
+    min-height: 450px;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .reviews:lang(ge){
+    font-size: 10px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 11px;
   }
 
   .reviews{
     position: relative;
+    font-size: 10px;
     top: 24px;
-    left: 16px; /* Ensure left alignment */
+    left: 16px;
   }
 
-  .clients{
+  .clients {
     position: relative;
-    width: 260px; /* Increase width for title */
-    top: 32px; /* Adjusted spacing */
+    width: 100%;
+    top: 40px;
     left: 16px;
-    font-size: 42px; /* Larger title */
+    font-size: 24px;
     font-style: normal;
     font-weight: 500;
     line-height: 100%;
+  }
+
+  .clients:lang(ge) {
+    font-size: 22px;
   }
 
   .reviews-carousel{
     position: relative;
     top: 64px;
     left: 16px;
-    width: 343px; /* Allow full width of card */
-    height: 380px; /* Space for shadow/card */
-    overflow: visible; /* Allow shadow */
+    width: 343px;
+    height: 380px;
+    overflow: visible;
   }
 
   .reviews-track{ gap: 16px; }
 
-  .review-card{
+    .review-card{
     width: 343px;
-    height: auto; /* Allow flexible height */
+    height: auto;
     min-height: 200px;
-    padding-bottom: 40px; /* Space for counter/author */
+    padding-bottom: 16px;
     border-radius: 16px;
-    /* Glassmorphism inherited from desktop */
+    position: relative;
   }
 
-  .review-avatar{
+    .review-avatar{
+    position: absolute;
     width: 49.6px;
     height: 49.6px;
     top: 24px;
     left: 24px;
-    /* Если карточка растянется, аватар останется сверху */
   }
 
-  .review-text{
-    position: absolute;
-    width: 200px; /* Fit next to avatar */
-    top: 16px;
-    left: 96px; /* 24 + 56 + 16 gap */
-    font-size: 8px;
+    .review-text{
+    position: relative;
+    width: 220px;
+    top: auto;
+    margin-top: 24px;
+    left: 96px;
+    padding-bottom: 64px;
+    font-size: 10px;
     font-style: normal;
     font-weight: 400;
-    line-height: 10px;
+    line-height: 120%;
   }
 
-  .review-counter{
+    .review-counter{
     position: absolute;
     left: 26px;
-    top: 175px;
+    top: auto;
+    bottom: 24px;
     font-size: 10px;
     color: #FFFAF3;
   }
 
-  .review-author{
+    .review-author{
     position: absolute;
-    left: 96px; /* Aligned with text */
-    top: 165px;
+    left: 96px;
+    top: auto;
+    bottom: 24px;
     font-size: 10px;
     font-style: normal;
     font-weight: 400;
@@ -1984,22 +1927,33 @@ function toMtavruli(str) {
     width: 375px;
     height: 67.167px;
     position: absolute;
-    top: 356px;
+    top: 334px;
     border-radius: 0 0 12px 12px;
   }
 
-  /* ====== PAGE 4 (PROJECTS) ====== */
-  .contentpage-four{
+  .gradient-line-1.lang-ge{
+    top: 390px;
+  }
+
+.contentpage-four{
     width: 100%;
     height: 370px;
   }
 
   .projects-our{
     position: absolute;
-    top: 30px;
+    top: 28px;
     left: 16px;
-    font-size: 28px;
+    font-size: 24px;
     line-height: 40px;
+  }
+
+  .projects-our:lang(ge) {
+    top: 38px;
+    font-size: 22px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 100%;
   }
 
   .numbers-pages{
@@ -2058,35 +2012,38 @@ function toMtavruli(str) {
     font-size: 7.233px;
     font-style: normal;
     font-weight: 500;
-    line-height: 7.233px;/* 116.667% */
+    line-height: 7.233px;
   }
 
   .contentpage-five {
     width: 375px;
-    height: 550px;
+    height: 580px;
   }
 
   .text-bada {
-    font-size: 160px; /* Huge text as in screenshot */
+    font-size: 160px;
     font-style: normal;
     font-weight: 500;
     line-height: 100%;
-    white-space: nowrap; /* Keep on one line */
-    left: -20px; /* Shift slightly to show BADA centered */
-    opacity: 0.18; /* Ensure visibility matches */
+    white-space: nowrap;
+    left: -20px;
+    opacity: 0.18;
   }
 
   .text-fivespages {
     width: 150px;
     position: absolute;
-    top: 200px;
+    top: 220px;
     left: 16px;
     font-size: 12px;
     font-style: normal;
     font-weight: 400;
-    line-height: 14px; /* 116.667% */
+    line-height: 14px;
   }
-
+  .container-pagesfive {
+    position: relative;
+    top: 30px;
+  }
   .group-one-icon {
     width: 17px;
     height: 17px;
@@ -2103,7 +2060,7 @@ function toMtavruli(str) {
   }
 
   .group-one-text {
-    max-width: 140px;
+    width: 130px;
     font-size: 10px;
     font-style: normal;
     font-weight: 400;
@@ -2113,14 +2070,14 @@ function toMtavruli(str) {
   .group-two {
     position: absolute;
     top: 250px;
-    left: 204px;
+    left: 190px;
     display: flex;
     align-items: flex-start;
     max-width: 190px;
   }
 
   .group-two-text {
-    max-width: 150px;
+    width: 130px;
     font-size: 10px;
     font-style: normal;
     font-weight: 400;
@@ -2137,7 +2094,7 @@ function toMtavruli(str) {
   }
 
   .group-three-text {
-    max-width: 120px;
+    width: 130px;
     font-size: 10px;
     font-style: normal;
     font-weight: 400;
@@ -2147,23 +2104,22 @@ function toMtavruli(str) {
   .group-four {
     position: absolute;
     top: 380px;
-    left: 204px;
+    left: 190px;
     display: flex;
     align-items: flex-start;
-    gap: 24px;
+    gap: 12px;
     max-width: 150px;
   }
 
   .group-four-text {
-    max-width: 120px;
+    width: 130px;
     font-size: 10px;
     font-style: normal;
     font-weight: 400;
     line-height: 12px;
   }
 
-  /* ====== PAGE 6 (PARTNERS) — ИСПРАВЛЕНО ДЛЯ ГОРИЗОНТАЛЬНОЙ АНИМАЦИИ ====== */
-  .contentpage-six {
+.contentpage-six {
     width: 100%;
     height: 496px;
     padding: 24px 16px 40px;
@@ -2171,46 +2127,63 @@ function toMtavruli(str) {
     flex-direction: column;
   }
 
-  /* ЛЕЙБЛЫ (сверху) */
-  .text-sixpages {
+.text-sixpages {
     position: absolute;
-    top: 24px;
+    top: 28px;
     left: 16px;
-    font-size: 12px;
+    font-size: 10px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 11px;
     color: #FFF;
   }
-  .text7-sixpages {
-    position: absolute;
-    top: 24px;
-    right: 16px;
-    left: auto;
-    font-size: 12px;
-    color: #FFF;
-  }
-  .text8-sixpages { color: rgba(255,255,255,0.6); }
 
-  /* ЗАГОЛОВОК Trusted Partners */
+  .text-sixpages:lang(ge) {
+    font-size: 10px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 11px;
+  }
+
   .text2-sixpages {
     position: static;
-    width: 149.637px;
+    width: 300px;
     margin-top: 40px;
-    font-size: 42px;
-    line-height: 1;
+    font-size: 24px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 100%;
     color: #FFF;
   }
 
-  /* СТАТИЧЕСКОЕ ОПИСАНИЕ */
+  .text2-sixpages:lang(ge) {
+    font-size: 22px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 100%;
+  }
+
   .text3-sixpages {
     position: static;
     margin-top: 16px;
-    font-size: 14px;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 14px;
     color: rgba(255,250,243,0.8);
   }
 
+  .text3-sixpages:lang(ge) {
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 14px;
+  }
+
   .partners {
-    top: 50px;
+    top: 60px;
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr;  /* ← 3 колонки */
+    grid-template-columns: 1fr 1fr 1fr;
     gap: 10px;
     padding: 0 16px;
     width: 100%;
@@ -2223,8 +2196,7 @@ function toMtavruli(str) {
     transition: none;
   }
 
-  /* 4я и 5я карточки — по 2 в ряд по центру */
-  .partner-card:nth-child(4) {
+.partner-card:nth-child(4) {
     grid-column: 1 / 2;
     margin-left: auto;
   }
@@ -2259,7 +2231,18 @@ function toMtavruli(str) {
   }
 
   .contentpage-seven{
-    height: 560px;
+    height: 530px;
+  }
+  .contentpage-seven {
+    position: relative;
+    top: 0 !important;
+    left: 0 !important;
+    margin-top: 0 !important;
+    width: 100%;
+    height: 640px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
   }
 
   .map-card{
@@ -2274,7 +2257,7 @@ function toMtavruli(str) {
     width: 170px;
     height: 90px;
     border-radius: 16px;
-    top: 450px;
+    top: 490px;
     left: 1px;
   }
 
@@ -2303,7 +2286,7 @@ function toMtavruli(str) {
     height: 100px;
     position: absolute;
     left: 1px;
-    top: 330px;
+    top: 370px;
     font-size: 10px;
     font-style: normal;
     font-weight: 400;
@@ -2329,7 +2312,7 @@ function toMtavruli(str) {
 
   .map-card.right {
     position: absolute;
-    top: 450px;
+    top: 490px;
     left: 200px;
     width: 150px;
     height: 90px;
@@ -2344,7 +2327,6 @@ function toMtavruli(str) {
     top: 50px;
     left: 26px;
   }
+
 }
-
-
 </style>

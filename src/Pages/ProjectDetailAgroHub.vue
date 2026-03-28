@@ -55,7 +55,6 @@ const project = computed(() =>
         </div>
         <div class="div-7">
           {{ $t('project_details.agrohub_university.desc4') }}
-
         </div>
         <div class="line1"></div>
       </div>
@@ -78,16 +77,16 @@ const project = computed(() =>
 
       <div class="map-card left">
         <div class="map-card-content">
-          <strong style="color: #6A8042">Our Office</strong><br>
-          Georgia, Tbilisi, Khosharauli Street 29a<br><br>
-          <span class="map-card-content1">+995 500 500 255 • Monday / Friday 10:00 – 19:00</span>
+          <strong>Our Office</strong><br>
+          <span style="color: #6A8042">Georgia, Tbilisi, Khosharauli Street N29a</span><br><br>
+          <span class="map-card-content1">+995 500 500 255 • Monday/Friday 10:00 - 19:00</span>
         </div>
-        <img src="..\assets\images\Rectangle 1498.svg" />
+        <img class="svg-seven" src="..\assets\images\Rectangle 1498.svg" />
       </div>
 
       <div class="map-card center">
         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="16" viewBox="0 0 20 16" fill="none" class="svg-icon3">
-          <path d="M18 0H2C0.9 0 0 0.9 0 2V14C0 15.1 0.9 16 2 16H18C19.1 16 20 15.1 20 14V2C20 0.9 19.1 0 18 0ZM17.6 4.25L11.06 8.34C10.41 8.75 9.59 8.75 8.94 8.34L2.4 4.25C2.29973 4.19371 2.21192 4.11766 2.14189 4.02645C2.07186 3.93525 2.02106 3.83078 1.99258 3.71937C1.96409 3.60796 1.9585 3.49194 1.97616 3.37831C1.99381 3.26468 2.03434 3.15581 2.09528 3.0583C2.15623 2.96079 2.23632 2.87666 2.33073 2.811C2.42513 2.74533 2.53187 2.69951 2.6445 2.6763C2.75712 2.65309 2.87328 2.65297 2.98595 2.67595C3.09863 2.69893 3.20546 2.74453 3.3 2.81L10 7L16.7 2.81C16.7945 2.74453 16.9014 2.69893 17.014 2.67595C17.1267 2.65297 17.2429 2.65309 17.3555 2.6763C17.4681 2.69951 17.5749 2.74533 17.6693 2.811C17.7637 2.87666 17.8438 2.96079 17.9047 3.0583C17.9657 3.15581 18.0062 3.26468 18.0238 3.37831C18.0415 3.49194 18.0359 3.60796 18.0074 3.71937C17.9789 3.83078 17.9281 3.93525 17.8581 4.02645C17.7881 4.11766 17.7003 4.19371 17.6 4.25Z" fill="#6A8042"/>
+          <path d="M18 0H2C0.9 0 0 0.9 0 2V14C0 15.1 0.9 16 2 16H18C19.1 16 20 15.1 20 14V2C20 0.9 19.1 0 18 0ZM17.6 4.25L11.06 8.34C10.41 8.75 9.59 8.75 8.94 8.34L2.4 4.25C2.29973 4.19371 2.21192 4.11766 2.14189 4.02645C2.07186 3.93525 2.02106 3.83078 1.99258 3.71937C1.96409 3.60796 1.9585 3.49194 1.97616 3.37831C1.99381 3.26468 2.03434 3.15581 2.09528 3.0583C2.15623 2.96079 2.23632 2.87666 2.33073 2.811C2.42513 2.74533 2.53187 2.69951 2.6445 2.6763C2.75712 2.65309 2.87328 2.65297 2.98595 2.67595C3.09863 2.69893 3.20546 2.74453 3.3 2.81L10 7L16.7 2.81C16.7945 2.74453 16.9014 2.69893 17.014 2.67595C17.1267 2.65297 17.2429 2.65309 17.3555 2.6763C17.4681 2.69951 17.5749 2.74533 17.6693 2.811C17.7637 2.87666 17.8438 2.96079 17.9047 3.0583C17.9657 3.15581 18.0062 3.26468 18.0238 3.37831C18.0415 3.49194 18.0359 3.60796 18.0074 3.71937C17.9789 3.83078 17.9281 3.93525 17.8581 4.02645C17.7881 4.11766 17.7003 4.19371 17.6 4.25Z" fill="#1E3006"/>
         </svg>
         <div class="map-card-text">
           info@badagroup.ge
@@ -127,6 +126,7 @@ const project = computed(() =>
   left: 32px;
   position: absolute;
 }
+
 .div-2 {
   top: 197px;
   left: 32px;
@@ -140,13 +140,14 @@ const project = computed(() =>
   letter-spacing: -1.56px;
   align-self: stretch;
 }
+
 .div-3 {
   position: absolute;
   width: 568px;
   flex-shrink: 0;
   color: #1E3006;
   text-align: justify;
-  font-family: "badafont2";
+  font-family: "badafont3";
   font-size: 18px;
   font-style: normal;
   font-weight: 400;
@@ -159,7 +160,7 @@ const project = computed(() =>
   flex-shrink: 0;
   color: #1E3006;
   text-align: justify;
-  font-family: "badafont2";
+  font-family: "badafont3";
   font-size: 18px;
   font-style: normal;
   font-weight: 400;
@@ -172,7 +173,7 @@ const project = computed(() =>
   flex-shrink: 0;
   color: #1E3006;
   text-align: justify;
-  font-family: "badafont2";
+  font-family: "badafont3";
   font-size: 18px;
   font-style: normal;
   font-weight: 400;
@@ -186,7 +187,7 @@ const project = computed(() =>
   flex-shrink: 0;
   color: #1E3006;
   text-align: justify;
-  font-family: "badafont2";
+  font-family: "badafont3";
   font-size: 18px;
   font-style: normal;
   font-weight: 400;
@@ -276,6 +277,7 @@ const project = computed(() =>
   font-family: "badafont1";
   font-weight: 600;
 }
+
 .contentpage-six {
   left: 32px;
   position: relative;
@@ -327,6 +329,7 @@ const project = computed(() =>
 }
 .arrow.left { left: 16px; }
 .arrow.right { right: 16px; }
+
 .contentpage-seven {
   position: relative;
   margin-top: 48px;
@@ -351,13 +354,13 @@ const project = computed(() =>
 }
 .map-card-content {
   color: #1E3006;
-  font-family: "badafont2";
+  font-family: "badafont3";
   top: 24px;
   left: 144px;
   position: absolute;
 }
 .map-card.left {
-  font-family: "badafont2";
+  font-family: "badafont3";
   font-size: 18px;
   font-style: normal;
   font-weight: 400;
@@ -369,7 +372,7 @@ const project = computed(() =>
 }
 .map-card-content1 {
   color: #6A8042;
-  font-family: "badafont1";
+  font-family: "badafont3";
 }
 .map-card.center {
   width: 329px;
@@ -386,7 +389,7 @@ const project = computed(() =>
 }
 .map-card-text {
   position: absolute;
-  font-family: "badafont2";
+  font-family: "badafont3";
   font-size: 18px;
   color: #1E3006;
   font-style: normal;
@@ -396,7 +399,7 @@ const project = computed(() =>
   left: 26px;
 }
 .map-card.right {
-  font-family: "badafont4";
+  font-family: "badafont3";
   width: 329px;
   height: 128px;
   bottom: 24px;
@@ -413,7 +416,7 @@ const project = computed(() =>
 }
 .map-card-righttext {
   position: absolute;
-  font-family: "badafont4";
+  font-family: "badafont3";
   font-size: 18px;
   font-style: normal;
   font-weight: 400;
@@ -422,12 +425,8 @@ const project = computed(() =>
   left: 26px;
 }
 
-/* =========================================
-   MOBILE STYLES (max-width: 767px)
-   ========================================= */
 @media (max-width: 767px) {
 
-  /* Главный контейнер */
   .project-detail {
     height: auto !important;
     min-height: unset !important;
@@ -436,7 +435,6 @@ const project = computed(() =>
     flex-direction: column;
   }
 
-  /* ---- SECTION 1: Hero ---- */
   .contentpage-one {
     position: relative !important;
     width: 100%;
@@ -487,6 +485,7 @@ const project = computed(() =>
     top: auto !important;
     left: auto !important;
     width: 100%;
+    font-family: "badafont3";
     font-size: 12px;
     font-weight: 400;
     line-height: 160%;
@@ -507,7 +506,6 @@ const project = computed(() =>
     height: 0;
   }
 
-  /* ---- SECTION 6: Gallery ---- */
   .contentpage-six {
     position: relative !important;
     top: 0 !important;
@@ -562,67 +560,38 @@ const project = computed(() =>
     transform: translateY(-50%);
   }
 
-  /* ---- SECTION 7: Map ---- */
   .contentpage-seven {
-    position: relative !important;
+    position: relative;
     top: 0 !important;
     left: 0 !important;
-    transform: none !important;
     margin-top: 0 !important;
     width: 100%;
-    height: 470px !important;
+    height: 640px;
     overflow: hidden;
-    display: block;
-    padding: 0;
-    margin-bottom: 0;
-  }
-
-  .map {
-    width: 100%;
-    height: 100%;
-    border: 0;
+    display: flex;
+    flex-direction: column;
   }
 
   .map-card {
     position: absolute;
+    margin: 12px 16px;
+    width: auto;
     box-shadow: 0 10px 30px rgba(0,0,0,0.15);
   }
 
-  .map-card.left {
-    width: calc(100% - 34px);
-    max-width: 345px;
-    height: 120px;
-    left: 1px;
-    top: 330px;
-    font-size: 10px;
-    font-weight: 400;
-    line-height: 110%;
-    padding: 16px 20px;
-  }
-
-  .map-card-content {
-    position: absolute;
-    top: 14px;
-    left: 100px;
-    font-size: 10px;
-    line-height: 130%;
-  }
-
-  .map-card img {
-    position: absolute;
-    top: 10px;
-    left: 10px;
-    width: 80px;
-    height: 80px;
-  }
-
   .map-card.center {
+    position: absolute;
     width: 170px;
     height: 90px;
     border-radius: 16px;
-    top: 370px;
+    top: 490px;
     left: 1px;
-    padding: 0;
+  }
+
+  .map-card-content {
+    top: 24px;
+    left: 124px;
+    position: absolute;
   }
 
   .svg-icon3 {
@@ -633,24 +602,6 @@ const project = computed(() =>
     height: 14px;
   }
 
-  .map-card-text {
-    position: absolute;
-    font-size: 12px;
-    font-weight: 400;
-    line-height: 110%;
-    top: 50px;
-    left: 26px;
-  }
-
-  .map-card.right {
-    position: absolute;
-    top: 370px;
-    left: 185px;
-    width: 150px;
-    height: 90px;
-    padding: 0;
-  }
-
   .svg-icon4 {
     position: absolute;
     top: 20px;
@@ -659,12 +610,53 @@ const project = computed(() =>
     height: 14px;
   }
 
-  .map-card-righttext {
+  .map-card.left {
+    width: 345px;
+    height: 100px;
     position: absolute;
-    font-size: 13px;
+    left: 1px;
+    top: 370px;
+    font-family: "badafont3";
+    font-size: 10px;
+    font-style: normal;
     font-weight: 400;
     line-height: 110%;
-    top: 46px;
+  }
+
+  .svg-seven {
+    position: absolute;
+    top: 10px;
+    width: 80px;
+    height: 80px;
+  }
+
+  .map-card-text {
+    position: absolute;
+    font-family: "badafont3";
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 110%;
+    top: 50px;
+    left: 26px;
+  }
+
+  .map-card.right {
+    position: absolute;
+    top: 490px;
+    left: 200px;
+    width: 150px;
+    height: 90px;
+  }
+
+  .map-card-righttext {
+    position: absolute;
+    font-family: "badafont3";
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 110%;
+    top: 50px;
     left: 26px;
   }
 }

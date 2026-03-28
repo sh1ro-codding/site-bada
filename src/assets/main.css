@@ -19,6 +19,10 @@
   src: url('./fonts/HelveticaNeue-Thin.otf');
 }
 @font-face {
+  font-family: 'badafont5';
+  src: url('./fonts/HelveticaNeue Regular.ttf');
+}
+@font-face {
   font-family: 'Poppinsfont';
   src: url('./fonts/Poppins-Black.ttf');
 }
@@ -33,11 +37,6 @@
 @font-face {
   font-family: 'Poppins3';
   src: url('./fonts/Poppins-Medium.ttf');
-}
-@font-face {
-  font-family: "neue-geo-caps";
-  src: url("./fonts/helvetica-neue-lt-geo-55-roman-caps.ttf") format("truetype");
-  font-display: swap;
 }
 
 

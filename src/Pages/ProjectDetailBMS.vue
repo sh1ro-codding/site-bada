@@ -3,10 +3,12 @@ import { useRoute } from "vue-router"
 import { ref, computed } from "vue"
 import { projects } from "@/data/projects"
 import Header3 from "@/components/Header3.vue"
+const { locale } = useI18n()
 
 import imgAtrium from "../assets/images/bmsproj1.webp"
 import imgAtrium2 from "../assets/images/bmsproj2.webp"
 import imgAtrium3 from "../assets/images/bmsproj3.webp"
+import {useI18n} from "vue-i18n";
 const images = [imgAtrium, imgAtrium2, imgAtrium3]
 
 const current = ref(0)
@@ -40,7 +42,7 @@ const project = computed(() =>
         <div class="div-3">
           {{ $t('project_details.bms.desc1') }}
         </div>
-        <div class="div-4">
+        <div class="div-4" :lang="locale">
           {{ $t('project_details.bms.desc2') }}
         </div>
         <div class="div-6">
@@ -135,7 +137,7 @@ const project = computed(() =>
   flex-shrink: 0;
   color: #1E3006;
   text-align: justify;
-  font-family: "badafont2";
+  font-family: "badafont3";
   font-size: 18px;
   font-style: normal;
   font-weight: 400;
@@ -144,16 +146,22 @@ const project = computed(() =>
 .div-4 {
   position: absolute;
   width: 568px;
-  top: 150px;
+  top: 120px;
   flex-shrink: 0;
   color: #1E3006;
   text-align: justify;
-  font-family: "badafont2";
+  font-family: "badafont3";
   font-size: 18px;
   font-style: normal;
   font-weight: 400;
   line-height: 22px;
 }
+
+.div-4:lang(ge) {
+  top: 160px;
+  position: relative;
+}
+
 .div-6 {
   position: absolute;
   left: 696px;
@@ -161,7 +169,7 @@ const project = computed(() =>
   flex-shrink: 0;
   color: #1E3006;
   text-align: justify;
-  font-family: "badafont2";
+  font-family: "badafont3";
   font-size: 18px;
   font-style: normal;
   font-weight: 400;
@@ -340,13 +348,13 @@ const project = computed(() =>
 }
 .map-card-content {
   color: #1E3006;
-  font-family: "badafont2";
+  font-family: "badafont3";
   top: 24px;
   left: 144px;
   position: absolute;
 }
 .map-card.left {
-  font-family: "badafont2";
+  font-family: "badafont3";
   font-size: 18px;
   font-style: normal;
   font-weight: 400;
@@ -375,7 +383,7 @@ const project = computed(() =>
 }
 .map-card-text {
   position: absolute;
-  font-family: "badafont2";
+  font-family: "badafont3";
   font-size: 18px;
   color: #1E3006;
   font-style: normal;
@@ -402,7 +410,7 @@ const project = computed(() =>
 }
 .map-card-righttext {
   position: absolute;
-  font-family: "badafont4";
+  font-family: "badafont3";
   font-size: 18px;
   font-style: normal;
   font-weight: 400;
@@ -411,13 +419,9 @@ const project = computed(() =>
   left: 26px;
 }
 
-/* =========================================
-   MOBILE STYLES (max-width: 767px)
-   ========================================= */
 @media (max-width: 767px) {
 
-  /* Главный контейнер */
-  .project-detail {
+.project-detail {
     height: auto !important;
     min-height: unset !important;
     overflow: visible;
@@ -425,8 +429,7 @@ const project = computed(() =>
     flex-direction: column;
   }
 
-  /* ---- SECTION 1: Hero ---- */
-  .contentpage-one {
+.contentpage-one {
     position: relative !important;
     width: 100%;
     height: auto !important;
@@ -490,8 +493,7 @@ const project = computed(() =>
     height: 0;
   }
 
-  /* ---- SECTION 6: Gallery ---- */
-  .contentpage-six {
+.contentpage-six {
     position: relative !important;
     top: 0 !important;
     left: 0 !important;
@@ -546,17 +548,15 @@ const project = computed(() =>
   }
 
   .contentpage-seven {
-    position: relative !important;
+    position: relative;
     top: 0 !important;
     left: 0 !important;
-    transform: none !important;
     margin-top: 0 !important;
     width: 100%;
-    height: 470px !important;
+    height: 640px;
     overflow: hidden;
-    display: block;
-    padding: 0;
-    margin-bottom: 0;
+    display: flex;
+    flex-direction: column;
   }
 
   .map-card{
@@ -571,7 +571,7 @@ const project = computed(() =>
     width: 170px;
     height: 90px;
     border-radius: 16px;
-    top: 340px;
+    top: 490px;
     left: 1px;
   }
 
@@ -597,10 +597,10 @@ const project = computed(() =>
 
   .map-card.left {
     width: 345px;
-    height: 120px;
+    height: 100px;
     position: absolute;
     left: 1px;
-    top: 200px;
+    top: 370px;
     font-size: 10px;
     font-style: normal;
     font-weight: 400;
@@ -626,7 +626,7 @@ const project = computed(() =>
 
   .map-card.right {
     position: absolute;
-    top: 340px;
+    top: 490px;
     left: 200px;
     width: 150px;
     height: 90px;
@@ -641,5 +641,6 @@ const project = computed(() =>
     top: 50px;
     left: 26px;
   }
+
 }
 </style>

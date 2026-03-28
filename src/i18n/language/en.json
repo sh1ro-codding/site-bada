@@ -37,14 +37,14 @@
             "second": {
                 "text": "BADA Group impressed us with their calm and professional approach to project management. Every stage was clearly explained, allowing us to follow the process without uncertainty or unnecessary stress.",
                 "text2": "The team showed respect for both partners and timelines, while maintaining high construction standards. This created confidence and a sense of reliability that is essential in large construction and development projects.",
-                "author": "Nino K.",
+                "author": "Irina M.",
                 "role": "Private client"
             },
             "third": {
                 "text": "Choosing BADA Group meant working with a team that values responsibility and long-term quality. Their decisions were well thought out, balancing technical precision with practical solutions.",
                 "text2": "Throughout the collaboration, we felt confident that the project was in capable hands. The final outcome reflects durability, safety, and a clear commitment to building lasting value.",
-                "author": "Zurab T.",
-                "role": "Project Partner"
+                "author": "Luka",
+                "role": "Private Client"
             }
         }
     },
@@ -53,7 +53,24 @@
         "readMore": "READ MORE",
         "items": {
             "residential": "Residential building in Didi Dighomi",
-            "gldani": "Bada Gldani"
+            "gldani": "Bada Gldani",
+            "villa-caucasus": "Villa Caucasus",
+            "house-near-saguramo": "The house is near Saguramo",
+            "bada-gldani": "Bada Gldani",
+            "navdaraantkari": "Individual Residential Project in Navdaraantkari",
+            "didi-dighomi": "Residential building in Didi Dighomi",
+            "varketili-metro": "Varketili Metro Rehabilitation Project",
+            "atrium": "Business Center Atrium",
+            "business-center-bms": "Business Center BMS",
+            "hotel-nishniadze": "Hotel Nishniadze",
+            "bolnisi-museum": "Bolnisi Museum",
+            "agrohub-university-str": "AgroHub University Str",
+            "agrohub-tsiskvili": "AgroHub Tsiskvili",
+            "axis-ippodrome": "Axis Ippodrome",
+            "dirsi": "Dirsi",
+            "dona-group": "Dona Group",
+            "redco-gudauri": "Redco Gudauri",
+            "hotel-orbeliani": "Hotel Orbeliani"
         }
     },
     "company": {
@@ -97,7 +114,7 @@
         "hours": "+995 500 500 255 • Monday / Friday 10:00 – 19:00",
         "email": "info@badagroup.ge",
         "title": "Contact Us",
-        "readyToStart": "Ready to Start Your Project?",
+        "readyToStart": "Get additional information",
         "visionReality": "Let's make your vision a reality. Contact us today and let's discuss how we can help you innovate and grow.",
         "firstName": "First name",
         "lastName": "Last name",
@@ -108,13 +125,27 @@
         "get": "Get",
         "inTouch": "in touch"
     },
+    "ourprojects": {
+        "title": "PORTFOLIO",
+        "subtitle": "Our Projects",
+        "foot": "We work with companies and studios that share our standards for quality and responsibility.",
+        "current": "Current",
+        "finished": "Finished",
+        "readMore": "READ MORE"
+    },
     "burger": {
         "item": "Our Projects",
         "item1": "Bada Group",
         "item2": "Bada Construction",
         "item3": "Bada Development",
         "item4": "Glassco",
-        "item5": "Contact"
+        "item5": "Contact",
+        "phone": "+995 500 500 255",
+        "followUs": "Follow us",
+        "getInTouch": "GET IN TOUCH",
+        "getInTouchBtn": "Contact Us",
+        "getInTouchShort": "Get in Touch",
+        "ContactUs": "Contact Us"
     },
     "const": {
         "oneblock": {
@@ -163,7 +194,7 @@
                     "third": {
                         "text": "Choosing BADA Construction was a confident decision for our project. The team combined modern construction solutions with a thoughtful, detail-oriented approach, ensuring that both functionality and aesthetics were properly balanced.",
                         "text2": "Throughout the collaboration, communication remained consistent and respectful. Every challenge was addressed calmly and professionally, resulting in a final outcome that met both technical requirements and design expectations. The experience felt reliable, efficient, and well-managed.",
-                        "author": "Giorgi N.",
+                        "author": "Giorgi M.",
                         "role": "Development Partner"
                     }
                 }
@@ -342,7 +373,7 @@
             "about": {
                 "title": {
                     "part1": "About",
-                    "part2": "BADA GLASSCO"
+                    "part2": "GLASSCO"
                 },
                 "description1": "Glassco delivers diverse glass products. We are guided by a commitment to high quality, safety, eco-friendliness.",
                 "description2": "Our vision is to become the most trusted and innovative provider of glass solutions. We are committed to continuous development and expanding our product assortment to meet the diverse needs of all customers in this field.",
@@ -401,10 +432,9 @@
     "project_details": {
         "villa_caucasus": {
             "title": "Villa Caucasus",
-            "desc1": "\"Villa Kavkasioni\" is one of the ongoing large projects of the construction company Bada Construction.",
-            "desc2": "The project \"Villa Kavkasioni\" includes 16 1-storey residential houses of premium class and modern standards, which will be distinguished by sophisticated design.",
-            "desc3": "\"Villa Caucasus\" project will offer customers two individual houses with different designs and volumes - villas with a yard and a parking space. Ecologically clean products will be used for the project: natural wood material and high quality aluminum doors and windows, energy efficient glass, which fully meet the requirements of the high segment.",
-            "desc4": "The main value of the project is ecologically clean environment. The location where the villas will be planted is naturally green. And in the yard we will be able to arrange recreation areas. Amazing views of the Caucasus ridge or Saguramo plain can be seen from each apartment.",
+            "desc1": "\"Villa Caucasus\" is one of the ongoing large projects of the Bada Construction.The project includes 16, 1-storey residential houses of premium class and modern standards, which will be distinguished by sophisticated design.",
+            "desc2": "\"Villa Caucasus\" project will offer customers two individual houses with different designs and volumes - villas with a yard and a parking space. Ecologically clean products will be used for the project: natural wood material and high quality aluminum doors and windows, energy efficient glass, which fully meet the requirements of the high segment.",
+            "desc4": "The main value of the project is ecologically clean environment. The location where the villas will be planted is naturally green. In the yard we will be able to arrange recreation areas. Amazing views of the Caucasus ridge or Saguramo plain can be seen from each apartment.",
             "desc5": "Saguramo is the best place for those who want to live in an ecologically clean, quiet and beautiful environment, a short distance from the capital.",
             "view_map": "View on Google maps",
             "structure": "Project structure",
@@ -433,7 +463,18 @@
             "modern": "Modern design",
             "contemp": "Contemporary design",
             "minimal": "Minimalism design",
-            "terms": "Terms of payment"
+            "terms": "Terms of payment",
+            "t1": "The \"Villa Kavkasioni\" project offers investors the opportunity to purchase property under favorable and clearly defined conditions, ensuring financial growth over time.",
+            "t2h": "1. Initial Payment",
+            "t2": "The initial payment for the property is 30%, while the remaining amount can be paid in installments according to the agreed schedule.",
+            "t3h": "2. Property Value Growth Over Time",
+            "t3": "Property purchased within the \"Villa Kavkasioni\" project represents a stable and long-term investment, as the value of the property increases in parallel with the development of the area and infrastructure.",
+            "t4h": "3. One-Year Investment Outcome",
+            "t4": "The \"Villa Kavkasioni\" project provides the following expected financial outcomes within one year:",
+            "t5_1": "94 sq.m residential space + 240 sq.m",
+            "t5_2": " land plot — an estimated increase in value of USD 54,000 within one year.",
+            "t5_3": "122.2 sq.m residential space + 250 sq.m",
+            "t5_4": " land plot — an estimated increase in value of USD 64,000 within one year."
         },
         "saguramo": {
             "title": "The house is near Saguramo",
@@ -463,10 +504,10 @@
         },
         "navdaraantkari": {
             "title": "Individual Residential Project in Navdaraantkari",
-            "desc1": "Bada has started construction of another residential building in Didi Dighomi. The project includes a three-storey building, with commercial spaces on the first floor and residential apartments on the second and third floors.",
-            "desc2": "Apartments in this project are offered with full renovation, green frame, or black frame finishes.",
+            "desc1": "Bada Construction is developing an individual residential house in Navdaraantkari—located near Saguramo and just a short drive from Tbilisi. Situated in one of the most peaceful and picturesque locations, this project perfectly harmonizes nature, comfort, and modern living standards.",
+            "desc2": "The house is set within a settled, ecologically clean environment and has stunning views of the Caucasus Mountains, providing exceptional value for both living and investment.",
             "ps1": "The property is delivered to the buyer in the following conditions:",
-            "ps1_1": "Fully Renovated",
+            "ps1_1": "Fully Renovated OR Green Frame",
             "ps1_2": "Green Frame",
             "ps1_3": "status.",
             "ps2_h": "As part of the project, you will receive the following as a gift:",
@@ -498,10 +539,8 @@
             "t1_1": "Restoration and improvement of the operational characteristics of the main hall, as well as the inclined tunnel and the dome of the upper vestibule.",
             "t2": "Currently, finishing and rehabilitation works are underway, covering:",
             "t2_1": "Rehabilitation works of both the lower vestibule of the lower space and the inclined tunnel of the upper vestibule, which includes:Rehabilitation of special aluminum structures, installation of strip lights, and renovation with a completely new design.",
-            "t3_1": "Throughout the project, special attention is given to",
-            "t3_h": "safety, durability, and contemporary standards,",
-            "t3_2": "ensuring that the station meets the needs of passengers and functions as a comfortable, modern, and visually renewed public space.",
-            "t4_1": "The Varketili Metro rehabilitation project stands as a clear example of",
+            "t3_1": "Throughout the project, special attention is given to safety, durability, and contemporary standards, ensuring that the station meets the needs of passengers and functions as a comfortable, modern, and visually renewed public space.",
+            "t4_1": "The Varketili Metro rehabilitation project stands as a clear example of Bada Group’s professionalism and responsibility. The Project is contributing to the development of urban infrastructure and the renovation of one of Tbilisi’s most important public transport facilities.",
             "t4_h": "Bada Group’s professionalism and responsibility.",
             "t4_2": "The Project is contributing to the development of urban infrastructure and the renovation of one of Tbilisi’s most important public transport facilities."
         },
@@ -567,14 +606,13 @@
             "desc3": "For Tsiskvili located on 4th floor:",
             "desc31": "• Perimeter glazing with a sliding system.",
             "desc32": "• Perimeter glazing with a metal structure.",
-            "desc33": "•  glazing with a facade system.",
+            "desc33": "• Glazing with a facade system.",
             "desc34": "• Electric roofing, pergola.",
-            "desc35": "• Arrangement of additional closed space with sandwich panels on the veranda.",
-            "desc4": "The project proves that Bada Group is able to combine innovative design and practical solutions, ensuring high quality, safety, and creating an environment that meets modern standards."
+            "desc35": "• Arrangement of additional closed space with sandwich panels on the veranda."
         },
         "axis_ippodrome": {
             "title": "Axis Ippodrome",
-            "desc1": "“Axis Hippodrome” Kartozia St. No. 6) is a three-block residential complex, where the large-scale glass facades, solid balconies, and refined exterior design was executed by Glassco.",
+            "desc1": "“Axis Hippodrome” (Kartozia St. No. 6) is a three-block residential complex, where the large-scale glass facades, solid balconies, and refined exterior design was executed by Glassco.",
             "desc2": "The project was completed in compliance with modern architectural and technical standards, ensuring both aesthetic excellence and structural reliability.",
             "desc3": "Scope of Work:",
             "desc4": "• Assembly and installation of glass railings – 800 sq.m",
@@ -589,18 +627,19 @@
             "desc21": "• High thermal and acoustic insulation",
             "desc22": "• Enhanced safety and durability",
             "desc23": "• Optimal distribution of natural light within interior spaces",
-            "desc3": "Technical Details",
+            "desc3": "Project Timeline:",
             "desc31": "• Total facade area: 4,000 sq.m",
             "desc32": "• Material used: Tempered mirrored glass",
             "desc33": "• System: Stick-built facade system with cover caps",
-            "desc4": "Project Timeline",
+            "desc4": "Project Timeline:",
             "desc5": "The works were carried out in four phases.",
             "desc51": "• Duration of Phase One: 90 days",
             "desc6": "The project was executed in strict accordance with the planned schedule, ensuring high-quality standards and professional delivery throughout all stages."
         },
         "dona_group": {
             "title": "Dona Group",
-            "desc1": "One of Glassco's major completed projects is the Dona Group residential building, located in Ortachala, Tbilisi.",
+            "desc1": "One of Glassco’s major completed projects is the Dona Group residential building, located in Ortachala, Tbilisi.",
+            "desc2-1": "Scope of Work:",
             "desc2": "• Metal-plastic doors and windows: 940 sq.m",
             "desc21": "• Aluminum structures with tempered glass: 365 sq.m",
             "desc3": "The project was completed in line with high quality, safety, and performance standards, reflecting Glassco’s expertise in delivering reliable and modern façade and glass solutions."
@@ -615,7 +654,7 @@
             "title": "Hotel Orbeliani",
             "desc1": "The hotel located at Orbeliani Street No. 3 is one of the successful projects delivered by Glassco, where the company was responsible for the full assembly and installation of aluminum doors, windows, and stained-glass structures systems.",
             "desc2": "Within the scope of the project, 381 sq.m of aluminum constructions were installed in accordance with modern architectural, technical, and energy-efficiency standards. The implemented solutions are distinguished by their durability, safety, and refined aesthetics, contributing to both the visual identity of the building and a comfortable environment for hotel guests.",
-            "desc3": "Glassco's experienced team completed the works within the agreed timeline, maintaining strict quality control and attention to details throughout the process. This project once again highlights Glassco's expertise in delivering high-quality solutions for hospitality developments."
+            "desc3": "Glassco’s experienced team completed the works within the agreed timeline, maintaining strict quality control and attention to details throughout the process. This project once again highlights Glassco’s expertise in delivering high-quality solutions for hospitality developments."
         },
         "shared": {
             "gallery": "Gallery",
