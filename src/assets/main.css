@@ -1,42 +1,52 @@
 @font-face {
   font-family: 'badafont';
   src: url('./fonts/HelveticaNeue-Bold.otf');
+  font-display: swap;
 }
 @font-face {
   font-family: 'badafont1';
   src: url('./fonts/HelveticaNeue-Medium.otf');
+  font-display: swap;
 }
 @font-face {
   font-family: 'badafont2';
   src: url('./fonts/HelveticaNeue-Light.otf');
+  font-display: swap;
 }
 @font-face {
   font-family: 'badafont3';
   src: url('./fonts/HelveticaNeue-Roman.otf');
+  font-display: swap;
 }
 @font-face {
   font-family: 'badafont4';
   src: url('./fonts/HelveticaNeue-Thin.otf');
+  font-display: swap;
 }
 @font-face {
   font-family: 'badafont5';
   src: url('./fonts/HelveticaNeue Regular.ttf');
+  font-display: swap;
 }
 @font-face {
   font-family: 'Poppinsfont';
   src: url('./fonts/Poppins-Black.ttf');
+  font-display: swap;
 }
 @font-face {
   font-family: 'Poppins1';
   src: url('./fonts/Poppins-Bold.ttf');
+  font-display: swap;
 }
 @font-face {
   font-family: 'Poppins2';
   src: url('./fonts/Poppins-BoldItalic.ttf');
+  font-display: swap;
 }
 @font-face {
   font-family: 'Poppins3';
   src: url('./fonts/Poppins-Medium.ttf');
+  font-display: swap;
 }
 
 

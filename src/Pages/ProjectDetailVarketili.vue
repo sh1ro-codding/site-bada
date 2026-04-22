@@ -5,14 +5,19 @@ import { projects } from "@/data/projects"
 import Header3 from "@/components/Header3.vue";
 const { t, locale } = useI18n()
 
-import img1 from "../assets/images/projectvar1.jpg"
-import img2 from "../assets/images/projectvar2.jpg"
-import img3 from "../assets/images/projectvar3.jpg"
-import img4 from "../assets/images/projectvar4.webp"
-import img5 from "../assets/images/projectvar5.webp"
-import img6 from "../assets/images/projectvar6.jpg"
+import img1 from "../assets/images/მეტრო 3.jpg"
+import img2 from "../assets/images/მეტრო 4.jpg"
+import img3 from "../assets/images/მეტრო 5.jpg"
+import img4 from "../assets/images/მეტრო 6.jpg"
+import img5 from "../assets/images/მეტრო 7.jpg"
+import img6 from "../assets/images/მეტრო 8.jpg"
+import img7 from "../assets/images/მეტრო 9.jpg"
+import img8 from "../assets/images/მეტრო 10.jpg"
+import img9 from "../assets/images/მეტრო 11.jpg"
+import img10 from "../assets/images/მეტრო 12.jpg"
+
 import {useI18n} from "vue-i18n";
-const images = [img1, img2, img3, img4, img5, img6]
+const images = [img1, img2, img3, img4, img5, img6, img7, img8, img9, img10]
 
 const current = ref(0)
 
@@ -59,7 +64,7 @@ const project = computed(() =>
           {{ $t('project_details.varketili.desc2') }}
         </div>
       </div>
-      <img class="img-project" src="..\assets\images\Varketili2.webp" />
+      <img class="img-project" src="..\assets\images\მეტრო 2.jpg" />
     </div>
     <div class="contentpage-two">
       <div class="div-7">
@@ -98,7 +103,7 @@ const project = computed(() =>
       <div class="map-card left">
         <div class="map-card-content">
           <strong>Our Office</strong><br>
-          <span style="color: #6A8042">Georgia, Tbilisi, Khosharauli Street N29a</span><br><br>
+          <span style="color: #6A8042">Georgia, Tbilisi, G.Saakadze Str N2</span><br><br>
           <span class="map-card-content1">+995 500 500 255 • Monday/Friday 10:00 - 19:00</span>
         </div>
         <img class="svg-seven" src="..\assets\images\Rectangle 1498.svg" />
@@ -113,7 +118,7 @@ const project = computed(() =>
         </div>
       </div>
 
-      <div class="map-card right">
+      <div class="map-card right" type="button" onclick="window.location.href='tel:+995 500 500 255'">
         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none" class="svg-icon4">
           <path d="M18 13.42V16.956C18.0001 17.2092 17.9042 17.453 17.7316 17.6382C17.559 17.8234 17.3226 17.9363 17.07 17.954C16.633 17.984 16.276 18 16 18C7.163 18 0 10.837 0 2C0 1.724 0.015 1.367 0.046 0.93C0.0637224 0.677444 0.176581 0.441011 0.361804 0.268409C0.547026 0.0958068 0.790823 -0.000114433 1.044 2.56579e-07H4.58C4.70404 -0.000125334 4.8237 0.045859 4.91573 0.12902C5.00776 0.212182 5.0656 0.326583 5.078 0.45C5.101 0.68 5.122 0.863 5.142 1.002C5.34073 2.38892 5.748 3.73783 6.35 5.003C6.445 5.203 6.383 5.442 6.203 5.57L4.045 7.112C5.36445 10.1865 7.81455 12.6365 10.889 13.956L12.429 11.802C12.4919 11.714 12.5838 11.6509 12.6885 11.6237C12.7932 11.5964 12.9042 11.6068 13.002 11.653C14.267 12.2539 15.6156 12.6601 17.002 12.858C17.141 12.878 17.324 12.9 17.552 12.922C17.6752 12.9346 17.7894 12.9926 17.8724 13.0846C17.9553 13.1766 18.0012 13.2961 18.001 13.42H18Z" fill="#FFFAF3"/>
         </svg>
